@@ -274,74 +274,33 @@ export default function WorkWithUsSection() {
         </div>
       </div>
 
-      {/* ═════════════════════════════════════════════════════════════════════════
-         BOTTOM NEON LIGHT TRAILS (Luminous sweeping multi-color wave beams)
-         ═════════════════════════════════════════════════════════════════════════ */}
       <div className={styles.bottomLightContainer} aria-hidden="true">
-        <div className={styles.lightStreamTrack}>
-          {/* Layer 1: Electric Cyan & Purple Sweep */}
-          <svg className={`${styles.lightWaveSvg} ${styles.lightBeam1}`} viewBox="0 0 1600 200" fill="none">
-            <path
-              d="M-200 150C200 70 500 180 900 110C1300 40 1500 140 1900 80"
-              stroke="url(#trailGrad1)"
-              strokeWidth="5"
-              strokeLinecap="round"
-              filter="url(#glowFilter)"
-            />
-            <defs>
-              <linearGradient id="trailGrad1" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#00F2FE" stopOpacity="0" />
-                <stop offset="30%" stopColor="#00F2FE" stopOpacity="0.85" />
-                <stop offset="60%" stopColor="#9333EA" stopOpacity="0.95" />
-                <stop offset="100%" stopColor="#FD6BC4" stopOpacity="0" />
-              </linearGradient>
-              <filter id="glowFilter" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="8" result="blur" />
-                <feComposite in="SourceGraphic" in2="blur" operator="over" />
-              </filter>
-            </defs>
-          </svg>
-
-          {/* Layer 2: Amber, Orange & Gold Sweep */}
-          <svg className={`${styles.lightWaveSvg} ${styles.lightBeam2}`} viewBox="0 0 1600 200" fill="none">
-            <path
-              d="M-150 120C250 170 650 60 1050 150C1450 60 1650 160 1950 110"
-              stroke="url(#trailGrad2)"
-              strokeWidth="4"
-              strokeLinecap="round"
-              filter="url(#glowFilter2)"
-            />
-            <defs>
-              <linearGradient id="trailGrad2" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#FB9C55" stopOpacity="0" />
-                <stop offset="35%" stopColor="#FB9C55" stopOpacity="0.9" />
-                <stop offset="70%" stopColor="#FD6BC4" stopOpacity="0.85" />
-                <stop offset="100%" stopColor="#9333EA" stopOpacity="0" />
-              </linearGradient>
-              <filter id="glowFilter2" x="-20%" y="-20%" width="140%" height="140%">
-                <feGaussianBlur stdDeviation="10" result="blur2" />
-                <feComposite in="SourceGraphic" in2="blur2" operator="over" />
-              </filter>
-            </defs>
-          </svg>
-
-          {/* Layer 3: Intense Core Stream */}
-          <svg className={`${styles.lightWaveSvg} ${styles.lightBeam3}`} viewBox="0 0 1600 200" fill="none">
-            <path
-              d="M-300 140C100 110 600 160 1100 90C1400 50 1700 130 2000 150"
-              stroke="url(#trailGrad3)"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-            />
-            <defs>
-              <linearGradient id="trailGrad3" x1="0%" y1="0%" x2="100%" y2="0%">
-                <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0" />
-                <stop offset="50%" stopColor="#00F2FE" stopOpacity="1" />
-                <stop offset="100%" stopColor="#38BDF8" stopOpacity="0" />
-              </linearGradient>
-            </defs>
-          </svg>
-        </div>
+        <svg className={styles.ribbon} viewBox="0 0 1600 160" preserveAspectRatio="none" fill="none">
+          <defs>
+            <linearGradient id="contactRibbon" x1="0%" x2="100%">
+              <stop stopColor="#14B8C4" stopOpacity="0" />
+              <stop offset="30%" stopColor="#26C6D9" />
+              <stop offset="50%" stopColor="#93D9FF" />
+              <stop offset="72%" stopColor="#8882FF" />
+              <stop offset="100%" stopColor="#7464DF" stopOpacity="0" />
+            </linearGradient>
+          </defs>
+          <g stroke="url(#contactRibbon)">
+            {Array.from({ length: 13 }, (_, i) => {
+              // Fan out at the crests and share a smooth tangent at the waist.
+              const spread = i * 4;
+              return (
+                <path
+                  key={i}
+                  d={`M0 80 C340 ${48 + spread} 510 ${145 + spread} 800 80 S1260 ${112 - spread} 1600 80`}
+                  vectorEffect="non-scaling-stroke"
+                  strokeWidth={i === 0 ? 1.4 : 0.8}
+                  opacity={i === 0 ? 0.82 : 0.38 - i * 0.023}
+                />
+              );
+            })}
+          </g>
+        </svg>
       </div>
     </section>
   );

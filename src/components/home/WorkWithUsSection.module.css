@@ -318,61 +318,33 @@
   font-size: 0.88rem;
 }
 
-/* ═════════════════════════════════════════════════════════════════════════
-   BOTTOM NEON LIGHT TRAILS (frame 030 signature aesthetic)
-   ═════════════════════════════════════════════════════════════════════════ */
+/* Contact-to-footer divider */
 .bottomLightContainer {
   position: absolute;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  height: 200px;
+  inset: auto 0 0;
+  height: clamp(110px, 11vw, 176px);
   overflow: hidden;
   pointer-events: none;
-  z-index: 1;
+  background: radial-gradient(ellipse 42% 45% at 50% 54%, rgb(55 144 218 / 8%), transparent);
+  mask-image: linear-gradient(to right, transparent, black 21% 79%, transparent);
 }
 
-.lightStreamTrack {
-  position: relative;
-  width: 100%;
+.ribbon {
+  display: block;
+  width: 112%;
   height: 100%;
+  margin-left: -6%;
 }
 
-.lightWaveSvg {
-  position: absolute;
-  width: 180%;
-  left: -40%;
-  bottom: -20px;
-  height: 180px;
-  pointer-events: none;
-  overflow: visible;
+@media (prefers-reduced-motion: no-preference) {
+  .ribbon {
+    animation: ribbonDrift 16s ease-in-out infinite alternate;
+  }
 }
 
-.lightBeam1 {
-  animation: sweepWave1 12s infinite linear alternate;
-}
-
-.lightBeam2 {
-  animation: sweepWave2 15s infinite linear alternate-reverse;
-}
-
-.lightBeam3 {
-  animation: sweepWave3 9s infinite linear alternate;
-}
-
-@keyframes sweepWave1 {
-  0% { transform: translateX(-6%); }
-  100% { transform: translateX(6%); }
-}
-
-@keyframes sweepWave2 {
-  0% { transform: translateX(5%); }
-  100% { transform: translateX(-5%); }
-}
-
-@keyframes sweepWave3 {
-  0% { transform: translateX(-8%); }
-  100% { transform: translateX(8%); }
+@keyframes ribbonDrift {
+  from { transform: translateX(-3%); }
+  to { transform: translateX(3%); }
 }
 
 /* ─── Responsive ─── */

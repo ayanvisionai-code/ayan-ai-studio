@@ -248,30 +248,23 @@
   height: 100%;
 }
 
-/* 3D Glass Box Icon */
 .iconBox {
   width: 60px;
   height: 60px;
   border-radius: 16px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  backdrop-filter: blur(12px);
+  background: linear-gradient(145deg, var(--accent-light), transparent 95%), #141519;
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 2rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
-  transition: transform 0.3s ease;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 8%), 0 6px 16px rgb(0 0 0 / 20%);
+  transition: border-color 0.2s ease;
 }
 
 .cardItem:hover .iconBox {
-  transform: scale(1.08);
-}
-
-.iconImage {
-  object-fit: contain;
-  width: 44px;
-  height: 44px;
+  border-color: currentColor;
 }
 
 /* Giant Stat Number */

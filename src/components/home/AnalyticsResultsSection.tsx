@@ -2,6 +2,7 @@
 
 import React from "react";
 import Image from "next/image";
+import { Activity, Timer, UserRoundCheck, type LucideIcon } from "lucide-react";
 import styles from "./AnalyticsResultsSection.module.css";
 
 interface AnalyticsCardData {
@@ -10,7 +11,7 @@ interface AnalyticsCardData {
   stat: string;
   title: string;
   description: string;
-  iconSrc: string;
+  Icon: LucideIcon;
   waveSrc: string;
   alt: string;
 }
@@ -23,7 +24,7 @@ const analyticsData: AnalyticsCardData[] = [
     title: "Client Onboarding Cycle",
     description:
       "Automated workflows eliminate 15+ weekly hours of manual contract chasing, intake typing, and proposal assembly.",
-    iconSrc: "/icon-3d-vault.png",
+    Icon: UserRoundCheck,
     waveSrc: "/analytics-wave-1.jpg",
     alt: "3D illuminated fluid neon fibers visualization",
   },
@@ -34,7 +35,7 @@ const analyticsData: AnalyticsCardData[] = [
     title: "Connected System Uptime",
     description:
       "Single event-driven bus routing clean operational state across CRM, databases, and custom applications without brittle zaps.",
-    iconSrc: "/icon-3d-chart.png",
+    Icon: Activity,
     waveSrc: "/analytics-wave-2.jpg",
     alt: "3D cyan emerald feathered fiber optics visualization",
   },
@@ -45,7 +46,7 @@ const analyticsData: AnalyticsCardData[] = [
     title: "Autonomous Response Time",
     description:
       "Multi-stage AI agent pipeline parsing inquiry intent, enriching firmographics, and scheduling meetings instantly 24/7.",
-    iconSrc: "/icon-3d-badge.png",
+    Icon: Timer,
     waveSrc: "/analytics-wave-3.jpg",
     alt: "3D illuminated glass prism columns visualization",
   },
@@ -122,15 +123,8 @@ export default function AnalyticsResultsSection() {
 
                 {/* Card Foreground Content */}
                 <div className={styles.cardContent}>
-                  {/* 3D Glass Box Icon */}
-                  <div className={styles.iconBox}>
-                    <Image
-                      src={card.iconSrc}
-                      alt={card.title}
-                      width={48}
-                      height={48}
-                      className={styles.iconImage}
-                    />
+                  <div className={styles.iconBox} style={{ color: card.accent }} aria-hidden="true">
+                    <card.Icon size={30} strokeWidth={1.8} />
                   </div>
 
                   {/* Big Stat */}
