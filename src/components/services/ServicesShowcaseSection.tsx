@@ -127,7 +127,15 @@ const showcaseServices: ServiceShowcaseItem[] = [
     ctaText: "Explore AI Chat Assistants →",
     ctaHref: "/solutions#integrated",
     visualAlignment: "right",
-    VisualComponent: ChatAssistantsVisual,
+    VisualComponent: () => (
+      <SplineSceneViewer
+        url="/assistant-robot.spline"
+        disableZoom
+        className={styles.assistantRobot}
+        label="Interactive AI chat assistant robot"
+        fallback={<ChatAssistantsVisual />}
+      />
+    ),
   },
 ];
 
@@ -145,6 +153,7 @@ export default function ServicesShowcaseSection() {
           return (
             <article
               key={service.id}
+              id={service.id === "chat-assistants" ? service.id : undefined}
               className={`${styles.serviceRow} ${isVisualLeft ? styles.visualLeftRow : styles.visualRightRow}`}
               style={{ "--service-accent": service.accent } as React.CSSProperties}
             >

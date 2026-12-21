@@ -56,6 +56,16 @@
 }
 
 /* Visual Column */
+@media (min-width: 1081px) {
+  .assistantRobot {
+    translate: clamp(42px, 5vw, 96px) 0;
+  }
+}
+
+.serviceRow[id="chat-assistants"] {
+  scroll-margin-top: var(--nav-height);
+}
+
 .visualCol {
   flex: 1;
   display: flex;

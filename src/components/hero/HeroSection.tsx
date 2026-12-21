@@ -1,19 +1,10 @@
 "use client";
 
-import { useRef, useState, useEffect } from "react";
+import { useRef } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
+import HeroSplineEarth from "./HeroSplineEarth";
 import styles from "./HeroSection.module.css";
-
-// Dynamically import 3D components (browser-only)
-const InteractiveGlobe = dynamic(() => import("./InteractiveGlobe"), {
-  ssr: false,
-  loading: () => (
-    <div className={styles.globeFallback}>
-      <div className={styles.globeFallbackCircle} />
-    </div>
-  ),
-});
 
 const AbstractWaves = dynamic(() => import("./AbstractWaves"), {
   ssr: false,
@@ -21,19 +12,6 @@ const AbstractWaves = dynamic(() => import("./AbstractWaves"), {
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const [webGLSupported, setWebGLSupported] = useState(true);
-
-  useEffect(() => {
-    // Test WebGL support
-    try {
-      const canvas = document.createElement("canvas");
-      const gl =
-        canvas.getContext("webgl2") || canvas.getContext("webgl");
-      if (!gl) setWebGLSupported(false);
-    } catch {
-      setWebGLSupported(false);
-    }
-  }, []);
 
   const handleScrollClick = () => {
     const next = sectionRef.current?.nextElementSibling;
@@ -80,17 +58,9 @@ export default function HeroSection() {
           </div>
         </div>
 
-        {/* Right: 3D globe */}
+        {/* Right: Cinematic Interactive Spline 3D Earth */}
         <div className={styles.heroRight}>
-          {webGLSupported ? (
-            <div className={styles.globeContainer}>
-              <InteractiveGlobe />
-            </div>
-          ) : (
-            <div className={styles.globeFallback}>
-              <div className={styles.globeFallbackCircle} />
-            </div>
-          )}
+          <HeroSplineEarth />
         </div>
       </div>
 

@@ -43,6 +43,7 @@
   transition: color 0.25s ease, opacity 0.25s ease;
   position: relative;
   padding: 0.4rem 0;
+  white-space: nowrap;
 }
 
 .links a:hover {
@@ -87,6 +88,8 @@
   box-shadow: 0 4px 20px rgba(15, 182, 184, 0.25);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   text-decoration: none !important;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .ctaButton:hover {
@@ -188,7 +191,14 @@
   margin-top: 1rem;
 }
 
-@media (max-width: 900px) {
+@media (max-width: 1280px) {
+  .links {
+    gap: 1.5rem;
+  }
+}
+
+/* Switch cleanly to hamburger menu before links wrap or collide (fixes iPad Pro 13 portrait) */
+@media (max-width: 1120px) {
   .links, .cta {
     display: none;
   }

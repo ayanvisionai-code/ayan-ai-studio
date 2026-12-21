@@ -27,9 +27,12 @@
   height: 100%;
   object-fit: cover;
   object-position: bottom left;
-  opacity: 0.95;
-  filter: contrast(1.05) saturate(1.1);
+  opacity: 0.58;
+  filter: contrast(1.04) saturate(0.95);
   mix-blend-mode: screen;
+  /* Softly mask wave ribbons toward the bottom-left so they never compete with CTAs or the Earth */
+  mask-image: radial-gradient(ellipse 68% 62% at 14% 92%, #000 18%, rgba(0, 0, 0, 0.4) 55%, transparent 86%);
+  -webkit-mask-image: radial-gradient(ellipse 68% 62% at 14% 92%, #000 18%, rgba(0, 0, 0, 0.4) 55%, transparent 86%);
 }
 
 /* Subtle ambient warmth glow at the bottom-left base */
@@ -37,14 +40,14 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 65vw;
-  height: 60vh;
-  max-width: 900px;
+  width: 55vw;
+  height: 50vh;
+  max-width: 780px;
   background: radial-gradient(
     ellipse at 12% 88%,
-    rgba(255, 110, 60, 0.12) 0%,
-    rgba(239, 72, 216, 0.09) 25%,
-    rgba(0, 217, 255, 0.06) 45%,
+    rgba(255, 110, 60, 0.08) 0%,
+    rgba(239, 72, 216, 0.06) 25%,
+    rgba(0, 217, 255, 0.04) 45%,
     transparent 70%
   );
   pointer-events: none;
@@ -56,11 +59,11 @@
   position: absolute;
   bottom: 0;
   left: 0;
-  width: 75%;
-  height: 65%;
+  width: 62%;
+  height: 54%;
   pointer-events: none;
   mix-blend-mode: screen;
-  opacity: 0.85;
+  opacity: 0.52;
 }
 
 @keyframes ribbonBreathe {
@@ -79,29 +82,30 @@
 }
 
 /* Tablet & Mobile responsive adjustments */
-@media (max-width: 1024px) {
+@media (max-width: 1080px) {
   .ribbonImage {
-    opacity: 0.85;
+    opacity: 0.48;
   }
   .specularCanvas {
-    width: 90%;
-    height: 55%;
+    width: 85%;
+    height: 48%;
+    opacity: 0.4;
   }
 }
 
 @media (max-width: 640px) {
   .ribbonImage {
-    opacity: 0.75;
+    opacity: 0.3;
   }
   .ambientGlow {
-    width: 90vw;
-    height: 40vh;
-    opacity: 0.7;
+    width: 80vw;
+    height: 30vh;
+    opacity: 0.42;
   }
   .specularCanvas {
-    width: 100%;
-    height: 45%;
-    opacity: 0.65;
+    width: 85%;
+    height: 32%;
+    opacity: 0.25;
   }
 }
 

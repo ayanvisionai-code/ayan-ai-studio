@@ -36,253 +36,797 @@
   pointer-events: none;
 }
 
-/* ─── Service 02: Browser Architecture Frame ─── */
+/* ─── Service 02: 3D Glass Browser Architecture Stage ─── */
+.webBackdropGrid {
+  position: absolute;
+  inset: -4% -6%;
+  background-image:
+    radial-gradient(rgba(56, 189, 248, 0.22) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 15%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.75) 15%, transparent 72%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.webStage {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  perspective: 1200px;
+  z-index: 1;
+  padding: 1.5rem 0.5rem;
+}
+
+.webScene {
+  position: relative;
+  width: 100%;
+  transform-style: preserve-3d;
+  transform: rotateY(-11deg) rotateX(6deg);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: webStageFloat 7s ease-in-out infinite;
+}
+
+.visualContainer:hover .webScene {
+  animation-play-state: paused;
+  transform: rotateY(-3deg) rotateX(2deg) scale(1.018);
+}
+
+@keyframes webStageFloat {
+  0%, 100% {
+    transform: rotateY(-11deg) rotateX(6deg) translateY(0px);
+  }
+  50% {
+    transform: rotateY(-9deg) rotateX(4.5deg) translateY(-7px);
+  }
+}
+
+/* Physical 3D backing layer for depth */
+.browserBackPlate {
+  position: absolute;
+  inset: 10px -10px -12px 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.14) 0%, rgba(37, 99, 235, 0.06) 55%, rgba(16, 185, 129, 0.08) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  transform: translateZ(-26px);
+  box-shadow: 0 35px 80px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+}
+
 .browserFrame {
   position: relative;
   width: 100%;
-  height: 380px;
-  background: #0B0E12;
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: 12px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 30px rgba(56, 189, 248, 0.1);
+  height: 365px;
+  background: linear-gradient(165deg, rgba(16, 22, 32, 0.96) 0%, rgba(8, 11, 16, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  border-radius: 16px;
+  box-shadow:
+    0 32px 70px rgba(0, 0, 0, 0.88),
+    0 0 48px rgba(56, 189, 248, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 0 0 1px rgba(56, 189, 248, 0.06);
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  transform: translateZ(0px);
+}
+
+.browserTopSheen {
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(125, 211, 252, 0.85) 50%, transparent 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.7);
+  z-index: 4;
+  pointer-events: none;
 }
 
 .browserHeader {
-  height: 38px;
-  background: #11161C;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  height: 40px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.015) 100%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   display: flex;
   align-items: center;
-  padding: 0 1rem;
-  gap: 1rem;
+  justify-content: space-between;
+  padding: 0 0.95rem;
+  gap: 0.75rem;
 }
 
 .windowControls {
   display: flex;
   gap: 6px;
+  flex-shrink: 0;
 }
 
 .dot {
-  width: 8px;
-  height: 8px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
+  box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.35);
 }
-.dotRed { background: #EF4444; }
-.dotYellow { background: #F59E0B; }
-.dotGreen { background: #10B981; }
+.dotRed { background: #F87171; }
+.dotYellow { background: #FBBF24; }
+.dotGreen { background: #34D399; }
 
 .addressBar {
   flex: 1;
-  max-width: 280px;
-  height: 22px;
-  background: #07090C;
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 4px;
+  max-width: 245px;
+  height: 23px;
+  background: rgba(3, 6, 10, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 6px;
   display: flex;
   align-items: center;
-  padding: 0 8px;
+  justify-content: center;
+  padding: 0 10px;
   gap: 6px;
+  min-width: 0;
 }
 
-.lockIcon {
-  font-size: 0.65rem;
-  opacity: 0.7;
+.lockSvg {
+  width: 10px;
+  height: 10px;
+  color: #34D399;
+  flex-shrink: 0;
 }
 
 .addressText {
-  font-size: 0.68rem;
-  color: rgba(255, 255, 255, 0.45);
-  letter-spacing: 0.02em;
+  font-size: 0.66rem;
+  font-weight: 500;
+  color: rgba(226, 232, 240, 0.72);
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.edgeBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.28);
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: #6EE7B7;
+  flex-shrink: 0;
+}
+
+.edgeDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 8px #34D399;
 }
 
 .browserCanvas {
   position: relative;
   flex: 1;
-  padding: 1.5rem;
-  background: #080A0D;
+  padding: 1.1rem 1.2rem 1.15rem;
+  background:
+    radial-gradient(ellipse at 78% 18%, rgba(56, 189, 248, 0.11) 0%, transparent 55%),
+    radial-gradient(ellipse at 15% 85%, rgba(37, 99, 235, 0.09) 0%, transparent 55%),
+    #070A0F;
   overflow: hidden;
-}
-
-.canvasHero {
   display: flex;
   flex-direction: column;
-  gap: 0.65rem;
-  max-width: 260px;
+  justify-content: space-between;
 }
 
-.canvasBadge {
-  width: 70px;
-  height: 10px;
-  background: rgba(56, 189, 248, 0.25);
-  border-radius: 100px;
-}
-
-.canvasHeading {
-  width: 190px;
-  height: 22px;
-  background: rgba(255, 255, 255, 0.14);
-  border-radius: 4px;
-}
-
-.canvasSubheading {
-  width: 140px;
-  height: 12px;
-  background: rgba(255, 255, 255, 0.06);
-  border-radius: 3px;
-}
-
-.canvasBtnRow {
-  display: flex;
-  gap: 8px;
-  margin-top: 0.4rem;
-}
-
-.canvasPrimaryBtn {
-  width: 76px;
-  height: 22px;
-  background: #38BDF8;
-  border-radius: 4px;
-}
-
-.canvasSecondaryBtn {
-  width: 58px;
-  height: 22px;
-  background: rgba(255, 255, 255, 0.07);
-  border-radius: 4px;
-}
-
-/* Floating Metrics */
-.floatingMetric {
+.canvasLightSweep {
   position: absolute;
-  background: #11161D;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 8px;
-  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.85);
-  display: flex;
-  align-items: center;
-  z-index: 2;
-  transition: transform 0.3s ease;
+  inset: -20% -60%;
+  background: linear-gradient(
+    115deg,
+    transparent 42%,
+    rgba(125, 211, 252, 0.055) 50%,
+    transparent 58%
+  );
+  animation: canvasSweep 6.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 3;
 }
 
-.metricSpeed {
-  top: 1.5rem;
-  right: 1.5rem;
-  padding: 0.65rem 0.9rem;
-  gap: 0.75rem;
-  border-color: rgba(16, 185, 129, 0.3);
-}
-
-.metricVal {
-  font-family: var(--font-anton), Anton, sans-serif;
-  font-size: 1.6rem;
-  line-height: 1;
-  color: #10B981;
-}
-
-.metricLabelCol {
-  display: flex;
-  flex-direction: column;
-}
-
-.metricTitle {
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: #FFFFFF;
-}
-
-.metricSub {
-  font-size: 0.62rem;
-  color: rgba(255, 255, 255, 0.45);
-}
-
-.metricConversion {
-  bottom: 1.5rem;
-  right: 1.5rem;
-  padding: 0.85rem 1.1rem;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.2rem;
-  border-color: rgba(56, 189, 248, 0.3);
-}
-
-.conversionTag {
-  font-size: 0.58rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  color: #38BDF8;
-}
-
-.conversionNum {
-  font-family: var(--font-anton), Anton, sans-serif;
-  font-size: 1.8rem;
-  line-height: 1;
-  color: #FFFFFF;
-}
-
-.conversionLabel {
-  font-size: 0.65rem;
-  color: rgba(255, 255, 255, 0.5);
+@keyframes canvasSweep {
+  0% { transform: translateX(-35%); }
+  55%, 100% { transform: translateX(45%); }
 }
 
 .gridOverlay {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  z-index: 0;
 }
 .gridLineV {
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 60%;
+  left: 52%;
   width: 1px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.035);
 }
 .gridLineH {
   position: absolute;
   left: 0;
   right: 0;
-  top: 45%;
+  top: 72%;
   height: 1px;
-  background: rgba(255, 255, 255, 0.03);
+  background: rgba(255, 255, 255, 0.035);
 }
 
-/* ─── Service 03: Radar Matrix ─── */
+/* Mini Website Navigation */
+.miniNav {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.miniBrand {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.miniBrandMark {
+  width: 12px;
+  height: 12px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.55);
+}
+
+.miniBrandText {
+  width: 44px;
+  height: 6px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.miniNavLinks {
+  display: flex;
+  gap: 10px;
+}
+
+.miniNavLink {
+  width: 24px;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.miniNavPill {
+  width: 42px;
+  height: 14px;
+  border-radius: 99px;
+  background: rgba(56, 189, 248, 0.18);
+  border: 1px solid rgba(56, 189, 248, 0.4);
+}
+
+/* Mini Hero Split Layout */
+.miniHeroSplit {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.6rem 0;
+}
+
+.canvasHero {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.canvasEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  width: fit-content;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.12);
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  font-size: 0.52rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: #7DD3FC;
+}
+
+.eyebrowPulseDot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #38BDF8;
+  box-shadow: 0 0 6px #38BDF8;
+}
+
+.canvasHeadingWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.canvasHeading {
+  width: 96%;
+  height: 14px;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.88) 0%, rgba(186, 230, 253, 0.62) 100%);
+  border-radius: 4px;
+}
+
+.canvasHeadingShort {
+  width: 68%;
+  height: 14px;
+  background: linear-gradient(90deg, rgba(125, 211, 252, 0.78) 0%, rgba(56, 189, 248, 0.35) 100%);
+  border-radius: 4px;
+}
+
+.canvasSubWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.canvasSubheading {
+  width: 88%;
+  height: 6px;
+  background: rgba(148, 163, 184, 0.28);
+  border-radius: 99px;
+}
+
+.canvasSubheadingShort {
+  width: 62%;
+  height: 6px;
+  background: rgba(148, 163, 184, 0.18);
+  border-radius: 99px;
+}
+
+.canvasBtnRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0.25rem;
+}
+
+.canvasPrimaryBtn {
+  height: 25px;
+  padding: 0 11px;
+  background: linear-gradient(135deg, #38BDF8 0%, #2563EB 100%);
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+.btnArrowSvg {
+  width: 10px;
+  height: 10px;
+}
+
+.canvasSecondaryBtn {
+  width: 50px;
+  height: 25px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 6px;
+}
+
+/* Mini Funnel Sparkline Card inside Browser */
+.sparkPanel {
+  background: linear-gradient(160deg, rgba(17, 24, 39, 0.85) 0%, rgba(10, 14, 23, 0.92) 100%);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+  border-radius: 10px;
+  padding: 0.65rem 0.7rem 0.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 12px 26px rgba(0, 0, 0, 0.45);
+}
+
+.sparkHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sparkTitle {
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: rgba(226, 232, 240, 0.82);
+}
+
+.sparkLiveTag {
+  font-size: 0.48rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #34D399;
+  background: rgba(16, 185, 129, 0.14);
+  padding: 1px 5px;
+  border-radius: 99px;
+}
+
+.sparkSvg {
+  width: 100%;
+  height: 68px;
+  display: block;
+}
+
+.sparkFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.54rem;
+  color: rgba(148, 163, 184, 0.8);
+  padding-top: 2px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.sparkDelta {
+  font-weight: 700;
+  color: #34D399;
+}
+
+/* Bottom Mini Bento Strip */
+.miniBentoRow {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.55rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.miniBentoTile {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 8px;
+  padding: 0.45rem 0.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.miniBentoLabel {
+  font-size: 0.5rem;
+  font-weight: 600;
+  letter-spacing: 0.09em;
+  color: rgba(148, 163, 184, 0.65);
+}
+
+.miniBentoVal {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #F1F5F9;
+}
+
+/* ─── Elevated Floating 3D Glass Metric Cards ─── */
+.floatingMetric {
+  position: absolute;
+  background: linear-gradient(155deg, rgba(20, 27, 38, 0.92) 0%, rgba(10, 14, 21, 0.94) 100%);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  box-shadow:
+    0 22px 45px rgba(0, 0, 0, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  z-index: 6;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Card 1: Lighthouse Gauge (Top-Right) */
+.metricSpeed {
+  top: -22px;
+  right: -18px;
+  padding: 0.65rem 0.95rem 0.65rem 0.7rem;
+  gap: 0.65rem;
+  border-color: rgba(52, 211, 153, 0.35);
+  box-shadow:
+    0 22px 45px rgba(0, 0, 0, 0.8),
+    0 0 28px rgba(16, 185, 129, 0.16),
+    inset 0 1px 0 rgba(110, 231, 183, 0.25);
+  transform: translateZ(48px);
+}
+
+.gaugeWrap {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.gaugeSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.gaugeTrack {
+  fill: rgba(16, 185, 129, 0.08);
+  stroke: rgba(16, 185, 129, 0.18);
+  stroke-width: 4;
+}
+
+.gaugeArc {
+  fill: none;
+  stroke: url(#lhRingGrad);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 144.5;
+  stroke-dashoffset: 3.2;
+  filter: drop-shadow(0 0 4px rgba(52, 211, 153, 0.65));
+}
+
+.metricVal {
+  font-family: var(--font-anton), Anton, sans-serif;
+  font-size: 1.15rem;
+  line-height: 1;
+  color: #34D399;
+  position: relative;
+  z-index: 1;
+}
+
+.metricLabelCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.metricTitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #F8FAFC;
+  white-space: nowrap;
+}
+
+.metricSub {
+  font-size: 0.6rem;
+  color: rgba(148, 163, 184, 0.8);
+  white-space: nowrap;
+}
+
+/* Card 2: Lead Capture Velocity (Bottom-Right) */
+.metricConversion {
+  bottom: -24px;
+  right: -14px;
+  padding: 0.85rem 1.05rem;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  border-color: rgba(56, 189, 248, 0.38);
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.85),
+    0 0 32px rgba(56, 189, 248, 0.18),
+    inset 0 1px 0 rgba(125, 211, 252, 0.25);
+  transform: translateZ(62px);
+}
+
+.conversionHeader {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.conversionDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #38BDF8;
+  box-shadow: 0 0 8px #38BDF8;
+}
+
+.conversionTag {
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #7DD3FC;
+}
+
+.conversionMainRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.85rem;
+}
+
+.conversionNum {
+  font-family: var(--font-anton), Anton, sans-serif;
+  font-size: 1.9rem;
+  line-height: 0.95;
+  background: linear-gradient(180deg, #FFFFFF 20%, #7DD3FC 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.miniBars {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 26px;
+  padding-bottom: 2px;
+}
+
+.miniBars span {
+  width: 5px;
+  border-radius: 2px;
+  background: linear-gradient(180deg, #38BDF8 0%, rgba(37, 99, 235, 0.45) 100%);
+  box-shadow: 0 0 6px rgba(56, 189, 248, 0.35);
+}
+
+.miniBars span:last-child {
+  background: linear-gradient(180deg, #34D399 0%, #38BDF8 100%);
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+}
+
+.conversionLabel {
+  font-size: 0.62rem;
+  color: rgba(148, 163, 184, 0.85);
+}
+
+/* Card 3: Global Edge Pill (Bottom-Left) */
+.metricDeploy {
+  bottom: -14px;
+  left: -14px;
+  padding: 0.48rem 0.8rem;
+  border-radius: 999px;
+  gap: 0.45rem;
+  border-color: rgba(255, 255, 255, 0.14);
+  transform: translateZ(38px);
+}
+
+.deployPulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #34D399;
+  box-shadow: 0 0 10px #34D399;
+  animation: pulseDot 2s ease-in-out infinite;
+}
+
+.deployText {
+  font-size: 0.62rem;
+  font-weight: 500;
+  color: rgba(226, 232, 240, 0.85);
+}
+
+.deploySla {
+  font-size: 0.62rem;
+  font-weight: 700;
+  color: #34D399;
+  padding-left: 0.4rem;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+/* ─── Service 03: 3D Tilted Geo-Radar Platform ─── */
+.seoStage {
+  position: relative;
+  width: 100%;
+  max-width: 500px;
+  min-height: 410px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 1100px;
+  z-index: 1;
+}
+
+.seoScene {
+  position: relative;
+  width: 100%;
+  height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  isolation: isolate;
+}
+
+.radarTiltPlane {
+  position: relative;
+  z-index: 1;
+  width: 370px;
+  height: 370px;
+  transform-style: preserve-3d;
+  transform: perspective(1100px) rotateX(48deg) rotateZ(-6deg) translateY(16px);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  animation: radarDeckFloat 7.5s ease-in-out infinite;
+}
+
+.visualContainer:hover .radarTiltPlane {
+  animation-play-state: paused;
+  transform: perspective(1100px) rotateX(40deg) rotateZ(-2deg) translateY(8px) scale(1.03);
+}
+
+@keyframes radarDeckFloat {
+  0%, 100% {
+    transform: perspective(1100px) rotateX(48deg) rotateZ(-6deg) translateY(16px);
+  }
+  50% {
+    transform: perspective(1100px) rotateX(45deg) rotateZ(-4deg) translateY(8px);
+  }
+}
+
+/* Physical 3D Disc Rim Thickness */
+.radarRimPlate {
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, #061611 0%, #020806 100%);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  transform: translateZ(-18px);
+  box-shadow:
+    0 28px 65px rgba(0, 0, 0, 0.92),
+    0 0 55px rgba(16, 185, 129, 0.18);
+  pointer-events: none;
+}
+
 .radarMatrix {
   position: relative;
-  width: 380px;
-  height: 380px;
+  width: 100%;
+  height: 100%;
   border-radius: 50%;
-  background: radial-gradient(circle at center, #0B110E 0%, #060907 70%, #030504 100%);
-  border: 1px solid rgba(16, 185, 129, 0.15);
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.9), 0 0 35px rgba(16, 185, 129, 0.1);
+  background:
+    radial-gradient(circle at center, rgba(16, 185, 129, 0.14) 0%, #07120E 38%, #040907 72%, #020504 100%);
+  border: 1.5px solid rgba(52, 211, 153, 0.34);
+  box-shadow:
+    0 0 40px rgba(16, 185, 129, 0.16),
+    inset 0 0 36px rgba(16, 185, 129, 0.12),
+    inset 0 1px 0 rgba(167, 243, 208, 0.35);
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
 }
 
-.radarRingOuter {
+.radarSvgOverlay {
   position: absolute;
-  inset: 30px;
-  border-radius: 50%;
-  border: 1px solid rgba(16, 185, 129, 0.1);
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none;
 }
 
-.radarRingMid {
+.radarRingOuter {
   position: absolute;
-  inset: 80px;
+  inset: 28px;
   border-radius: 50%;
   border: 1px solid rgba(16, 185, 129, 0.18);
 }
 
+.radarRingMid {
+  position: absolute;
+  inset: 78px;
+  border-radius: 50%;
+  border: 1px solid rgba(52, 211, 153, 0.24);
+}
+
 .radarRingInner {
   position: absolute;
-  inset: 130px;
+  inset: 128px;
   border-radius: 50%;
-  border: 1px solid rgba(16, 185, 129, 0.3);
+  border: 1px solid rgba(110, 231, 183, 0.34);
 }
 
 .radarCrosshairH {
@@ -290,7 +834,8 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: rgba(16, 185, 129, 0.08);
+  background: linear-gradient(90deg, transparent 0%, rgba(52, 211, 153, 0.2) 50%, transparent 100%);
+  z-index: 1;
 }
 
 .radarCrosshairV {
@@ -298,7 +843,8 @@
   top: 0;
   bottom: 0;
   width: 1px;
-  background: rgba(16, 185, 129, 0.08);
+  background: linear-gradient(180deg, transparent 0%, rgba(52, 211, 153, 0.2) 50%, transparent 100%);
+  z-index: 1;
 }
 
 .radarSweepLine {
@@ -308,11 +854,13 @@
   background: conic-gradient(
     from 0deg,
     transparent 0deg,
-    transparent 280deg,
-    rgba(16, 185, 129, 0.06) 320deg,
-    rgba(125, 255, 50, 0.35) 360deg
+    transparent 265deg,
+    rgba(16, 185, 129, 0.08) 315deg,
+    rgba(125, 255, 50, 0.38) 358deg,
+    rgba(220, 252, 231, 0.72) 360deg
   );
-  animation: radarRotate 4s linear infinite;
+  animation: radarRotate 4.2s linear infinite;
+  z-index: 1;
 }
 
 @keyframes radarRotate {
@@ -320,92 +868,277 @@
   to { transform: rotate(360deg); }
 }
 
-.geoHubPin {
+.radarCenterBase {
   position: relative;
-  z-index: 5;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pinHead {
   width: 22px;
   height: 22px;
   border-radius: 50%;
-  background: #10B981;
-  box-shadow: 0 0 16px #10B981, 0 0 25px rgba(16, 185, 129, 0.8);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.pinCoreDot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #FFFFFF;
+  background: radial-gradient(circle, #7DFF32 0%, #10B981 55%, rgba(16, 185, 129, 0.15) 100%);
+  box-shadow: 0 0 22px rgba(52, 211, 153, 0.9), 0 0 40px rgba(125, 255, 50, 0.45);
+  z-index: 4;
 }
 
 .pinPulseRipple {
   position: absolute;
-  width: 50px;
-  height: 50px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
-  border: 1.5px solid rgba(16, 185, 129, 0.6);
-  animation: rippleOut 2.5s ease-out infinite;
+  border: 1.5px solid rgba(52, 211, 153, 0.65);
+  animation: rippleOut 2.8s ease-out infinite;
+  z-index: 3;
+}
+
+.pinPulseRippleDelay {
+  animation-delay: 1.4s;
 }
 
 @keyframes rippleOut {
-  0% { transform: scale(0.4); opacity: 1; }
-  100% { transform: scale(2.2); opacity: 0; }
+  0% { transform: scale(0.35); opacity: 0.95; }
+  100% { transform: scale(2.8); opacity: 0; }
 }
 
-.geoNode {
+/* Upright 3D Beacon Tower standing above the radar floor */
+.geoBeaconTower {
   position: absolute;
-  background: #0E1511;
-  border: 1px solid rgba(16, 185, 129, 0.3);
-  border-radius: 6px;
-  padding: 0.4rem 0.65rem;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -86%);
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  z-index: 6;
+  pointer-events: none;
+  animation: beaconHover 3.8s ease-in-out infinite;
+}
+
+@keyframes beaconHover {
+  0%, 100% { transform: translate(-50%, -86%); }
+  50% { transform: translate(-50%, -93%); }
+}
+
+.beaconShaft {
+  width: 2px;
+  height: 58px;
+  background: linear-gradient(180deg, rgba(125, 255, 50, 0.85) 0%, rgba(16, 185, 129, 0.12) 100%);
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.7);
+}
+
+.beaconPinHead {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: linear-gradient(135deg, #A7F3D0 0%, #10B981 48%, #047857 100%);
+  border: 1px solid rgba(236, 253, 245, 0.65);
+  box-shadow:
+    0 12px 28px rgba(0, 0, 0, 0.75),
+    0 0 24px rgba(52, 211, 153, 0.75);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.beaconPinCore {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #FFFFFF;
+  box-shadow: 0 0 10px #FFFFFF;
+}
+
+/* Elevated Frosted Glass Floating Cards */
+.seoGlassCard {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(155deg, rgba(14, 26, 22, 0.94) 0%, rgba(7, 13, 11, 0.96) 100%);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  border-radius: 12px;
+  box-shadow:
+    0 20px 44px rgba(0, 0, 0, 0.84),
+    inset 0 1px 0 rgba(167, 243, 208, 0.24);
+  z-index: 10;
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.visualContainer:hover .seoGlassCard {
+  box-shadow:
+    0 24px 50px rgba(0, 0, 0, 0.88),
+    0 0 26px rgba(16, 185, 129, 0.22),
+    inset 0 1px 0 rgba(167, 243, 208, 0.34);
+}
+
+/* Card 1: Top-Right #1 Map Pack Leader */
+.seoCardRank {
+  top: 18px;
+  right: -8px;
+  padding: 0.65rem 0.9rem 0.65rem 0.65rem;
+  gap: 0.65rem;
+  border-color: rgba(125, 255, 50, 0.42);
+  box-shadow:
+    0 22px 45px rgba(0, 0, 0, 0.84),
+    0 0 28px rgba(125, 255, 50, 0.16),
+    inset 0 1px 0 rgba(217, 249, 157, 0.3);
+}
+
+.seoRankBadge {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, rgba(125, 255, 50, 0.22) 0%, rgba(16, 185, 129, 0.14) 100%);
+  border: 1px solid rgba(125, 255, 50, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-anton), Anton, sans-serif;
+  font-size: 1.08rem;
+  color: #7DFF32;
+  flex-shrink: 0;
+  text-shadow: 0 0 12px rgba(125, 255, 50, 0.55);
+}
+
+.seoCardTextCol {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.seoCardTitle {
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #F8FAFC;
+  white-space: nowrap;
+}
+
+.seoRankMeta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.seoStars {
+  font-size: 0.6rem;
+  letter-spacing: 1px;
+  color: #FBBF24;
+  line-height: 1;
+}
+
+.seoMetaText {
+  font-size: 0.6rem;
+  color: rgba(148, 163, 184, 0.85);
+  white-space: nowrap;
+}
+
+/* Card 2: Top-Left Live Geo-Scan Pill */
+.seoCardLive {
+  top: 34px;
+  left: 0;
+  padding: 0.42rem 0.78rem;
+  border-radius: 999px;
+  gap: 0.45rem;
+  border-color: rgba(52, 211, 153, 0.3);
+}
+
+.seoLiveDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #7DFF32;
+  box-shadow: 0 0 10px #7DFF32;
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+.seoLiveText {
+  font-size: 0.54rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #A7F3D0;
+  white-space: nowrap;
+}
+
+/* Card 3: Left Geo Proximity */
+.seoCardProximity {
+  bottom: 66px;
+  left: -12px;
+  padding: 0.6rem 0.88rem 0.6rem 0.62rem;
+  gap: 0.6rem;
+}
+
+.seoIconBox {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.seoSvgIcon {
+  width: 15px;
+  height: 15px;
+}
+
+/* Card 4: Bottom-Right Citation Match */
+.seoCardCitation {
+  bottom: 12px;
+  right: -4px;
+  padding: 0.7rem 0.9rem;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+  min-width: 186px;
+}
+
+.seoCitationHeader {
   display: flex;
   align-items: center;
   gap: 0.45rem;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.8);
-  z-index: 4;
 }
 
-.nodeRank1 {
-  top: 18%;
-  right: 12%;
-  border-color: rgba(125, 255, 50, 0.5);
-  box-shadow: 0 0 15px rgba(125, 255, 50, 0.2);
+.seoIconBoxSmall {
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.25);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
 }
 
-.rankNum {
-  font-family: var(--font-anton), Anton, sans-serif;
-  font-size: 1rem;
+.seoSvgIconSmall {
+  width: 13px;
+  height: 13px;
+}
+
+.seoPctBadge {
+  margin-left: auto;
+  font-size: 0.62rem;
+  font-weight: 700;
   color: #7DFF32;
 }
 
-.nodeSignals {
-  bottom: 22%;
-  left: 10%;
+.seoProgressTrack {
+  width: 100%;
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
 }
 
-.nodeAuthority {
-  top: 32%;
-  left: 8%;
-}
-
-.signalIcon {
-  font-size: 0.75rem;
-  color: #10B981;
-}
-
-.nodeLabel {
-  font-size: 0.65rem;
-  font-weight: 500;
-  color: #FFFFFF;
-  letter-spacing: 0.02em;
+.seoProgressFill {
+  width: 96%;
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #10B981 0%, #34D399 55%, #7DFF32 100%);
+  box-shadow: 0 0 10px rgba(125, 255, 50, 0.55);
 }
 
 /* ─── Service 04: AI Chat Assistants Matrix ─── */
@@ -562,13 +1295,74 @@
 @media (max-width: 768px) {
   .visualContainer {
     max-width: 100%;
-    min-height: 340px;
+    min-height: 360px;
+  }
+  .webStage {
+    padding: 1.75rem 0.25rem;
+  }
+  .webScene {
+    transform: rotateY(-4deg) rotateX(3deg);
+    animation: none;
   }
   .browserFrame {
+    height: 330px;
+  }
+  .miniHeroSplit {
+    gap: 0.65rem;
+  }
+  .metricSpeed {
+    top: -18px;
+    right: -4px;
+    padding: 0.5rem 0.75rem 0.5rem 0.55rem;
+  }
+  .metricConversion {
+    bottom: -20px;
+    right: -4px;
+    padding: 0.65rem 0.85rem;
+  }
+  .metricDeploy {
+    bottom: -12px;
+    left: 2px;
+  }
+  .seoStage {
+    min-height: 330px;
+  }
+  .seoScene {
     height: 320px;
   }
-  .radarMatrix {
-    width: 320px;
-    height: 320px;
+  .radarTiltPlane {
+    width: 300px;
+    height: 300px;
+    animation: none;
+  }
+  .seoCardRank {
+    top: 8px;
+    right: 0;
+  }
+  .seoCardLive {
+    top: 22px;
+    left: 2px;
+  }
+  .seoCardProximity {
+    bottom: 72px;
+    left: 0;
+  }
+  .seoCardCitation {
+    bottom: 6px;
+    right: 0;
+    min-width: 164px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .webScene,
+  .canvasLightSweep,
+  .deployPulse,
+  .radarTiltPlane,
+  .radarSweepLine,
+  .pinPulseRipple,
+  .geoBeaconTower,
+  .seoLiveDot {
+    animation: none;
   }
 }
