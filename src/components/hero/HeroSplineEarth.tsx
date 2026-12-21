@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { preload } from "react-dom";
 import type { Application } from "@splinetool/runtime";
 import styles from "./HeroSplineEarth.module.css";
 
@@ -14,6 +15,7 @@ const SPLINE_EARTH_SCENE_URL =
  * architecture as `SplineSceneViewer.tsx` (AI Automation section).
  */
 export default function HeroSplineEarth() {
+  preload(SPLINE_EARTH_SCENE_URL, { as: "fetch", crossOrigin: "anonymous" });
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const appRef = useRef<Application | null>(null);
@@ -29,13 +31,6 @@ export default function HeroSplineEarth() {
 
     const init = async () => {
       try {
-        const testCanvas = document.createElement("canvas");
-        const gl =
-          testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
-        if (!gl) {
-          throw new Error("WebGL is not supported");
-        }
-
         const { Application } = await import("@splinetool/runtime");
         if (isCancelled || !canvasRef.current) return;
 
@@ -110,6 +105,7 @@ export default function HeroSplineEarth() {
         </div>
       ) : (
         <div ref={containerRef} className={styles.canvasFrame}>
+          <div aria-hidden="true" className={styles.preview} data-ready={isLoaded} />
           <canvas
             ref={canvasRef}
             aria-label="Interactive 3D Earth — Ayan AI Studio global digital systems"

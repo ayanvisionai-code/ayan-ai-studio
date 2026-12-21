@@ -130,6 +130,7 @@ const showcaseServices: ServiceShowcaseItem[] = [
     VisualComponent: () => (
       <SplineSceneViewer
         url="/assistant-robot.spline"
+        compressedUrl="/assistant-robot.spline.gz"
         disableZoom
         className={styles.assistantRobot}
         label="Interactive AI chat assistant robot"

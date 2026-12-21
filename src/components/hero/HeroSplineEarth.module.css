@@ -43,6 +43,18 @@
   justify-content: center;
 }
 
+.preview {
+  position: absolute;
+  inset: 0;
+  background: url("/earth-preview.webp") center / contain no-repeat;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.preview[data-ready="true"] {
+  opacity: 0;
+}
+
 .splineCanvas {
   width: 100%;
   height: 100%;
@@ -51,7 +63,7 @@
   border: none;
   outline: none;
   opacity: 0;
-  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: opacity 0.25s ease;
   pointer-events: auto;
 }
 

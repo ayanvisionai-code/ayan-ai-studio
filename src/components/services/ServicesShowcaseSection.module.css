@@ -56,6 +56,23 @@
 }
 
 /* Visual Column */
+.assistantRobot::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("/robot-preview.webp") center / contain no-repeat;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.assistantRobot[data-ready="true"]::before {
+  opacity: 0;
+}
+
+.assistantRobot canvas {
+  transition-duration: 0.25s;
+}
+
 @media (min-width: 1081px) {
   .assistantRobot {
     translate: clamp(42px, 5vw, 96px) 0;

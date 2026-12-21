@@ -10,6 +10,7 @@ interface SplineSceneViewerProps {
   fallback?: React.ReactNode;
   label?: string;
   disableZoom?: boolean;
+  compressedUrl?: string;
 }
 
 export default function SplineSceneViewer({
@@ -18,6 +19,7 @@ export default function SplineSceneViewer({
   fallback,
   label,
   disableZoom = false,
+  compressedUrl,
 }: SplineSceneViewerProps) {
   const [isLoaded, setIsLoaded] = useState(false);
   const [hasError, setHasError] = useState(false);
@@ -33,6 +35,7 @@ export default function SplineSceneViewer({
     if (!container) return;
 
     let isCancelled = false;
+    const controller = new AbortController();
 
     const startLoading = async () => {
       if (isInitializedRef.current || isCancelled) return;
@@ -42,16 +45,18 @@ export default function SplineSceneViewer({
       if (!canvas) return;
 
       try {
-        // Quick WebGL support check
-        const testCanvas = document.createElement("canvas");
-        const gl =
-          testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
-        if (!gl) {
-          throw new Error("WebGL is not supported or context lost");
-        }
-
-        // Dynamically import @splinetool/runtime (client-only)
-        const { Application } = await import("@splinetool/runtime");
+        const [{ Application }, bytes] = await Promise.all([
+          import("@splinetool/runtime"),
+          compressedUrl && typeof DecompressionStream !== "undefined"
+            ? fetch(compressedUrl, { signal: controller.signal })
+                .then((response) => {
+                  if (!response.ok || !response.body) return null;
+                  const stream = response.body.pipeThrough(new DecompressionStream("gzip"));
+                  return new Response(stream).arrayBuffer();
+                })
+                .catch(() => null)
+            : null,
+        ]);
         if (isCancelled || !canvasRef.current) return;
 
         const app = new Application(canvasRef.current);
@@ -63,7 +68,8 @@ export default function SplineSceneViewer({
           "https://prod.spline.design/asbzzgfkFPt8bELG/scene.splinecode";
 
         try {
-          await app.load(primaryUrl);
+          if (bytes) await app.start(bytes);
+          else await app.load(primaryUrl);
         } catch (loadErr) {
           if (primaryUrl !== "/scene.splinecode") throw loadErr;
           console.warn(
@@ -99,7 +105,7 @@ export default function SplineSceneViewer({
       }
     };
 
-    // 1. Intersection Observer: start loading when scrolled near (within 400px)
+    // Give the larger robot scene extra lead time before it enters view.
     // and toggle play/stop to optimize background rendering
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -124,7 +130,7 @@ export default function SplineSceneViewer({
           }
         }
       },
-      { rootMargin: "400px" }
+      { rootMargin: compressedUrl ? "400px 0px 1400px" : "400px" }
     );
 
     observer.observe(container);
@@ -138,6 +144,7 @@ export default function SplineSceneViewer({
 
     return () => {
       isCancelled = true;
+      controller.abort();
       clearTimeout(timer);
       observer.disconnect();
       if (appRef.current) {
@@ -150,12 +157,12 @@ export default function SplineSceneViewer({
       }
       isInitializedRef.current = false;
     };
-  }, [url, hasFallback, disableZoom]);
+  }, [url, hasFallback, disableZoom, compressedUrl]);
 
   if (hasError && fallback) return <>{fallback}</>;
 
   return (
-    <div ref={containerRef} className={`${styles.splineWrapper} ${className}`}>
+    <div ref={containerRef} data-ready={isLoaded} className={`${styles.splineWrapper} ${className}`}>
       {/* Background ambient radial glow matching scene's purple radiance */}
       <div className={styles.ambientBackdrop} aria-hidden="true" />
 
