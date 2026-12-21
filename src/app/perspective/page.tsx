@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
-import SectionEyebrow from "@/components/SectionEyebrow";
+import StudioHero from "@/components/StudioHero";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -11,19 +11,19 @@ export const metadata: Metadata = {
 
 export default function PerspectivePage() {
   return (
-    <main style={{ minHeight: "100vh", backgroundColor: "var(--background)" }}>
-      <header className="page-header" style={{ padding: "11rem 5vw 4rem" }}>
-        <SectionEyebrow label="Strategic Perspective" variant="teal" />
-        <h1 className="page-title">
-          Chaos is not a symptom of growth. <br />
-          <span className="title-gradient">It is a symptom of design.</span>
-        </h1>
-        <p className="page-subtitle" style={{ color: "var(--growrev-text-muted)" }}>
-          Most businesses reach a point where revenue increases, but velocity decreases. This is the operational paradox.
-        </p>
-        
-        {/* Business Ecosystem Diagram */}
-        <div className={`glass-panel animate-fade-up delay-3 ${styles.heroDiagramPanel}`} style={{ maxWidth: "1200px", margin: "4rem auto 0", display: "flex", justifyContent: "center", background: "rgba(255,255,255,0.02)" }}>
+    <main className="studio-page">
+      <StudioHero
+        page="perspective"
+        label="Strategic Perspective"
+        title={<>Chaos is not a symptom of growth. <span>It is a symptom of design.</span></>}
+      >
+        Most businesses reach a point where revenue increases, but velocity decreases. This is the operational paradox.
+      </StudioHero>
+
+      <section id="explore" className="section">
+        <div className="container" style={{ maxWidth: "1200px" }}>
+          {/* Business Ecosystem Diagram */}
+        <div className={`glass-panel animate-fade-up delay-3 ${styles.heroDiagramPanel}`} style={{ maxWidth: "1200px", margin: "0 auto 5rem", display: "flex", justifyContent: "center", background: "var(--studio-surface)" }}>
           <svg width="100%" height="auto" viewBox="0 0 600 200" style={{ maxWidth: "600px" }} fill="none" xmlns="http://www.w3.org/2000/svg">
             <path d="M100 100 L250 50 L400 100 L550 50" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
             <path d="M100 100 L250 150 L400 100 L550 150" stroke="rgba(255,255,255,0.1)" strokeWidth="2" />
@@ -32,21 +32,18 @@ export default function PerspectivePage() {
             
             {/* Nodes */}
             <circle cx="100" cy="100" r="6" fill="var(--muted-foreground)" />
-            <circle cx="250" cy="50" r="8" fill="var(--foreground)" />
-            <circle cx="250" cy="150" r="8" fill="var(--foreground)" />
-            <circle cx="400" cy="100" r="10" fill="var(--foreground)" />
+            <circle cx="250" cy="50" r="8" fill="var(--growrev-cyan)" />
+            <circle cx="250" cy="150" r="8" fill="var(--growrev-cyan)" />
+            <circle cx="400" cy="100" r="10" fill="var(--growrev-cyan)" />
             <circle cx="550" cy="50" r="6" fill="var(--muted-foreground)" />
             <circle cx="550" cy="150" r="6" fill="var(--muted-foreground)" />
 
             {/* Glowing active pulse on central node */}
-            <circle cx="400" cy="100" r="24" fill="var(--foreground)" opacity="0.05" />
-            <circle cx="400" cy="100" r="48" fill="var(--foreground)" opacity="0.02" />
+            <circle cx="400" cy="100" r="24" fill="var(--growrev-cyan)" opacity="0.05" />
+            <circle cx="400" cy="100" r="48" fill="var(--growrev-cyan)" opacity="0.02" />
           </svg>
         </div>
-      </header>
 
-      <section className="section">
-        <div className="container" style={{ maxWidth: "1200px" }}>
 
           <div className="grid-2col" style={{ gap: "6rem", alignItems: "start" }}>
             <div>
@@ -63,7 +60,7 @@ export default function PerspectivePage() {
             </div>
 
             {/* Operational Complexity Map */}
-            <div className="glass-panel" style={{ padding: "3rem", marginTop: "6rem", background: "rgba(255,255,255,0.01)" }}>
+            <div className="glass-panel" style={{ padding: "clamp(1.4rem, 4vw, 3rem)", marginTop: "6rem", background: "rgba(255,255,255,0.01)" }}>
               <h5 style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.1em", color: "var(--muted-foreground)", marginBottom: "2rem", textAlign: "center" }}>Fragmented vs. Architected</h5>
               
               <div style={{ display: "flex", flexDirection: "column", gap: "3rem" }}>
@@ -87,9 +84,9 @@ export default function PerspectivePage() {
                     <path d="M80 50 L 80 20 L 220 20 L 220 50" stroke="var(--muted-foreground)" strokeWidth="1" fill="none" strokeDasharray="4 4" />
                     <path d="M120 50 L 120 80 L 180 80 L 180 50" stroke="var(--muted-foreground)" strokeWidth="1" fill="none" strokeDasharray="4 4" />
                     
-                    <rect x="16" y="46" width="8" height="8" fill="var(--foreground)" />
-                    <rect x="146" y="46" width="8" height="8" fill="var(--foreground)" />
-                    <rect x="276" y="46" width="8" height="8" fill="var(--foreground)" />
+                    <rect x="16" y="46" width="8" height="8" fill="var(--growrev-cyan)" />
+                    <rect x="146" y="46" width="8" height="8" fill="var(--growrev-cyan)" />
+                    <rect x="276" y="46" width="8" height="8" fill="var(--growrev-cyan)" />
                   </svg>
                   <span style={{ position: "absolute", bottom: "-20px", left: "50%", transform: "translateX(-50%)", fontSize: "0.7rem", color: "var(--foreground)", textTransform: "uppercase", letterSpacing: "0.1em" }}>Orchestration (Business Architecture)</span>
                 </div>
@@ -149,11 +146,11 @@ export default function PerspectivePage() {
                 {/* Milestones */}
                 <circle cx="100" cy="188" r="5" fill="var(--background)" stroke="var(--foreground)" strokeWidth="2" />
                 <circle cx="200" cy="116" r="5" fill="var(--background)" stroke="var(--foreground)" strokeWidth="2" />
-                <circle cx="280" cy="40" r="5" fill="var(--foreground)" />
+                <circle cx="280" cy="40" r="5" fill="var(--growrev-cyan)" />
                 
                 <text x="100" y="210" fill="var(--muted-foreground)" fontSize="10" textAnchor="middle" letterSpacing="0.05em">ARCHITECTURE</text>
                 <text x="200" y="138" fill="var(--muted-foreground)" fontSize="10" textAnchor="middle" letterSpacing="0.05em">IMPLEMENTATION</text>
-                <text x="280" y="25" fill="var(--foreground)" fontSize="10" textAnchor="end" letterSpacing="0.05em" fontWeight="bold">ORCHESTRATION</text>
+                <text x="280" y="25" fill="var(--growrev-cyan)" fontSize="10" textAnchor="end" letterSpacing="0.05em" fontWeight="bold">ORCHESTRATION</text>
               </svg>
             </div>
 

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
-import SectionEyebrow from "@/components/SectionEyebrow";
+import StudioHero from "@/components/StudioHero";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -10,19 +10,16 @@ export const metadata: Metadata = {
 
 export default function MethodologiesPage() {
   return (
-    <main style={{ minHeight: "100vh", backgroundColor: "var(--background)" }}>
-      <header className="page-header" style={{ padding: "11rem 5vw 4rem" }}>
-        <SectionEyebrow label="Engineering Methodology" variant="teal" />
-        <h1 className="page-title">
-          The Architecture of <br />
-          <span className="title-gradient">Connected Intelligence.</span>
-        </h1>
-        <p className="page-subtitle" style={{ color: "var(--growrev-text-muted)" }}>
-          We don&apos;t guess. Before we write code, we map how your company operates today — then use proven, repeatable frameworks to engineer your connected Operational Core.
-        </p>
-      </header>
+    <main className="studio-page">
+      <StudioHero
+        page="methodologies"
+        label="Engineering Methodology"
+        title={<>The Architecture of <span>Connected Intelligence.</span></>}
+      >
+        We don&apos;t guess. Before we write code, we map how your company operates today — then use proven, repeatable frameworks to engineer your connected Operational Core.
+      </StudioHero>
 
-      <section className="section">
+      <section id="explore" className="section">
         <div className="container" style={{ maxWidth: "1200px" }}>
           
           {/* Visualizing the Modern Business OS */}
@@ -31,7 +28,7 @@ export default function MethodologiesPage() {
               <span className="section-eyebrow">The Target State</span>
               <h2 className="heading-md" style={{ color: "var(--foreground)" }}>The Synchronized Operational Core</h2>
               <p style={{ maxWidth: "800px", margin: "1rem auto 0" }}>A modern business is not a collection of departments. It is a single, continuous system where strategy, intelligence, and execution flow flawlessly.</p>
-              <p style={{ maxWidth: "700px", margin: "1rem auto 0", fontSize: "0.95rem", color: "var(--muted-foreground)" }}>In practical terms: your strategy, your customer-facing tools, your data, and your day-to-day execution should all draw on the same information — instead of living in separate systems that don't talk to each other.</p>
+              <p style={{ maxWidth: "700px", margin: "1rem auto 0", fontSize: "0.95rem", color: "var(--muted-foreground)" }}>In practical terms: your strategy, your customer-facing tools, your data, and your day-to-day execution should all draw on the same information — instead of living in separate systems that don&apos;t talk to each other.</p>
             </div>
             
             {/* Massive SVG Diagram of the Modern Business OS */}
@@ -124,7 +121,7 @@ export default function MethodologiesPage() {
                 <span className="section-eyebrow">Framework 01</span>
                 <h2 className="heading-lg" style={{ color: "var(--foreground)", marginBottom: "1rem" }}>The Connected Business Architecture (CBA)</h2>
                 <p style={{ maxWidth: "600px", fontSize: "1.1rem" }}>Our foundational operating methodology for linking isolated departments, unifying data, and orchestrating enterprise-wide workflows.</p>
-                <p style={{ maxWidth: "600px", fontSize: "0.95rem", color: "var(--muted-foreground)", marginTop: "1rem" }}>What this means for your business: we connect the tools and departments that are currently working in isolation, so information doesn't have to be re-entered or chased down by hand.</p>
+                <p style={{ maxWidth: "600px", fontSize: "0.95rem", color: "var(--muted-foreground)", marginTop: "1rem" }}>What this means for your business: we connect the tools and departments that are currently working in isolation, so information doesn&apos;t have to be re-entered or chased down by hand.</p>
               </div>
               <div style={{ textAlign: "right" }}>
                 <span style={{ display: "inline-block", background: "rgba(255,255,255,0.1)", padding: "0.5rem 1rem", borderRadius: "100px", fontSize: "0.85rem", color: "var(--foreground)" }}>Version 3.2</span>

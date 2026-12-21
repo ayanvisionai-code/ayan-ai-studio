@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter, Anton } from "next/font/google";
 import "./globals.css";
+import "./studio.css";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 

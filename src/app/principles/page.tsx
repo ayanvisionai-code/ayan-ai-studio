@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Metadata } from "next";
+import StudioHero from "@/components/StudioHero";
 import SectionEyebrow from "@/components/SectionEyebrow";
 
 export const metadata: Metadata = {
@@ -42,25 +43,22 @@ const principles = [
 
 export default function PrinciplesPage() {
   return (
-    <main>
-      <header className="page-header" style={{ padding: "11rem 5vw 4rem" }}>
-        <SectionEyebrow label="Core Philosophy" variant="teal" />
-        <h1 className="page-title">
-          The Laws of <br />
-          <span className="title-gradient">System Design.</span>
-        </h1>
-        <p className="page-subtitle" style={{ color: "var(--growrev-text-muted)" }}>
-          These are the non-negotiable standards that govern how we architect, engineer, and deploy modern business operating systems.
-        </p>
-      </header>
+    <main className="studio-page">
+      <StudioHero
+        page="principles"
+        label="Core Philosophy"
+        title={<>The Laws of <span>System Design.</span></>}
+      >
+        These are the non-negotiable standards that govern how we architect, engineer, and deploy modern business operating systems.
+      </StudioHero>
 
-      <section className="section">
+      <section id="explore" className="section">
         <div className="container" style={{ maxWidth: "1000px" }}>
           
-          <div style={{ display: "flex", flexDirection: "column", gap: "6rem" }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: "1.5rem" }}>
             {principles.map((p) => (
               <div key={p.num} className="grid-num-col" style={{ alignItems: "flex-start" }}>
-                <div style={{ fontSize: "3rem", color: "var(--border-hover)", fontWeight: 300, lineHeight: 1 }}>{p.num}</div>
+                <div className="studio-number">{p.num}</div>
                 <div>
                   <h2 style={{ fontSize: "2rem", color: "var(--foreground)", marginBottom: "1.5rem" }}>{p.title}</h2>
                   <p style={{ fontSize: "1.25rem", color: "var(--muted-foreground)", marginBottom: "1.5rem" }}>{p.desc}</p>

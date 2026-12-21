@@ -318,35 +318,6 @@
   font-size: 0.88rem;
 }
 
-/* Contact-to-footer divider */
-.bottomLightContainer {
-  position: absolute;
-  inset: auto 0 0;
-  height: clamp(110px, 11vw, 176px);
-  overflow: hidden;
-  pointer-events: none;
-  background: radial-gradient(ellipse 42% 45% at 50% 54%, rgb(55 144 218 / 8%), transparent);
-  mask-image: linear-gradient(to right, transparent, black 21% 79%, transparent);
-}
-
-.ribbon {
-  display: block;
-  width: 112%;
-  height: 100%;
-  margin-left: -6%;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .ribbon {
-    animation: ribbonDrift 16s ease-in-out infinite alternate;
-  }
-}
-
-@keyframes ribbonDrift {
-  from { transform: translateX(-3%); }
-  to { transform: translateX(3%); }
-}
-
 /* ─── Responsive ─── */
 @media (max-width: 960px) {
   .twoColumnLayout {

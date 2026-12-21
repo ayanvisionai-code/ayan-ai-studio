@@ -1,3 +1,4 @@
+import StudioHero from "@/components/StudioHero";
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
@@ -58,19 +59,16 @@ function ShotBlock({ shot, priority }: { shot: Shot; priority?: boolean }) {
 
 export default function WebsitePlusApplicationsPage() {
   return (
-    <main>
-      <header className="page-header" style={{ paddingBottom: "3rem" }}>
-        <Link href="/transformations" className="link-hover" style={{ fontSize: "0.9rem", color: "var(--muted-foreground)" }}>
-          ← Transformations
-        </Link>
-        <div style={{ marginTop: "2rem" }}>
-          <span className="section-eyebrow animate-fade-up">{category.number} — {category.navLabel}</span>
-          <h1 className="page-title animate-fade-up delay-1">{category.title}</h1>
-          <p className="page-subtitle animate-fade-up delay-2" style={{ maxWidth: "720px" }}>{category.description}</p>
-        </div>
-      </header>
+    <main className="studio-page">
+      <StudioHero
+        page="website-plus-applications"
+        label={<>{category.number} / {category.navLabel}</>}
+        title={<><span>{category.title}</span></>}
+      >
+        {category.description}
+      </StudioHero>
 
-      <section className="section" style={{ paddingTop: "1rem" }}>
+      <section id="explore" className="section">
         <div className="container" style={{ maxWidth: "1100px" }}>
 
           {/* Project introduction */}

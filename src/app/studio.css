@@ -1,0 +1,163 @@
+/* Inner pages share the homepage palette without changing its layout. */
+.studio-page {
+  --muted-foreground: #a5b1c3;
+  --growrev-text-muted: #b3bdce;
+  --growrev-text-dim: #9aaac0;
+  --growrev-cyan: #38dcd8;
+  --growrev-iris: #b19bff;
+  --border: #ffffff1c;
+  --growrev-border: #ffffff1c;
+  --growrev-border-hover: #58ceef66;
+  --gradient-title: linear-gradient(100deg,#1ad6d0,#4995ff,#9971fb);
+  --studio-surface: radial-gradient(ellipse at top left, #22273288, transparent 70%), #101115;
+  background: #040507;
+  color: #fafbff;
+  min-height: 100vh;
+}
+
+.studio-page #explore {
+  scroll-margin-top: var(--nav-height);
+}
+
+.studio-page > .section {
+  padding: clamp(3.25rem, 6.5vw, 6.5rem) 5vw;
+}
+
+.studio-page > section > .container {
+  padding-inline: 0;
+}
+
+.studio-page > #explore {
+  background: radial-gradient(ellipse 65% 320px at 80% 0, #17295838, transparent),
+    radial-gradient(ellipse 55% 340px at 12% 0, #09635f1c, transparent);
+}
+
+.studio-page :is(h2,h3) {
+  letter-spacing: -.032em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.studio-page :is(.section-title,.heading-lg,.heading-md) {
+  font-weight: 550;
+}
+
+.studio-page :is(.section-eyebrow,.subtitle-growrev-text) {
+  font-family: var(--font-anton), sans-serif;
+  font-weight: 400;
+  font-size: .84rem;
+  color: var(--growrev-cyan);
+  letter-spacing: .13em;
+}
+
+.studio-page :is(.glass-panel,.growrev-card,.grid-num-col) {
+  background: var(--studio-surface);
+  border: 1px solid var(--growrev-border);
+  border-radius: 24px;
+  box-shadow: inset 0 1px #ffffff08, 0 20px 55px #0003;
+  backdrop-filter: none;
+  transition: border-color .3s ease;
+}
+
+.studio-page :is(.glass-panel,.growrev-card):hover {
+  border-color: #ffffff30;
+  transform: none;
+}
+
+.studio-page .grid-num-col {
+  gap: clamp(1.25rem,3vw,3rem);
+  padding: clamp(1.6rem,4vw,3.5rem);
+}
+
+.studio-number {
+  font: 400 clamp(2.5rem,5vw,4.5rem)/1 var(--font-anton),sans-serif;
+  background: var(--gradient-title);
+  background-clip: text;
+  color: transparent;
+  width: fit-content;
+}
+
+.studio-page :is(.btn-primary,.btn-growrev-primary,.btn-secondary,.btn-growrev-secondary) {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-size: .95rem;
+  font-weight: 500;
+  border-radius: 9px;
+  padding: .95rem 1.5rem;
+  line-height: 1.4;
+  max-width: 100%;
+}
+.studio-page :is(.btn-primary,.btn-growrev-primary) {
+  background: linear-gradient(120deg,#2874e7,#5956eb);
+  color: white;
+  box-shadow: 0 6px 22px #3072ef33;
+}
+.studio-page :is(.btn-secondary,.btn-growrev-secondary) {
+  border-color: #ffffff38;
+  color: white;
+  background: #ffffff06;
+}
+.studio-page :is(.btn-secondary,.btn-growrev-secondary):hover {
+  background: #fff;
+  color: #070810;
+}
+
+.studio-page :is(a,button):focus-visible {
+  outline: 2px solid #3ddce0;
+  outline-offset: 5px;
+}
+
+.studio-icon {
+  color: var(--tone, var(--growrev-cyan));
+  width: 56px;
+  height: 56px;
+  padding: 13px;
+  stroke-width: 1.7;
+  border-radius: 16px;
+  background: linear-gradient(140deg, color-mix(in srgb, currentColor 16%, transparent), transparent);
+  border: 1px solid color-mix(in srgb, currentColor 34%, transparent);
+}
+
+.studio-page .studio-essay {
+  display: grid;
+  grid-template-columns: 38% minmax(0, 1fr);
+  gap: 1.35rem clamp(2rem, 4vw, 4rem);
+  padding: clamp(1.3rem, 3.2vw, 3rem);
+}
+
+.studio-essay-image {
+  grid-area: 1 / 1 / 5 / 2;
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+}
+
+@media (max-width: 900px) {
+  .studio-page .studio-essay { grid-template-columns: minmax(0, 1fr); }
+  .studio-essay-image { grid-area: 1 / 1; aspect-ratio: 16 / 9; }
+}
+
+.studio-nav { padding: 3rem 5vw 1rem; }
+.studio-nav .btn-pill-arrow {
+  min-height: 46px;
+  background: #101218;
+  border-color: #ffffff26;
+}
+.studio-nav .btn-pill-arrow:hover {
+  background: #bcfbff;
+}
+
+@media (max-width: 760px) {
+  .studio-page .section-title { font-size: 2.1rem; }
+  .studio-page .subtitle-growrev-line { width: 36px; }
+  .studio-page .subtitle-growrev { gap: .8rem; }
+  .studio-page .grid-auto-md, .studio-page .grid-auto-lg {
+    grid-template-columns: minmax(0,1fr);
+  }
+  .studio-nav .btn-pill-arrow { width: 100%; justify-content: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-page .animate-fade-up { animation: none; opacity: 1; transform: none; }
+}

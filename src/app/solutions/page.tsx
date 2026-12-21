@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import SectionEyebrow from "@/components/SectionEyebrow";
+import StudioHero from "@/components/StudioHero";
 
 export default function SolutionsPage() {
   const [activeStage, setActiveStage] = useState(0);
@@ -42,21 +42,18 @@ export default function SolutionsPage() {
   ];
 
   return (
-    <main style={{ minHeight: "100vh", backgroundColor: "var(--background)" }}>
+    <main className="studio-page">
       {/* Page Header */}
-      <header className="page-header" style={{ padding: "11rem 5vw 4rem" }}>
-        <SectionEyebrow label="Services &amp; Architecture" variant="teal" />
-        <h1 className="page-title">
-          Engineered for <br />
-          <span className="title-gradient">Measurable Outcomes.</span>
-        </h1>
-        <p className="page-subtitle" style={{ color: "var(--growrev-text-muted)" }}>
-          Four interconnected disciplines. Each is engineered to the same high standard, whether it stands alone or anchors a complete operating system.
-        </p>
-      </header>
+      <StudioHero
+        page="solutions"
+        label="Services &amp; Architecture"
+        title={<>Engineered for <span>Measurable Outcomes.</span></>}
+      >
+        Four interconnected disciplines. Each is engineered to the same high standard, whether it stands alone or anchors a complete operating system.
+      </StudioHero>
 
       {/* Quick navigation pill bar */}
-      <section style={{ padding: "0 5vw 3rem" }}>
+      <section id="explore" className="studio-nav">
         <div className="container" style={{ maxWidth: "1200px", display: "flex", justifyContent: "center", gap: "0.85rem", flexWrap: "wrap" }}>
           <a href="#websites" className="btn-pill-arrow">01 · Websites</a>
           <a href="#automation" className="btn-pill-arrow">02 · Automation &amp; AI Agents</a>
@@ -70,10 +67,10 @@ export default function SolutionsPage() {
         <div className="container" style={{ maxWidth: "1240px", display: "flex", flexDirection: "column", gap: "5rem" }}>
 
           {/* 01. Websites */}
-          <div id="websites" className="growrev-card" style={{ padding: "clamp(2rem, 5vw, 4rem)", scrollMarginTop: "6rem", display: "flex", flexDirection: "column", gap: "2.5rem" }}>
+          <div id="websites" className="growrev-card" style={{ padding: "clamp(1.25rem, 4vw, 4rem)", scrollMarginTop: "6rem", display: "flex", flexDirection: "column", gap: "2.5rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
               <div>
-                <span style={{ fontSize: "0.82rem", textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--growrev-cyan)", fontWeight: 600 }}>01 · Available Standalone</span>
+                <span className="section-eyebrow">01 · Available Standalone</span>
                 <h2 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.75rem)", fontWeight: 500, color: "#FFFFFF", marginTop: "0.5rem" }}>
                   Premium, High-Converting Websites
                 </h2>
@@ -103,7 +100,7 @@ export default function SolutionsPage() {
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "2rem", paddingTop: "2rem", borderTop: "1px solid var(--growrev-border)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "2rem", paddingTop: "2rem", borderTop: "1px solid var(--growrev-border)" }}>
               <div>
                 <span style={{ display: "block", fontSize: "0.78rem", color: "var(--growrev-text-dim)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem" }}>Best For</span>
                 <span style={{ color: "#FFFFFF", fontSize: "0.95rem" }}>Established businesses, rebrands, or replacing an outdated site with an editorial flagship.</span>
@@ -116,10 +113,10 @@ export default function SolutionsPage() {
           </div>
 
           {/* 02. Automation & AI Agents */}
-          <div id="automation" className="growrev-card" style={{ padding: "clamp(2rem, 5vw, 4rem)", scrollMarginTop: "6rem", display: "flex", flexDirection: "column", gap: "2.5rem" }}>
+          <div id="automation" className="growrev-card" style={{ padding: "clamp(1.25rem, 4vw, 4rem)", scrollMarginTop: "6rem", display: "flex", flexDirection: "column", gap: "2.5rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
               <div>
-                <span style={{ fontSize: "0.82rem", textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--growrev-cyan)", fontWeight: 600 }}>02 · Revenue Systems</span>
+                <span className="section-eyebrow">02 · Revenue Systems</span>
                 <h2 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.75rem)", fontWeight: 500, color: "#FFFFFF", marginTop: "0.5rem" }}>
                   Automation &amp; AI Agents
                 </h2>
@@ -149,13 +146,14 @@ export default function SolutionsPage() {
                 </span>
               </div>
 
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "0" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: "0" }}>
                 {/* Sidebar Timeline */}
                 <div style={{ borderRight: "1px solid var(--growrev-border)", padding: "1.5rem", display: "flex", flexDirection: "column", gap: "0.6rem" }}>
                   {workflowStages.map((stage, idx) => (
                     <button
                       key={idx}
                       type="button"
+                      aria-pressed={activeStage === idx}
                       onClick={() => setActiveStage(idx)}
                       style={{
                         padding: "1rem 1.25rem",
@@ -178,7 +176,7 @@ export default function SolutionsPage() {
                 </div>
 
                 {/* Content Area */}
-                <div style={{ padding: "2.5rem 2rem", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                <div style={{ padding: "clamp(1rem, 3vw, 2.5rem)", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                   <div>
                     <span style={{ fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--growrev-cyan)", fontWeight: 600 }}>
                       Stage 0{activeStage + 1}
@@ -208,7 +206,7 @@ export default function SolutionsPage() {
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "2rem", paddingTop: "2rem", borderTop: "1px solid var(--growrev-border)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "2rem", paddingTop: "2rem", borderTop: "1px solid var(--growrev-border)" }}>
               <div>
                 <span style={{ display: "block", fontSize: "0.78rem", color: "var(--growrev-text-dim)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem" }}>Related Transformation</span>
                 <Link href="/transformations/automations" style={{ color: "var(--growrev-cyan)", fontSize: "0.95rem", textDecoration: "underline" }}>Intelligent Lead Routing →</Link>
@@ -221,10 +219,10 @@ export default function SolutionsPage() {
           </div>
 
           {/* 03. Custom Applications */}
-          <div id="applications" className="growrev-card" style={{ padding: "clamp(2rem, 5vw, 4rem)", scrollMarginTop: "6rem", display: "flex", flexDirection: "column", gap: "2.5rem" }}>
+          <div id="applications" className="growrev-card" style={{ padding: "clamp(1.25rem, 4vw, 4rem)", scrollMarginTop: "6rem", display: "flex", flexDirection: "column", gap: "2.5rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
               <div>
-                <span style={{ fontSize: "0.82rem", textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--growrev-cyan)", fontWeight: 600 }}>03 · Custom Software</span>
+                <span className="section-eyebrow">03 · Custom Software</span>
                 <h2 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.75rem)", fontWeight: 500, color: "#FFFFFF", marginTop: "0.5rem" }}>
                   Custom Applications &amp; Portals
                 </h2>
@@ -269,7 +267,7 @@ export default function SolutionsPage() {
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "2rem", paddingTop: "2rem", borderTop: "1px solid var(--growrev-border)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "2rem", paddingTop: "2rem", borderTop: "1px solid var(--growrev-border)" }}>
               <div>
                 <span style={{ display: "block", fontSize: "0.78rem", color: "var(--growrev-text-dim)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem" }}>Related Transformation</span>
                 <Link href="/transformations/custom-applications" style={{ color: "var(--growrev-cyan)", fontSize: "0.95rem", textDecoration: "underline" }}>AgencyOS Case Study →</Link>
@@ -282,10 +280,10 @@ export default function SolutionsPage() {
           </div>
 
           {/* 04. Integrated Systems */}
-          <div id="integrated" className="growrev-card" style={{ padding: "clamp(2rem, 5vw, 4rem)", scrollMarginTop: "6rem", display: "flex", flexDirection: "column", gap: "2.5rem" }}>
+          <div id="integrated" className="growrev-card" style={{ padding: "clamp(1.25rem, 4vw, 4rem)", scrollMarginTop: "6rem", display: "flex", flexDirection: "column", gap: "2.5rem" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
               <div>
-                <span style={{ fontSize: "0.82rem", textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--growrev-cyan)", fontWeight: 600 }}>04 · The Combined Studio</span>
+                <span className="section-eyebrow">04 · The Combined Studio</span>
                 <h2 style={{ fontSize: "clamp(1.8rem, 3.5vw, 2.75rem)", fontWeight: 500, color: "#FFFFFF", marginTop: "0.5rem" }}>
                   Integrated Business Systems
                 </h2>
@@ -304,7 +302,7 @@ export default function SolutionsPage() {
               <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, transparent 60%, rgba(10, 10, 14, 0.7) 100%)" }} />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "2rem", paddingTop: "2rem", borderTop: "1px solid var(--growrev-border)" }}>
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "2rem", paddingTop: "2rem", borderTop: "1px solid var(--growrev-border)" }}>
               <div>
                 <span style={{ display: "block", fontSize: "0.78rem", color: "var(--growrev-text-dim)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.4rem" }}>Related Transformation</span>
                 <Link href="/transformations/website-plus-applications" style={{ color: "var(--growrev-cyan)", fontSize: "0.95rem", textDecoration: "underline" }}>Rongdhonu Operating System →</Link>

@@ -1,3 +1,9 @@
+.ribbonSlot {
+  position: relative;
+  height: clamp(110px, 11vw, 176px);
+  background: #040507;
+}
+
 .footer {
   background: radial-gradient(circle at 50% 0%, rgba(15, 182, 184, 0.08) 0%, rgba(5, 5, 8, 1) 60%);
   border-top: 1px solid var(--growrev-border);

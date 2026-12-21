@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
-import SectionEyebrow from "@/components/SectionEyebrow";
+import StudioHero from "@/components/StudioHero";
 
 export const metadata: Metadata = {
   title: "Insights & Knowledge | Ayan AI Studio",
@@ -46,30 +46,21 @@ const articles = [
 
 export default function InsightsPage() {
   return (
-    <main style={{ minHeight: "100vh", backgroundColor: "var(--background)" }}>
-      <header className="page-header" style={{ padding: "11rem 5vw 4rem" }}>
-        <SectionEyebrow label="Knowledge Platform" variant="teal" />
-        <h1 className="page-title">
-          Operational <br />
-          <span className="title-gradient">Intelligence &amp; Essays.</span>
-        </h1>
-        <p className="page-subtitle" style={{ color: "var(--growrev-text-muted)" }}>
-          Essays and analyses on systems thinking, enterprise architecture, and the future of human-AI operational orchestration.
-        </p>
-      </header>
+    <main className="studio-page">
+      <StudioHero
+        page="insights"
+        label="Knowledge Platform"
+        title={<>Operational <span>Intelligence &amp; Essays.</span></>}
+      >
+        Essays and analyses on systems thinking, enterprise architecture, and the future of human-AI operational orchestration.
+      </StudioHero>
 
-      <section style={{ padding: "2rem 5vw 8rem" }}>
+      <section id="explore" className="section">
         <div className="container" style={{ maxWidth: "1100px", display: "flex", flexDirection: "column", gap: "4rem" }}>
           {articles.map((item) => (
             <article
               key={item.title}
-              className="growrev-card"
-              style={{
-                padding: "clamp(2rem, 5vw, 3.5rem)",
-                display: "flex",
-                flexDirection: "column",
-                gap: "1.75rem",
-              }}
+              className="growrev-card studio-essay"
             >
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "0.75rem" }}>
                 <span style={{ fontSize: "0.78rem", textTransform: "uppercase", letterSpacing: "0.12em", color: "var(--growrev-cyan)", fontWeight: 600 }}>
@@ -95,8 +86,8 @@ export default function InsightsPage() {
                 {item.title}
               </h2>
 
-              <div style={{ position: "relative", width: "100%", height: "clamp(220px, 32vw, 380px)", borderRadius: "16px", overflow: "hidden", border: "1px solid var(--growrev-border)" }}>
-                <Image src={item.image} alt={item.alt} fill style={{ objectFit: "cover" }} />
+              <div className="studio-essay-image">
+                <Image src={item.image} alt={item.alt} fill sizes="(max-width: 900px) 90vw, 420px" style={{ objectFit: "cover" }} />
                 <div style={{ position: "absolute", inset: 0, background: "linear-gradient(180deg, transparent 60%, rgba(10, 10, 14, 0.7) 100%)" }} />
               </div>
 
@@ -104,7 +95,7 @@ export default function InsightsPage() {
                 {item.summary}
               </p>
 
-              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "1.5rem", paddingTop: "1.75rem", borderTop: "1px solid var(--growrev-border)" }}>
+              <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 260px), 1fr))", gap: "1.5rem", paddingTop: "1.75rem", borderTop: "1px solid var(--growrev-border)" }}>
                 <div>
                   <span style={{ display: "block", fontSize: "0.75rem", color: "var(--growrev-text-dim)", textTransform: "uppercase", letterSpacing: "0.08em", marginBottom: "0.3rem" }}>
                     Related Architecture

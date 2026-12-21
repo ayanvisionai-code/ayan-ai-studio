@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
-import SectionEyebrow from "@/components/SectionEyebrow";
+import StudioHero from "@/components/StudioHero";
 
 export const metadata: Metadata = {
   title: "Innovation Lab | Ayan AI Studio",
@@ -162,19 +162,17 @@ export default function LabPage() {
   const categories = ["Internal Operating Systems", "Research Prototypes", "Experimental AI Systems"];
 
   return (
-    <main>
+    <main className="studio-page">
       {/* Hero Section */}
-      <header className="page-header" style={{ padding: "11rem 5vw 4rem" }}>
-        <SectionEyebrow label="R&amp;D Division" variant="teal" />
-        <h1 className="page-title" style={{ fontSize: "clamp(2.5rem, 8vw, 4.5rem)", maxWidth: "900px" }}>
-          Research &amp; <span className="title-gradient">Architecture Lab.</span>
-        </h1>
-        <p className="page-subtitle" style={{ maxWidth: "800px", fontSize: "1.25rem", lineHeight: 1.7, color: "var(--growrev-text-muted)" }}>
-          Dedicated to operational research, business architecture, and workflow experimentation. Every commercial transformation we deliver begins here through rigorous internal validation.
-        </p>
-      </header>
+      <StudioHero
+        page="lab"
+        label="R&amp;D Division"
+        title={<>Research &amp; <span>Architecture Lab.</span></>}
+      >
+        Dedicated to operational research, business architecture, and workflow experimentation. Every commercial transformation we deliver begins here through rigorous internal validation.
+      </StudioHero>
 
-      <section className="section">
+      <section id="explore" className="section">
         <div className="container" style={{ maxWidth: "1200px" }}>
           
           {/* Research Philosophy */}
