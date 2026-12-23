@@ -18,7 +18,7 @@ export const paths = {
   automation: {
     label: "Sales enquiries · Studio demo",
     title: "Who picks up each new request?",
-    source: "/transformations/automations",
+    source: "/transformations/automations#sales",
     link: "See the routing demo",
     rows: [
       ["New message", "A buyer asks for a quote in a shared inbox.", "Chat asks what the buyer needs."],

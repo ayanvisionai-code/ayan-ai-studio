@@ -1,3 +1,4 @@
+import AutomationStories from "../AutomationStories";
 import StudioHero from "@/components/StudioHero";
 import Link from "next/link";
 import { Metadata } from "next";
@@ -11,7 +12,7 @@ const leadRouting = getEntriesByCategory("automation")[0];
 
 export const metadata: Metadata = {
   title: "Automations | Transformations | Ayan AI Studio",
-  description: "See how a studio demo collects details for a quote and alerts the sales team.",
+  description: "Explore restaurant bookings, product videos and sales follow-up with three automation demos.",
 };
 
 export default function AutomationsPage() {
@@ -22,13 +23,14 @@ export default function AutomationsPage() {
         label="AI Automation / Studio demo"
         title={<><span>{category.title}</span></>}
       >
-        {category.description}
+        See how a restaurant handles bookings, a fashion shop creates videos and a sales team follows up on requests.
       </StudioHero>
 
       <section id="explore" className="section">
         <div className="container" style={{ maxWidth: "1100px" }}>
 
-          <div style={{ marginBottom: "5rem" }}>
+          <AutomationStories />
+          <div id="sales" style={{ marginBottom: "5rem", scrollMarginTop: "7rem" }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", flexWrap: "wrap", gap: "1rem", marginBottom: "1.5rem" }}>
               <span className="section-eyebrow" style={{ margin: 0 }}>{leadRouting.type}</span>
               <StatusBadge status={leadRouting.status} label={leadRouting.statusLabel} />

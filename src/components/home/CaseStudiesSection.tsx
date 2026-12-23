@@ -60,7 +60,7 @@ const caseStudiesData: CaseStudyItem[] = [
     accent: "#b595ff",
     image: "/lab_lead_pipeline_1784544885964.png",
     alt: "How a sales request reaches the right person",
-    href: "/transformations/automations",
+    href: "/transformations/automations#sales",
     description: "Chat collects the details so a salesperson can focus on the buyer's question.",
     params: [
       { label: "Ask", value: "Needs" },

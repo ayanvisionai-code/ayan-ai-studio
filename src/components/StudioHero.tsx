@@ -22,7 +22,7 @@ const actions = {
   website: "Explore the projects",
   "website-plus-applications": "Explore Rongdhonu",
   "custom-applications": "Explore AgencyOS",
-  automations: "See the quick reply",
+  automations: "Explore the demos",
 };
 
 const previews: Partial<Record<keyof typeof actions, string>> = {
