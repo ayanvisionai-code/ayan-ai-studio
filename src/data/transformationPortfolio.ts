@@ -42,16 +42,9 @@ export interface TransformationEntry {
   value: string;
   /** Short list of real, existing capabilities — not a technology stack dump. */
   capabilities: string[];
+  visitorSteps?: string[];
   /** 2–6 curated images, in narrative order. Omit for automation entries that use a diagram instead. */
   images: TransformationImage[];
-  /**
-   * Real, honestly-labelled workflow steps for an automation entry, rendered as a clean
-   * diagram built from this data — never a fabricated screenshot. Present only for
-   * automation-category entries that have no representative visual asset.
-   */
-  diagramNodes?: string[];
-  /** A verified, already-documented internal figure (with its own qualifier) — never invented here. */
-  verifiedNote?: string;
   /**
    * Optional bespoke callouts for a capability specific to this one project — e.g. an
    * owner-managed content system or a direct inquiry channel. Not every project needs
@@ -86,8 +79,7 @@ export const transformationCategories: TransformationCategoryMeta[] = [
     number: "01",
     navLabel: "Websites",
     title: "Websites",
-    description:
-      "Digital experiences designed around how a business needs to present itself, attract customers and guide them toward action.",
+    description: "People see what you offer and can ask for a quote.",
     route: "/transformations/website",
   },
   {
@@ -95,7 +87,7 @@ export const transformationCategories: TransformationCategoryMeta[] = [
     number: "02",
     navLabel: "Websites + Custom Applications",
     title: "Websites + Custom Applications",
-    description: "A public-facing experience connected to the system behind the business.",
+    description: "Artists share a piece once and visitors see it in the gallery.",
     route: "/transformations/website-plus-applications",
   },
   {
@@ -103,8 +95,7 @@ export const transformationCategories: TransformationCategoryMeta[] = [
     number: "03",
     navLabel: "Custom Applications",
     title: "Custom Applications",
-    description:
-      "Dedicated software designed around a company's actual workflow, rather than forcing the business into generic tools.",
+    description: "Your team sees each client, task and bill in one place.",
     route: "/transformations/custom-applications",
   },
   {
@@ -112,8 +103,7 @@ export const transformationCategories: TransformationCategoryMeta[] = [
     number: "04",
     navLabel: "Automations",
     title: "Automations",
-    description:
-      "Processes that can evaluate information, make routine decisions and move work forward without constant manual intervention.",
+    description: "Buyers get a quick reply and the right person gets the details.",
     route: "/transformations/automations",
   },
 ];
@@ -127,19 +117,17 @@ export const transformationEntries: TransformationEntry[] = [
   // ---------------------------------------------------------------------
   {
     slug: "paper-museum",
+    visitorSteps: ["Open the catalogue", "Choose a category", "Compare photos", "Pick a gift", "Ask the shop on WhatsApp"],
     category: "websites",
     title: "Paper Museum",
     type: "Stationery & Creative Products · Retail Website",
-    oneLiner: "Turning a wide product catalogue into a shop worth browsing.",
+    oneLiner: "Shoppers find the right gift.",
     status: "live",
     statusLabel: "Live Project",
-    businessContext: "A stationery and gift shop with a wide, personality-driven product range.",
-    challenge:
-      "A catalogue this varied — pens, notebooks, art supplies, gifts — can easily start to feel like generic clutter online, and the brand's warmth can get lost in a plain product list.",
-    solution:
-      "A warm, visual storefront that leads with a featured collection and clearly labelled categories, so browsing feels like exploring a curated shop rather than searching a database — with the brand's personality carried through photography and layout, not confined to a separate About page.",
-    value:
-      "Makes a wide catalogue easy to browse without it feeling like an impersonal marketplace, and turns the website itself into part of the brand experience rather than just a place to list products.",
+    businessContext: "The shop sells pens, notebooks, art supplies and gifts.",
+    challenge: "Customers want to compare many choices.",
+    solution: "Photos and clear groups bring similar items together.",
+    value: "People can go straight to gifts or browse popular picks.",
     capabilities: [
       "Featured collection & category-led homepage",
       "Full product catalogue by category",
@@ -158,19 +146,17 @@ export const transformationEntries: TransformationEntry[] = [
   },
   {
     slug: "privet-jets",
+    visitorSteps: ["See the fleet", "Compare three aircraft", "Look inside a cabin", "Open a flight request", "Send trip details"],
     category: "websites",
     title: "Privet Jets",
     type: "Private Aviation · Charter Membership Website",
-    oneLiner: "Communicating the experience before the journey begins.",
+    oneLiner: "Travellers can plan a private flight.",
     status: "live",
     statusLabel: "Live Project",
-    businessContext: "A private jet charter service competing for high-value clients who expect exclusivity before they ever pick up the phone.",
-    challenge:
-      "A plain booking form can't communicate the trust, safety and standard of service that a premium charter client is actually paying for.",
-    solution:
-      "A cinematic, editorial site that leads with identity and standard of service — full-motion footage, a fleet presented as a curated collection with its own detail pages, and a trust section — before ever asking for a booking.",
-    value:
-      "Turns the website into the client's first impression of the operator's standard of service, not just a scheduling utility, and sets it apart from commodity charter marketplaces.",
+    businessContext: "The charter team helps people choose an aircraft.",
+    challenge: "A traveller wants to see what a flight feels like.",
+    solution: "Photos show the cabins and a clear link opens a request.",
+    value: "Travellers can share their plans with the team.",
     capabilities: [
       "Cinematic full-motion hero",
       "Fleet showcase — three aircraft with dedicated detail pages",
@@ -189,19 +175,17 @@ export const transformationEntries: TransformationEntry[] = [
   },
   {
     slug: "sweet-dishes",
+    visitorSteps: ["See the dining room", "Open the menu", "Compare dishes", "Choose a dining option", "Request a table"],
     category: "websites",
     title: "Sweet Dishes",
     type: "Fine Dining · Restaurant Website",
-    oneLiner: "The website becomes part of the restaurant's identity.",
+    oneLiner: "Guests get a feel for the restaurant.",
     status: "live",
     statusLabel: "Live Project",
-    businessContext: "A premium restaurant competing on atmosphere and craft, not just menu price.",
-    challenge:
-      "A restaurant like this can't look interchangeable with a hundred other listings on a review site — the website needs to carry the same weight as the dining room.",
-    solution:
-      "A dark, editorial site structured like a print feature: the philosophy and executive chef given their own moment, a tasting menu framed as a journey, and a private VIP dining path — all before the reservation form.",
-    value:
-      "Makes the restaurant's identity, not just its menu, the first thing a visitor experiences — reinforcing its premium positioning before a guest ever calls to book.",
+    businessContext: "Sweet Dishes brings food and atmosphere together.",
+    challenge: "Guests want to see what is on the menu.",
+    solution: "The site pairs food photos with a simple menu.",
+    value: "Guests can pick a dish and plan a visit.",
     capabilities: [
       "Dark, atmosphere-led homepage",
       "Philosophy & Executive Chef feature",
@@ -222,19 +206,17 @@ export const transformationEntries: TransformationEntry[] = [
   },
   {
     slug: "blueice",
+    visitorSteps: ["Find the homestay", "View rooms", "Explore nearby trips", "Contact the host", "Ask about dates"],
     category: "websites",
     title: "Lakhey Lachen Homestay",
     type: "Himalayan Hospitality · Homestay Website",
-    oneLiner: "Communicating a place, not just a room, before a guest ever arrives.",
+    oneLiner: "Guests can picture their stay.",
     status: "live",
     statusLabel: "Live Project",
-    businessContext: "A family-run homestay at 3,800 feet in Munsong, Kalimpong, in the Himalayan foothills — competing for guests who are choosing an experience, not just somewhere to sleep.",
-    challenge:
-      "A homestay isn't selling a room. It's selling a place, an atmosphere and a reason to choose it over anywhere else — and none of that comes across in a listing on a booking aggregator. The website needed to let a guest feel the mountain, the quiet and the hospitality before they ever asked a question.",
-    solution:
-      "A destination-led site built around the actual experience of staying there: the view from the ridge, the rhythm of mornings and evenings, the family's own story, and a direct, personal way to ask about a stay — instead of a generic booking form standing in for a conversation.",
-    value:
-      "Designed to let a potential guest understand the place — the altitude, the setting, the atmosphere — before they reach out, so the first message already comes from someone who wants to come, not someone still deciding what this even is.",
+    businessContext: "The family runs a homestay in Munsong, Kalimpong.",
+    challenge: "Guests want to see the rooms, views and nearby places.",
+    solution: "The family shares photos and a direct way to ask about dates.",
+    value: "Guests can talk to their host and plan their trip.",
     capabilities: [
       "Destination-led homepage with real location & elevation storytelling",
       "Dedicated Stays, Experiences, Our Story and Contact pages",
@@ -307,16 +289,13 @@ export const transformationEntries: TransformationEntry[] = [
     category: "websites-apps",
     title: "Rongdhonu Operating System",
     type: "Cultural Organization · Public Website + Internal Management System",
-    oneLiner: "The public website is only one part of the system.",
+    oneLiner: "Artists reach a wider audience.",
     status: "live",
     statusLabel: "Live Project",
-    businessContext: "A cultural organization managing artists, exhibitions, artwork, members and public engagement.",
-    challenge:
-      "Member records, artwork catalogues and exhibition planning lived across scattered spreadsheets and email, completely disconnected from the public website — every update meant re-entering the same information by hand.",
-    solution:
-      "We built two connected environments instead of one website: a public platform — gallery, exhibitions, artist showcases — and a private administration system behind it that manages members, artists, artwork and exhibitions from a single place.",
-    value:
-      "Behind the public website is a system that lets the organization manage its content, artists and exhibitions without re-entering the same information twice, and gives it a permanent record of its own history.",
+    businessContext: "Rongdhonu runs art shows.",
+    challenge: "The team uses each picture in several places.",
+    solution: "One gallery holds the art and artist details.",
+    value: "Visitors can explore each show online.",
     capabilities: [
       "Public gallery, exhibitions & artist showcase",
       "Member management",
@@ -340,16 +319,13 @@ export const transformationEntries: TransformationEntry[] = [
     category: "applications",
     title: "AgencyOS",
     type: "Custom Business Operations Platform",
-    oneLiner: "Software designed around how an agency actually works.",
+    oneLiner: "The team sees each job in one place.",
     status: "live",
     statusLabel: "Live Project",
-    businessContext: "A digital agency juggling leads, client relationships, projects, contracts, invoices and team communication.",
-    challenge:
-      "Client information, proposals, contracts, projects, invoices, files and messages were scattered across separate tools, so nothing lined up and leadership had no real picture of what was happening.",
-    solution:
-      "A dedicated application built around how an agency actually works — bringing leads, clients, contracts, projects, invoices, files and team communication into one workspace, instead of forcing the agency to adapt to generic CRM or project-management software.",
-    value:
-      "Brings client and project information into one workspace instead of a dozen disconnected tools — faster onboarding, less duplicate data entry, and real visibility into what's actually happening across the agency.",
+    businessContext: "AgencyOS brings the studio’s work together.",
+    challenge: "Teams check several tools to plan the day.",
+    solution: "One view connects clients, tasks and bills.",
+    value: "The next task is clear.",
     capabilities: [
       "Client & contract management",
       "Project workspace & task tracking",
@@ -372,28 +348,23 @@ export const transformationEntries: TransformationEntry[] = [
   {
     slug: "lead-routing",
     category: "automation",
-    title: "Intelligent Lead Routing",
-    type: "Automated Intake & Routing System",
-    oneLiner: "Requests are evaluated and sent to the right next step automatically.",
+    title: "Who calls the buyer back?",
+    type: "Sales requests",
+    oneLiner: "Buyers reach the right person sooner.",
     status: "concept",
     statusLabel: "Internal Demonstration",
-    businessContext: "High-ticket sales environments where inbound interest arrives faster than a sales team can manually read and sort it.",
-    challenge:
-      "Every inquiry had to be read and judged by a person before anyone could act on it — so skilled salespeople spent their time sorting messages instead of selling, and good leads sat waiting.",
-    solution:
-      "Instead of every request being manually reviewed and routed, the system reads incoming messages, pulls out the details that matter, and sends each one to the right next step automatically — only the judgment calls that genuinely need a person reach one.",
-    value:
-      "Frees the sales team from manual sorting so they only spend time on inquiries that are actually worth their attention, and nothing sits waiting for someone to notice it.",
+    businessContext: "This studio demo follows a new sales request.",
+    challenge: "People send questions throughout the day. A team member reads each message to see who can help.",
+    solution: "Chat asks what the buyer needs and when. A team member gets the details in one place.",
+    value: "The team can start with the buyer’s main question.",
     capabilities: [
-      "Automatic intake from incoming messages",
-      "Key-detail extraction",
-      "Rule-based qualification",
-      "Direct routing to CRM",
-      "Instant agent alert for qualified matches",
+      "Read new messages",
+      "Collect dates and contact details",
+      "Check timing and budget",
+      "Save to the customer list",
+      "Notify the sales team",
     ],
     images: [],
-    diagramNodes: ["Visitor Intent", "AI Receptionist", "Parameter Extraction", "Qualification", "CRM Routing", "Agent Alert"],
-    verifiedNote: "In this internal demonstration, average response time dropped from roughly 48 hours to about 3 minutes.",
     liveUrl: null,
   },
 ];

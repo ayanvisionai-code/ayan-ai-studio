@@ -83,7 +83,7 @@ export default function WebsitePlusApplicationsPage() {
               {rongdhonu.client}
             </h2>
             <p style={{ fontSize: "1.4rem", color: "var(--foreground)", fontStyle: "italic", maxWidth: "760px", lineHeight: 1.5, marginBottom: "1.5rem" }}>
-              The public website is only one part of the system.
+              Artists share their work with more people.
             </p>
             <p style={{ fontSize: "1.15rem", color: "var(--muted-foreground)", maxWidth: "800px", lineHeight: 1.7 }}>{rongdhonu.summary}</p>
           </div>
@@ -97,18 +97,18 @@ export default function WebsitePlusApplicationsPage() {
           {/* 02 — The existing challenge */}
           <div className="grid-auto-lg" style={{ marginBottom: "7rem", gap: "3rem" }}>
             <div>
-              <h3 className="section-eyebrow">The Existing Challenge</h3>
+              <h3 className="section-eyebrow">Today</h3>
               <p style={{ fontSize: "1.1rem", lineHeight: 1.7, color: "var(--foreground)" }}>{rongdhonu.challenges}</p>
             </div>
             <div className="glass-panel panel-pad-sm">
-              <h3 className="section-eyebrow">Why It Happened</h3>
+              <h3 className="section-eyebrow">Where time goes</h3>
               <p style={{ fontSize: "1.05rem", lineHeight: 1.7, color: "var(--muted-foreground)" }}>{rongdhonu.bottlenecks}</p>
             </div>
           </div>
 
           {/* What we found */}
           <div style={{ marginBottom: "7rem", maxWidth: "800px" }}>
-            <h3 className="section-eyebrow">What We Found</h3>
+            <h3 className="section-eyebrow">What helps</h3>
             <p style={{ fontSize: "1.1rem", lineHeight: 1.7, color: "var(--muted-foreground)" }}>{rongdhonu.discovery}</p>
           </div>
 
@@ -116,7 +116,7 @@ export default function WebsitePlusApplicationsPage() {
           <div style={{ marginBottom: "8rem" }}>
             <SectionLabel number="01">The Public Experience</SectionLabel>
             <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.7, maxWidth: "780px", marginBottom: "3rem" }}>
-              The public-facing website communicates the organization&rsquo;s gallery, exhibitions and artist community to visitors — a website connected to the system that manages the work behind it, not a standalone brochure site.
+              Visitors see artists, shows and events in one place.
             </p>
             <div style={{ display: "flex", flexDirection: "column", gap: "2.5rem" }}>
               <ShotBlock shot={publicShots[0]} priority />
@@ -130,7 +130,7 @@ export default function WebsitePlusApplicationsPage() {
           <div style={{ marginBottom: "8rem" }}>
             <SectionLabel number="02">The Administrative System</SectionLabel>
             <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.7, maxWidth: "780px", marginBottom: "3rem" }}>
-              The public website is only one side of the system. Behind it is an administrative layer that allows the organization to manage the information visitors see — member accounts, artist profiles, artwork catalogs, exhibition workflows, notifications and the historical archive, via a secure Administration Dashboard.
+              The team adds artists and plans shows in a private workspace.
             </p>
             <ShotBlock shot={adminShot} />
           </div>
@@ -139,10 +139,10 @@ export default function WebsitePlusApplicationsPage() {
           <div style={{ marginBottom: "8rem" }}>
             <SectionLabel number="03">Content &amp; Data Structure</SectionLabel>
             <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.7, maxWidth: "780px", marginBottom: "1rem" }}>
-              What this does for the organization: an artist profile, an artwork record, or an exhibition only has to be entered once. The same record then appears wherever it&rsquo;s needed — the public gallery, the exhibition page, the artist portal — instead of being retyped for each.
+              One artwork can appear on the artist’s page and in a show.
             </p>
             <p style={{ fontSize: "0.95rem", color: "var(--muted-foreground)", lineHeight: 1.6, maxWidth: "780px", marginBottom: "2.5rem", fontStyle: "italic" }}>
-              Structurally, this is how the record types connect:
+              Each piece has a home.
             </p>
             <div className="glass-panel panel-pad-md" style={{ background: "rgba(255,255,255,0.01)" }}>
               <RoutingDiagram nodes={rongdhonu.architecture} />
@@ -157,7 +157,7 @@ export default function WebsitePlusApplicationsPage() {
             </div>
           </div>
 
-          {/* 07 — Implementation */}
+          {/* 07 — How it works */}
           <div style={{ marginBottom: "8rem" }}>
             <SectionLabel number="05">Implementation</SectionLabel>
             <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.7, maxWidth: "800px", marginBottom: "2rem" }}>{rongdhonu.implementation}</p>
@@ -202,10 +202,10 @@ export default function WebsitePlusApplicationsPage() {
       <footer className="section" style={{ backgroundColor: "#020202", borderTop: "1px solid var(--border)", textAlign: "center" }}>
         <div className="container" style={{ maxWidth: "700px" }}>
           <h2 style={{ fontSize: "clamp(1.8rem, 3vw, 2.4rem)", color: "var(--foreground)", fontWeight: 400, lineHeight: 1.3, marginBottom: "1.5rem" }}>
-            A website connected to the system behind it means nothing gets entered twice.
+            Where can one update save your team time?
           </h2>
-          <Link href="/start" className="btn-primary" style={{ padding: "1.1rem 2.75rem", marginTop: "1rem", display: "inline-block" }}>
-            Discuss Your Business →
+          <Link href="/start?service=websites" className="btn-primary" style={{ padding: "1.1rem 2.75rem", marginTop: "1rem", display: "inline-block" }}>
+            Request a website review →
           </Link>
         </div>
       </footer>

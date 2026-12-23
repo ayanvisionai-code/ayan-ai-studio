@@ -1,0 +1,33 @@
+.story {
+  margin: 2rem 0;
+  background: radial-gradient(ellipse at 100% 0%,color-mix(in srgb,var(--tone) 10%,transparent),transparent 48%),#0b101a;
+  border: 1px solid #ffffff21;
+  border-radius: 22px;
+  padding: clamp(1rem,3vw,2.5rem);
+  color: #f5f8ff;
+  container-type: inline-size;
+}
+.story small,.story b,.story thead th { display:block; color:var(--tone); font-size:.76rem; text-transform:uppercase; letter-spacing:.1em; font-weight:600; }
+.story strong { display:block; margin:.6rem 0 1.6rem; font-size:clamp(1.35rem,3vw,2rem); line-height:1.2; letter-spacing:-.035em; }
+.story table { width:100%; border-collapse:collapse; text-align:left; table-layout:fixed; }
+.story thead th { display:table-cell; }
+.story th,.story td { padding:1rem; border-bottom:1px solid #ffffff16; line-height:1.5; font-weight:450; }
+.story th:first-child { width:24%; padding-left:0; }
+.story tr > :nth-child(2),.story thead th:first-child { color:#b2c0d4; }
+.story tr > :last-child { background:color-mix(in srgb,var(--tone) 6%,transparent); padding-left:2rem; position:relative; }
+.story td svg { position:absolute; left:-.55rem; top:calc(50% - 8px); color:var(--tone); background:#101725; }
+.story tbody th { font-weight:600; }
+.story span { color:var(--tone); font: .84rem monospace; margin-right:.75rem; }
+.story > div { display:flex; gap:1rem; margin-top:1.5rem; align-items:flex-start; }
+.story > div svg { flex:none; color:var(--tone); }
+.story p { margin:0; color:#ced8e6; font-size:.98rem; line-height:1.6; }
+.story b { margin-bottom:.25rem; }
+@container (max-width: 680px) {
+  .story table,.story thead,.story tbody { display:block; }
+  .story tr { display:grid; grid-template-columns:1fr 1fr; }
+  .story th:first-child { grid-column:1/-1; width:auto; border:none; padding:.9rem 0 .5rem; }
+  .story thead th:first-child { display:none; }
+  .story tr > :nth-child(2) { padding-left:0; }
+  .story tr > :last-child { padding-left:.9rem; padding-right:.25rem; }
+  .story td { font-size:.92rem; padding:.65rem .85rem .9rem; overflow-wrap:anywhere; }
+}

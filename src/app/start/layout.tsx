@@ -1,8 +1,8 @@
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Begin the Evolution | Ayan AI Studio",
-  description: "Start a Business Systems Assessment — tell us what you need, and we'll architect the right engagement, from a standalone website to a fully integrated Operational Core.",
+  title: "Request a project review | Ayan AI Studio",
+  description: "Describe your current challenge and the outcome you want. Request a recommendation by email.",
 };
 
 export default function StartLayout({ children }: { children: React.ReactNode }) {

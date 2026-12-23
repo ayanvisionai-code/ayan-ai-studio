@@ -119,17 +119,17 @@ export default function CustomApplicationsPage() {
           {/* 02 — The operational problem */}
           <div className="grid-auto-lg" style={{ marginBottom: "7rem", gap: "3rem" }}>
             <div>
-              <h3 className="section-eyebrow">The Operational Problem</h3>
+              <h3 className="section-eyebrow">Today</h3>
               <p style={{ fontSize: "1.1rem", lineHeight: 1.7, color: "var(--foreground)" }}>{agencyos.challenges}</p>
             </div>
             <div className="glass-panel panel-pad-sm">
-              <h3 className="section-eyebrow">Why It Happened</h3>
+              <h3 className="section-eyebrow">Where time goes</h3>
               <p style={{ fontSize: "1.05rem", lineHeight: 1.7, color: "var(--muted-foreground)" }}>{agencyos.bottlenecks}</p>
             </div>
           </div>
 
           <div style={{ marginBottom: "7rem", maxWidth: "800px" }}>
-            <h3 className="section-eyebrow">What We Found</h3>
+            <h3 className="section-eyebrow">What helps</h3>
             <p style={{ fontSize: "1.1rem", lineHeight: 1.7, color: "var(--muted-foreground)" }}>{agencyos.discovery}</p>
           </div>
 
@@ -137,7 +137,7 @@ export default function CustomApplicationsPage() {
           <div style={{ marginBottom: "8rem" }}>
             <SectionLabel number="01">The System</SectionLabel>
             <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.7, maxWidth: "780px", marginBottom: "3rem" }}>
-              This is the central workspace from which the agency manages its operational information — instead of switching between a separate CRM, invoicing tool, project tracker and chat app.
+              The team sees clients, bills, projects and messages together.
             </p>
             <ShotBlock shot={dashboardShot} priority />
           </div>
@@ -146,7 +146,7 @@ export default function CustomApplicationsPage() {
           <div style={{ marginBottom: "8rem" }}>
             <SectionLabel number="02">Client Management</SectionLabel>
             <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.7, maxWidth: "780px", marginBottom: "3rem" }}>
-              Every client&rsquo;s company, contact history and status lives in one directory, connected to the same record used by proposals, contracts, projects and invoices — instead of a spreadsheet nobody kept current.
+              Each client has one page with contacts, messages and bills.
             </p>
             <ShotBlock shot={clientShot} />
           </div>
@@ -155,7 +155,7 @@ export default function CustomApplicationsPage() {
           <div style={{ marginBottom: "8rem" }}>
             <SectionLabel number="03">Project Management</SectionLabel>
             <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.7, maxWidth: "780px", marginBottom: "3rem" }}>
-              Projects sit in the same workspace as the client that commissioned them — status and delivery tracked against the agency&rsquo;s actual workload, not a generic task board disconnected from who it&rsquo;s for.
+              The team sees who owns each job and when it is due.
             </p>
             <ShotBlock shot={projectShot} />
           </div>
@@ -164,7 +164,7 @@ export default function CustomApplicationsPage() {
           <div style={{ marginBottom: "8rem" }}>
             <SectionLabel number="04">Contracts, Proposals &amp; Invoices</SectionLabel>
             <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.7, maxWidth: "780px", marginBottom: "3rem" }}>
-              The commercial side of agency work — what was proposed, what was signed, and what was billed — tracked through its own status, instead of living across email threads and separate documents.
+              The team checks each quote, signed agreement and bill in one place.
             </p>
             <div className="grid-auto-lg" style={{ gap: "2rem" }}>
               {dealShots.map((s) => <ShotBlock key={s.src} shot={s} />)}
@@ -175,7 +175,7 @@ export default function CustomApplicationsPage() {
           <div style={{ marginBottom: "8rem" }}>
             <SectionLabel number="05">Files, Messages &amp; Team</SectionLabel>
             <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.7, maxWidth: "780px", marginBottom: "3rem" }}>
-              Team coordination happens in the same place as the work itself, rather than a separate chat app disconnected from the clients and projects being discussed.
+              People share notes and files right beside the work.
             </p>
             <ShotBlock shot={messagesShot} />
           </div>
@@ -184,7 +184,7 @@ export default function CustomApplicationsPage() {
           <div style={{ marginBottom: "8rem" }}>
             <SectionLabel number="06">How The Pieces Fit Together</SectionLabel>
             <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.7, maxWidth: "780px", marginBottom: "1rem" }}>
-              What this means for the agency: a lead moving through the sales pipeline, becoming an onboarded client, assigned to a project workspace, is the same connected record from the first message to the final invoice — not five separate systems that have to be kept in sync by hand.
+              The same client record stays with the team from first hello to final bill.
             </p>
             <div className="glass-panel panel-pad-md" style={{ marginTop: "2rem", background: "rgba(255,255,255,0.01)" }}>
               <RoutingDiagram nodes={agencyos.architecture} />
@@ -228,10 +228,10 @@ export default function CustomApplicationsPage() {
       <footer className="section" style={{ backgroundColor: "#020202", borderTop: "1px solid var(--border)", textAlign: "center" }}>
         <div className="container" style={{ maxWidth: "700px" }}>
           <h2 style={{ fontSize: "clamp(1.8rem, 3vw, 2.4rem)", color: "var(--foreground)", fontWeight: 400, lineHeight: 1.3, marginBottom: "1.5rem" }}>
-            When off-the-shelf software doesn&rsquo;t fit, the right answer is software built around the work.
+            What helps your team serve more clients?
           </h2>
-          <Link href="/start" className="btn-primary" style={{ padding: "1.1rem 2.75rem", marginTop: "1rem", display: "inline-block" }}>
-            Discuss Your Business →
+          <Link href="/start?service=automation" className="btn-primary" style={{ padding: "1.1rem 2.75rem", marginTop: "1rem", display: "inline-block" }}>
+            Request a workflow review →
           </Link>
         </div>
       </footer>

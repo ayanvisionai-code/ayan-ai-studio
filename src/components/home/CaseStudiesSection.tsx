@@ -22,54 +22,51 @@ interface CaseStudyItem {
 
 const caseStudiesData: CaseStudyItem[] = [
   {
-    id: "agencyos",
-    client: "AgencyOS",
-    category: "Custom Applications",
+    id: "paper-museum",
+    client: "Paper Museum",
+    category: "Retail website",
     accent: "#3CFBD2",
-    image: "/agencyos-dashboard.png",
-    alt: "AgencyOS client portal and executive operations dashboard",
-    href: "/transformations/custom-applications",
-    description:
-      "All-in-one operating platform unifying client onboarding, automated contracts, and revenue pipelines, replacing 4 disconnected SaaS tools.",
+    image: "/paper-museum-hero.jpg",
+    alt: "Paper Museum stationery and gift collections",
+    href: "/transformations/website#paper-museum",
+    description: "Shoppers compare gifts and ask the shop about an item on WhatsApp.",
     params: [
-      { label: "Onboarding", value: "-70%" },
-      { label: "Time Saved", value: "15h/wk" },
-      { label: "Workflows", value: "Unified" },
-      { label: "Efficiency", value: "3.5x" },
+      { label: "Browse", value: "Gifts" },
+      { label: "See", value: "Photos" },
+      { label: "Pick", value: "An item" },
+      { label: "Ask", value: "In chat" },
     ],
   },
   {
-    id: "rongdhonu",
-    client: "Rongdhonu",
-    category: "Website + Applications",
-    accent: "#7DFF32",
-    image: "/rongdhonu-public-website.png",
-    alt: "Rongdhonu cultural digital exhibition platform and curation system",
-    href: "/transformations/website-plus-applications",
-    description:
-      "Global art exhibition and archival platform with automated cataloging, self-serve curatorial submissions, and international payments.",
+    id: "privet-jets",
+    client: "Privet Jets",
+    category: "Travel website",
+    accent: "#66c6ff",
+    image: "/privet-jets-hero.jpg",
+    alt: "Privet Jets charter website",
+    href: "/transformations/website#privet-jets",
+    description: "Travellers compare aircraft and share their plans with the flight team.",
     params: [
-      { label: "Coverage", value: "100%" },
-      { label: "Cataloging", value: "Instant" },
-      { label: "Curation", value: "Autonomous" },
-      { label: "Uptime", value: "99.9%" },
+      { label: "Browse", value: "Fleet" },
+      { label: "See", value: "Cabins" },
+      { label: "Plan", value: "A trip" },
+      { label: "Ask", value: "For a jet" },
     ],
   },
   {
     id: "lead-routing",
-    client: "Intelligent Lead Pipeline",
-    category: "Automation & AI Agents",
-    accent: "#FD6BC4",
+    client: "Sales requests",
+    category: "AI Automation / Studio demo",
+    accent: "#b595ff",
     image: "/lab_lead_pipeline_1784544885964.png",
-    alt: "Intelligent lead qualification and routing automation architecture",
+    alt: "How a sales request reaches the right person",
     href: "/transformations/automations",
-    description:
-      "Multi-stage autonomous pipeline parsing inquiry intent, enriching firmographics, and scheduling high-value consultations in seconds.",
+    description: "Chat collects the details so a salesperson can focus on the buyer's question.",
     params: [
-      { label: "Response", value: "3 mins" },
-      { label: "Triage Rate", value: "100%" },
-      { label: "Availability", value: "24/7" },
-      { label: "Conversion", value: "+45%" },
+      { label: "Ask", value: "Needs" },
+      { label: "Check", value: "Timing" },
+      { label: "Save", value: "Details" },
+      { label: "Alert", value: "Sales" },
     ],
   },
 ];
@@ -90,12 +87,12 @@ export default function CaseStudiesSection() {
           </div>
 
           <h2 className={styles.title}>
-            Architected for <br />
-            <span className={styles.titleGradient}>Transformative Scale.</span>
+            From a question <br />
+            <span className={styles.titleGradient}>to a request.</span>
           </h2>
 
           <p className={styles.description}>
-            Explore the comprehensive outcomes of our engineering engagements, highlighting measurable operational breakthroughs and reliable business systems.
+            Explore two websites and a studio demo that helps a sales team reply.
           </p>
         </div>
 
@@ -166,7 +163,7 @@ export default function CaseStudiesSection() {
                       {/* CTA link */}
                       <div className={styles.ctaRow}>
                         <span className={styles.ctaText}>
-                          View Full Case Study →
+                          {item.id === "lead-routing" ? "See the studio demo" : "View case study"} →
                         </span>
                       </div>
                     </div>
@@ -180,7 +177,7 @@ export default function CaseStudiesSection() {
         {/* View All Button */}
         <div className={styles.viewAllBtnWrapper}>
           <Link href="/transformations" className="btn-growrev-secondary">
-            Explore All Client Transformations →
+            Explore all projects →
           </Link>
         </div>
       </div>

@@ -196,8 +196,8 @@ export async function POST(req: NextRequest) {
   const fromEmail = process.env.CONTACT_FROM_EMAIL;
 
   if (!apiKey || !toEmail || !fromEmail) {
-    console.warn("Contact email notice: RESEND_API_KEY, CONTACT_TO_EMAIL, or CONTACT_FROM_EMAIL is not set in environment. Submission received successfully in mock mode.");
-    return NextResponse.json({ success: true, message: "Inquiry received." });
+    console.warn("Contact email configuration is incomplete.");
+    return NextResponse.json({ error: "Email is temporarily unavailable. Please try again later." }, { status: 503 });
   }
 
   try {

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "Services | Ayan AI Studio",
-  description: "Four service lines — Websites, Automation & AI Agents, Custom Applications, and Integrated Systems — engineered standalone or combined into one Operational Core.",
+  description: "Explore AI automation, high-converting web development, local SEO and AI chat assistants.",
 };
 
 export default function SolutionsLayout({ children }: { children: React.ReactNode }) {

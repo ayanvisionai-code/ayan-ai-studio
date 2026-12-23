@@ -9,7 +9,7 @@ import styles from "./Footer.module.css";
 export default function Footer() {
   const pathname = usePathname();
   // Pages ending with their own closing form / action section
-  const hasOwnClosingCTA = pathname === "/" || pathname === "/start" || pathname === "/methodologies" || pathname === "/lab" || pathname === "/transformations";
+  const hasOwnClosingCTA = pathname === "/" || pathname === "/start" || pathname === "/methodologies" || pathname === "/lab" || pathname === "/transformations" || pathname.startsWith("/transformations/");
 
   return (
     <>
@@ -20,11 +20,11 @@ export default function Footer() {
             <div className={styles.top}>
               <SectionEyebrow label="Work With Us" variant="teal" />
               <h2 className={styles.heading}>
-                Building the operating systems of <br />
-                <span className={styles.headingHighlight}>future businesses.</span>
+                What can you do <br />
+                <span className={styles.headingHighlight}>with more time?</span>
               </h2>
               <Link href="/start" className="btn-growrev-primary" style={{ marginTop: "1rem" }}>
-                Start a Business Conversation →
+                Request a review by email →
               </Link>
             </div>
           )}
@@ -33,12 +33,12 @@ export default function Footer() {
             <div className={styles.brandCol}>
               <BrandLockup variant="footer" />
               <p className={styles.brandDescription}>
-                Business First. Technology Second. We design premium websites, intelligent automation, and custom software that connect into one coherent business system.
+                We help businesses attract local customers, turn website visits into enquiries and follow up with AI automation and chat assistants.
               </p>
             </div>
 
             <div className={styles.col}>
-              <h3>Ecosystem</h3>
+              <h3>Explore</h3>
               <Link href="/perspective">How We Think</Link>
               <Link href="/principles">Operating Principles</Link>
               <Link href="/methodologies">How We Work</Link>
@@ -47,11 +47,11 @@ export default function Footer() {
             </div>
 
             <div className={styles.col}>
-              <h3>Knowledge &amp; Lab</h3>
+              <h3>Ideas &amp; tools</h3>
               <Link href="/insights">Insights &amp; Research</Link>
               <Link href="/resources">Resources &amp; Toolkits</Link>
               <Link href="/lab">Innovation Lab</Link>
-              <Link href="/start">Diagnostic Inquiry</Link>
+              <Link href="/start">Email us</Link>
             </div>
 
             <div className={styles.col}>

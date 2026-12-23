@@ -35,14 +35,13 @@ export default function HeroSection() {
           </div>
 
           <h1 className={styles.heroHeadline}>
-            Business Systems.
+            More customers.
             <br />
-            <span className={styles.heroHeadlineGradient}>Reimagined.</span>
+            <span className={styles.heroHeadlineGradient}>More time.</span>
           </h1>
 
           <p className={styles.heroParagraph}>
-            We build high-performing websites, intelligent AI systems and
-            connected workflows that help businesses operate smarter.
+            We help people find your business, ask a question and book. Your team gets more time to serve them.
           </p>
 
           <div className={styles.heroCtaGroup}>

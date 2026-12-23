@@ -3,14 +3,15 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { getCategoryMeta, getEntriesByCategory } from "@/data/transformationPortfolio";
 import { StatusBadge } from "@/components/transformations/ProjectStory";
-import RoutingDiagram from "@/components/transformations/RoutingDiagram";
+import OutcomeStory from "@/components/OutcomeStory";
+import { getService } from "@/data/services";
 
 const category = getCategoryMeta("automation");
 const leadRouting = getEntriesByCategory("automation")[0];
 
 export const metadata: Metadata = {
   title: "Automations | Transformations | Ayan AI Studio",
-  description: "Processes that evaluate information, make routine decisions and move work forward without constant manual intervention.",
+  description: "See how a studio demo collects details for a quote and alerts the sales team.",
 };
 
 export default function AutomationsPage() {
@@ -18,7 +19,7 @@ export default function AutomationsPage() {
     <main className="studio-page">
       <StudioHero
         page="automations"
-        label={<>{category.number} / {category.navLabel}</>}
+        label="AI Automation / Studio demo"
         title={<><span>{category.title}</span></>}
       >
         {category.description}
@@ -41,37 +42,7 @@ export default function AutomationsPage() {
             <p style={{ fontSize: "1.15rem", color: "var(--muted-foreground)", maxWidth: "760px", lineHeight: 1.7 }}>{leadRouting.businessContext}</p>
           </div>
 
-          {/* The problem */}
-          <div style={{ marginBottom: "6rem", maxWidth: "800px" }}>
-            <h3 className="section-eyebrow">The Problem</h3>
-            <p style={{ fontSize: "1.2rem", lineHeight: 1.7, color: "var(--foreground)" }}>{leadRouting.challenge}</p>
-          </div>
-
-          {/* How it works, in plain language */}
-          <div style={{ marginBottom: "4rem" }}>
-            <h3 className="section-eyebrow">How It Works</h3>
-            <p style={{ fontSize: "1.15rem", lineHeight: 1.7, color: "var(--muted-foreground)", maxWidth: "800px" }}>
-              A request enters the system. The system evaluates the information it contains. The appropriate path is determined. The request moves to the next action — automatically, unless it genuinely needs a person&rsquo;s judgment.
-            </p>
-          </div>
-
-          {/* Visual flow */}
-          <div className="glass-panel panel-pad-md" style={{ marginBottom: "4rem", background: "rgba(255,255,255,0.01)" }}>
-            <span style={{ fontSize: "0.75rem", textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--muted-foreground)", display: "block", marginBottom: "1rem" }}>
-              The Actual Workflow
-            </span>
-            {leadRouting.diagramNodes && <RoutingDiagram nodes={leadRouting.diagramNodes} />}
-          </div>
-
-          {/* The approach, in more detail */}
-          <div style={{ marginBottom: "6rem", maxWidth: "800px" }}>
-            <h3 className="section-eyebrow">The Approach</h3>
-            <p style={{ fontSize: "1.15rem", lineHeight: 1.7, color: "var(--muted-foreground)" }}>{leadRouting.solution}</p>
-            {leadRouting.verifiedNote && (
-              <p style={{ marginTop: "1.5rem", fontSize: "0.95rem", lineHeight: 1.6, color: "var(--muted-foreground)", fontStyle: "italic" }}>{leadRouting.verifiedNote}</p>
-            )}
-          </div>
-
+          <OutcomeStory service={getService("automation")} />
           {/* Capabilities */}
           <div style={{ marginBottom: "5rem", display: "flex", flexWrap: "wrap", gap: "0.6rem" }}>
             {leadRouting.capabilities.map((cap) => (
@@ -94,10 +65,10 @@ export default function AutomationsPage() {
       <footer className="section" style={{ backgroundColor: "#020202", borderTop: "1px solid var(--border)", textAlign: "center" }}>
         <div className="container" style={{ maxWidth: "700px" }}>
           <h2 style={{ fontSize: "clamp(1.8rem, 3vw, 2.4rem)", color: "var(--foreground)", fontWeight: 400, lineHeight: 1.3, marginBottom: "1.5rem" }}>
-            Some work doesn&rsquo;t need a person until judgment is genuinely required.
+            Which messages can your team answer faster?
           </h2>
-          <Link href="/start" className="btn-primary" style={{ padding: "1.1rem 2.75rem", marginTop: "1rem", display: "inline-block" }}>
-            Discuss Your Business →
+          <Link href="/start?service=automation" className="btn-primary" style={{ padding: "1.1rem 2.75rem", marginTop: "1rem", display: "inline-block" }}>
+            Request a workflow review →
           </Link>
         </div>
       </footer>

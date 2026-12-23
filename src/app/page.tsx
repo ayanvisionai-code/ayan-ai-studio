@@ -13,28 +13,31 @@ import WorkWithUsSection from "@/components/home/WorkWithUsSection";
 export const metadata: Metadata = {
   title: "Ayan AI Studio | Business Systems Studio",
   description:
-    "We design premium websites, intelligent automation, and custom software that work independently or connect into one coherent business system.",
+    "We build websites and AI tools that help local businesses win customers and save time.",
 };
 
 const insights = [
   {
-    category: "Business Architecture",
-    title: "The Cost of Fragmented Logic",
-    blurb: "Why adding another subscription SaaS tool quietly makes your business harder to run.",
+    category: "AI Automation",
+    id: "automation",
+    title: "Who replies to a new lead?",
+    blurb: "Check five requests and see where a buyer waits for a reply.",
     image: "/insight_fragmented_logic_1784545029766.png",
     alt: "Diagram illustrating fragmented software tools consolidating into a unified system",
   },
   {
-    category: "AI Strategy",
-    title: "Agents vs. Automations",
-    blurb: "When to automate fixed, linear tasks versus when to deploy autonomous agents with contextual judgment.",
+    category: "AI Chat Assistants",
+    id: "chat-assistants",
+    title: "Which questions can chat answer?",
+    blurb: "Use real messages to decide what chat handles and when staff step in.",
     image: "/insight_agents_automation_1784545044780.png",
     alt: "Comparative architectural diagram of deterministic workflows versus intelligent AI agents",
   },
   {
-    category: "Operational Design",
-    title: "Designing for Invisibility",
-    blurb: "The highest compliment a business operating system can receive is that your team stops noticing it.",
+    category: "Websites",
+    id: "websites",
+    title: "Why do visits end before a quote?",
+    blurb: "Try your site on a phone and find the step that gives people pause.",
     image: "/insight_invisible_tech_1784545056312.png",
     alt: "Minimal visual representation of frictionless invisible technology",
   },
@@ -48,14 +51,14 @@ export default function Home() {
 
       {/* 02 — TECHNOLOGY CAPABILITY STRIP */}
       <div className={styles.techStrip}>
-        <span className={styles.techStripLabel}>Core Technologies We Engineer With</span>
+        <span className={styles.techStripLabel}>What you gain</span>
         <div className={styles.techStripBadges}>
-          <span className={styles.techBadge}>✦ Next.js 16 (React 19)</span>
-          <span className={styles.techBadge}>✦ TypeScript &amp; Node</span>
-          <span className={styles.techBadge}>✦ Autonomous AI Agents</span>
-          <span className={styles.techBadge}>✦ Event-Driven Workflows</span>
-          <span className={styles.techBadge}>✦ PostgreSQL &amp; Supabase</span>
-          <span className={styles.techBadge}>✦ Resend API Integration</span>
+          <span className={styles.techBadge}>✦ Faster pages</span>
+          <span className={styles.techBadge}>✦ Easy booking</span>
+          <span className={styles.techBadge}>✦ Quick replies</span>
+          <span className={styles.techBadge}>✦ Timely reminders</span>
+          <span className={styles.techBadge}>✦ One customer list</span>
+          <span className={styles.techBadge}>✦ Email updates</span>
         </div>
       </div>
 
@@ -83,11 +86,11 @@ export default function Home() {
             <div className={styles.laserLineRight} />
           </div>
           <h2 className={styles.sectionTitle}>
-            From Bottleneck to <br />
-            <span className="title-gradient">Autonomous Flow.</span>
+            From first hello <br />
+            <span className="title-gradient">to a sale.</span>
           </h2>
           <p className={styles.sectionDescription}>
-            A structured, three-stage engineering methodology designed to identify operational friction and replace it with reliable, intelligent architecture.
+            We follow a customer from their first question to their booking. Together, we pick one step to make easier.
           </p>
         </div>
 
@@ -95,34 +98,34 @@ export default function Home() {
           <div className={styles.processCard}>
             <div className={styles.processTopNeon} />
             <span className={styles.processNumber}>01</span>
-            <h3 className={styles.processTitle}>Operational Mapping</h3>
+            <h3 className={styles.processTitle}>Pick a goal</h3>
             <p className={styles.processDesc}>
-              We conduct a comprehensive audit of how information and work actually travel across your company — identifying manual handoffs, repetitive chores, and silent bottlenecks.
+              Tell us what matters most. Do you want more calls, faster replies or more time with customers?
             </p>
           </div>
 
           <div className={styles.processCard}>
             <div className={styles.processTopNeon} style={{ background: "#00F2FE" }} />
             <span className={styles.processNumber}>02</span>
-            <h3 className={styles.processTitle}>System Architecture</h3>
+            <h3 className={styles.processTitle}>Try one change</h3>
             <p className={styles.processDesc}>
-              We engineer the exact technical blueprint: data schemas, API contracts, autonomous agent boundaries, and user interfaces built to scale seamlessly over years.
+              We try one small change, like a quote button that customers can tap on their phone.
             </p>
           </div>
 
           <div className={styles.processCard}>
             <div className={styles.processTopNeon} style={{ background: "#7DFF32" }} />
             <span className={styles.processNumber}>03</span>
-            <h3 className={styles.processTitle}>Intelligent Orchestration</h3>
+            <h3 className={styles.processTitle}>See what works</h3>
             <p className={styles.processDesc}>
-              Custom AI agents and production code go live. Routine operations run autonomously in the background, freeing your human team to focus on high-leverage growth.
+              We count how many people ask for a quote and how many buy. You see what helps.
             </p>
           </div>
         </div>
 
         <div style={{ textAlign: "center", marginTop: "4rem" }}>
           <Link href="/methodologies" className="btn-growrev-secondary">
-            Explore the Detailed Methodology Runbook →
+            See four examples →
           </Link>
         </div>
       </section>
@@ -140,32 +143,32 @@ export default function Home() {
             <span className="title-gradient">Technology Second.</span>
           </h2>
           <p className={styles.sectionDescription}>
-            Technology is a force multiplier, not a magic fix. We engineer for business outcomes, not technical novelty or AI hype.
+            Your goals guide what we build. Your team helps us test it.
           </p>
         </div>
 
         <div className={styles.principlesGrid}>
           <div className={styles.principleCard}>
             <div className={styles.principleTopNeon} />
-            <h3 className={styles.principleTitle}>Clarity Before Code</h3>
+            <h3 className={styles.principleTitle}>Clear goals</h3>
             <p className={styles.principleDesc}>
-              We never write a line of software until the underlying business workflow is fully understood and streamlined. Building on top of broken processes only accelerates chaos.
+              We agree on what a good result looks like, such as a faster reply to each new customer.
             </p>
           </div>
 
           <div className={styles.principleCard}>
             <div className={styles.principleTopNeon} style={{ background: "#FD6BC4" }} />
-            <h3 className={styles.principleTitle}>Invisible Technology</h3>
+            <h3 className={styles.principleTitle}>Easy daily tasks</h3>
             <p className={styles.principleDesc}>
-              The best digital systems do not require your team to constantly manage them. They eliminate friction silently in the background so work simply happens.
+              Your tools save names, send reminders and show who needs a call.
             </p>
           </div>
 
           <div className={styles.principleCard}>
             <div className={styles.principleTopNeon} style={{ background: "#FB9C55" }} />
-            <h3 className={styles.principleTitle}>Long-Term Foundations</h3>
+            <h3 className={styles.principleTitle}>Room to grow</h3>
             <p className={styles.principleDesc}>
-              We build on open, enterprise-grade frameworks (Next.js, TypeScript, PostgreSQL) that you own completely. No vendor lock-in or proprietary traps.
+              As you add people and locations, we help your tools grow with you.
             </p>
           </div>
         </div>
@@ -182,25 +185,21 @@ export default function Home() {
         <div className={styles.sectionHeader}>
           <div className={styles.laserSubtitle}>
             <div className={styles.laserLineLeft} />
-            <span>Innovation &amp; Research</span>
+            <span>Customer guides</span>
             <div className={styles.laserLineRight} />
           </div>
           <h2 className={styles.sectionTitle}>
-            Every Transformation <br />
-            <span className="title-gradient">Begins as Research.</span>
+            Better ideas <br />
+            <span className="title-gradient">start with a test.</span>
           </h2>
           <p className={styles.sectionDescription}>
-            We rigorously test new models, workflow engines, and architectural patterns inside our internal{" "}
-            <Link href="/lab" style={{ color: "var(--growrev-cyan)" }}>
-              Innovation Lab
-            </Link>{" "}
-            before deploying them to production.
+            Pick a question and try a quick check with your own team.
           </p>
         </div>
 
         <div className={styles.transformationsGrid}>
           {insights.map((item) => (
-            <Link key={item.title} href="/insights" className={styles.transformationCard}>
+            <Link key={item.title} href={`/insights#${item.id}`} className={styles.transformationCard}>
               <div className={styles.transformationImageWrapper}>
                 <span className={styles.transformationCategoryBadge}>{item.category}</span>
                 <Image
@@ -217,7 +216,7 @@ export default function Home() {
                 <p className={styles.transformationProblem}>{item.blurb}</p>
                 <div style={{ marginTop: "auto", paddingTop: "1rem" }}>
                   <span style={{ color: "var(--growrev-cyan)", fontSize: "0.88rem", fontWeight: 500 }}>
-                    Read Research Essay →
+                    Open the guide →
                   </span>
                 </div>
               </div>
@@ -227,7 +226,7 @@ export default function Home() {
 
         <div style={{ textAlign: "center", marginTop: "4rem" }}>
           <Link href="/insights" className="btn-growrev-secondary">
-            Explore All Insights &amp; Research →
+            See all four guides →
           </Link>
         </div>
       </section>

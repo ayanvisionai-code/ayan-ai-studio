@@ -46,12 +46,12 @@ export function WebArchitectureVisual() {
                     strokeLinecap="round"
                   />
                 </svg>
-                <span className={styles.addressText}>ayanai.studio/enterprise</span>
+                <span className={styles.addressText}>yourshop.com</span>
               </div>
 
               <div className={styles.edgeBadge}>
                 <span className={styles.edgeDot} />
-                <span>18ms</span>
+                <span>Demo</span>
               </div>
             </div>
 
@@ -85,7 +85,7 @@ export function WebArchitectureVisual() {
                 <div className={styles.canvasHero}>
                   <div className={styles.canvasEyebrow}>
                     <span className={styles.eyebrowPulseDot} />
-                    <span>CONVERSION ENGINE</span>
+                    <span>GET A QUOTE</span>
                   </div>
                   <div className={styles.canvasHeadingWrap}>
                     <div className={styles.canvasHeading} />
@@ -97,7 +97,7 @@ export function WebArchitectureVisual() {
                   </div>
                   <div className={styles.canvasBtnRow}>
                     <div className={styles.canvasPrimaryBtn}>
-                      <span>Launch</span>
+                      <span>Ask us</span>
                       <svg viewBox="0 0 12 12" fill="none" className={styles.btnArrowSvg}>
                         <path
                           d="M2.5 6h7m0 0L6.5 3m3 3-3 3"
@@ -115,8 +115,8 @@ export function WebArchitectureVisual() {
                 {/* Live Traffic / Funnel Sparkline Panel */}
                 <div className={styles.sparkPanel}>
                   <div className={styles.sparkHeader}>
-                    <span className={styles.sparkTitle}>Funnel Flow</span>
-                    <span className={styles.sparkLiveTag}>LIVE</span>
+                    <span className={styles.sparkTitle}>New requests</span>
+                    <span className={styles.sparkLiveTag}>DEMO</span>
                   </div>
                   <svg
                     className={styles.sparkSvg}
@@ -155,8 +155,8 @@ export function WebArchitectureVisual() {
                     <circle cx="154" cy="12" r="7" fill="rgba(52,211,153,0.28)" />
                   </svg>
                   <div className={styles.sparkFooter}>
-                    <span>Qualified</span>
-                    <span className={styles.sparkDelta}>↑ 3.2×</span>
+                    <span>Requests</span>
+                    <span className={styles.sparkDelta}>20 → 40</span>
                   </div>
                 </div>
               </div>
@@ -164,16 +164,16 @@ export function WebArchitectureVisual() {
               {/* Bottom Bento Telemetry Strip */}
               <div className={styles.miniBentoRow}>
                 <div className={styles.miniBentoTile}>
-                  <span className={styles.miniBentoLabel}>FCP</span>
-                  <span className={styles.miniBentoVal}>0.4s</span>
+                  <span className={styles.miniBentoLabel}>VISITS</span>
+                  <span className={styles.miniBentoVal}>2,000</span>
                 </div>
                 <div className={styles.miniBentoTile}>
-                  <span className={styles.miniBentoLabel}>RENDER</span>
-                  <span className={styles.miniBentoVal}>Edge SSR</span>
+                  <span className={styles.miniBentoLabel}>TODAY</span>
+                  <span className={styles.miniBentoVal}>1% ask</span>
                 </div>
                 <div className={styles.miniBentoTile}>
-                  <span className={styles.miniBentoLabel}>SECURITY</span>
-                  <span className={styles.miniBentoVal}>TLS 1.3</span>
+                  <span className={styles.miniBentoLabel}>TARGET</span>
+                  <span className={styles.miniBentoVal}>2% ask</span>
                 </div>
               </div>
             </div>
@@ -192,11 +192,11 @@ export function WebArchitectureVisual() {
                 <circle cx="28" cy="28" r="23" className={styles.gaugeTrack} />
                 <circle cx="28" cy="28" r="23" className={styles.gaugeArc} />
               </svg>
-              <span className={styles.metricVal}>99</span>
+              <span className={styles.metricVal}>40</span>
             </div>
             <div className={styles.metricLabelCol}>
-              <span className={styles.metricTitle}>Lighthouse Score</span>
-              <span className={styles.metricSub}>Sub-second TTI</span>
+              <span className={styles.metricTitle}>Quote requests</span>
+              <span className={styles.metricSub}>Monthly goal</span>
             </div>
           </div>
 
@@ -204,10 +204,10 @@ export function WebArchitectureVisual() {
           <div className={`${styles.floatingMetric} ${styles.metricConversion}`}>
             <div className={styles.conversionHeader}>
               <span className={styles.conversionDot} />
-              <span className={styles.conversionTag}>HIGH-CONVERTING</span>
+              <span className={styles.conversionTag}>EXAMPLE</span>
             </div>
             <div className={styles.conversionMainRow}>
-              <span className={styles.conversionNum}>+184%</span>
+              <span className={styles.conversionNum}>+4</span>
               <div className={styles.miniBars}>
                 <span style={{ height: "35%" }} />
                 <span style={{ height: "52%" }} />
@@ -216,14 +216,14 @@ export function WebArchitectureVisual() {
                 <span style={{ height: "100%" }} />
               </div>
             </div>
-            <span className={styles.conversionLabel}>Lead Capture Velocity</span>
+            <span className={styles.conversionLabel}>Sales per month</span>
           </div>
 
           {/* Floating 3D Pill 3: Live Edge Deployment Status */}
           <div className={`${styles.floatingMetric} ${styles.metricDeploy}`}>
             <span className={styles.deployPulse} />
-            <span className={styles.deployText}>Global Edge</span>
-            <span className={styles.deploySla}>99.99%</span>
+            <span className={styles.deployText}>Buyers</span>
+            <span className={styles.deploySla}>1 in 5</span>
           </div>
         </div>
       </div>
@@ -364,7 +364,7 @@ export function LocalSeoVisual() {
             </div>
           </div>
 
-          {/* Elevated Glass Card 1: Top-Right #1 Map Pack Leader */}
+          {/* Elevated Glass Card 1: Top-Right #1 Local shop */}
           <div className={`${styles.seoGlassCard} ${styles.seoCardRank}`}>
             <div className={styles.seoRankBadge}>#1</div>
             <div className={styles.seoCardTextCol}>
@@ -379,10 +379,10 @@ export function LocalSeoVisual() {
           {/* Elevated Glass Card 2: Top-Left Live Geo-Scan Pill */}
           <div className={`${styles.seoGlassCard} ${styles.seoCardLive}`}>
             <span className={styles.seoLiveDot} />
-            <span className={styles.seoLiveText}>LIVE GEO-SCAN</span>
+            <span className={styles.seoLiveText}>EXAMPLE MAP</span>
           </div>
 
-          {/* Elevated Glass Card 3: Left Geo Proximity Signals */}
+          {/* Elevated Glass Card 3: Left Service area Signals */}
           <div className={`${styles.seoGlassCard} ${styles.seoCardProximity}`}>
             <div className={styles.seoIconBox}>
               <svg viewBox="0 0 16 16" fill="none" className={styles.seoSvgIcon}>
@@ -396,7 +396,7 @@ export function LocalSeoVisual() {
             </div>
             <div className={styles.seoCardTextCol}>
               <span className={styles.seoCardTitle}>Geo Proximity</span>
-              <span className={styles.seoMetaText}>15 km active radius</span>
+              <span className={styles.seoMetaText}>Within 15 km</span>
             </div>
           </div>
 
@@ -419,7 +419,7 @@ export function LocalSeoVisual() {
                   />
                 </svg>
               </div>
-              <span className={styles.seoCardTitle}>Citation Match</span>
+              <span className={styles.seoCardTitle}>Details match</span>
               <span className={styles.seoPctBadge}>99%</span>
             </div>
             <div className={styles.seoProgressTrack}>
@@ -446,7 +446,7 @@ export function ChatAssistantsVisual() {
           <div className={styles.bubbleUserAvatar}>👤</div>
           <div className={styles.bubbleUserContent}>
             <span className={styles.bubbleUserText}>
-              Can you integrate with our HubSpot CRM and qualify inbound enterprise leads?
+              Can I book a visit for Friday at 3?
             </span>
           </div>
         </div>
@@ -455,7 +455,7 @@ export function ChatAssistantsVisual() {
         <div className={styles.neuralSynapse}>
           <div className={styles.synapsePill}>
             <span className={styles.synapsePulse} />
-            <span className={styles.synapseText}>AI Autonomous Triage &amp; Verification</span>
+            <span className={styles.synapseText}>Checking times</span>
           </div>
         </div>
 
@@ -468,11 +468,11 @@ export function ChatAssistantsVisual() {
               <span className={styles.aiStatusBadge}>24/7 ACTIVE</span>
             </div>
             <p className={styles.bubbleAiText}>
-              Yes. We sync lead parameters directly into your HubSpot pipeline, verify company criteria, and schedule executive consultations automatically.
+              Yes. Your visit is set for Friday at 3 pm. The team has your details.
             </p>
             <div className={styles.bubbleActionRow}>
-              <span className={styles.actionPill}>✓ HubSpot Synced</span>
-              <span className={styles.actionPill}>✓ Calendar Booked</span>
+              <span className={styles.actionPill}>✓ Details saved</span>
+              <span className={styles.actionPill}>✓ Visit booked</span>
             </div>
           </div>
         </div>

@@ -2,7 +2,7 @@
 
 main.inquiry {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(2rem, 6vw, 6rem);
   padding: calc(var(--nav-height) + 4rem) max(5vw, (100vw - 1240px) / 2) 6rem;
@@ -188,3 +188,29 @@ main.inquiry {
   gap: 1rem;
   margin-top: 1rem;
 }
+
+.optionButton { gap: .85rem; text-align: left; }
+.optionButton svg { margin-left: auto; }
+.optionButton img { flex-shrink: 0; object-fit: contain; }
+select.field { color-scheme: dark; background-color: #0d1018; }
+@media (prefers-reduced-motion: no-preference) {
+  .optionButton img { transition: transform .4s; }
+  .optionButton:hover img { transform: perspective(160px) rotateY(-18deg) translateY(-3px); }
+}
+
+.scenario label { display: flex; gap: .7rem; align-items: center; cursor: pointer; }
+.scenario input { accent-color: var(--growrev-cyan); width: 18px; height: 18px; flex: none; }
+.scenario p { font-size: .91rem; margin-top: .7rem; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
+:global(dialog) .card { min-height: 0; padding: 0; background: none; border: 0; box-shadow: none; animation: none; opacity: 1; transform: none; }
+:global(dialog) .stepInner { gap: 1.1rem; }
+:global(dialog) .field { padding: .75rem 1rem; }
+
+main.inquiry { display: block; padding-top: calc(var(--nav-height) + 2rem); }
+main.inquiry .formColumn { max-width: 720px; margin: 2rem auto 0; }
+
+.formColumn[tabindex] { scroll-margin-top:calc(var(--nav-height) + 1rem); }
+.formColumn[tabindex] .card { padding: .5rem; border: none; box-shadow: none; background: transparent; min-height: 0; }
+
+.formColumn[tabindex] .stepInner { gap: 1rem; }
+.formColumn[tabindex] .field { padding: .8rem; }
+.formColumn[tabindex] .ctaRow button { padding: 1rem; }

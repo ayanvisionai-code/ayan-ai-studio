@@ -5,39 +5,39 @@ import SectionEyebrow from "@/components/SectionEyebrow";
 
 export const metadata: Metadata = {
   title: "Operating Principles | Ayan AI Studio",
-  description: "The non-negotiable standards and laws of system design that govern every engagement.",
+  description: "Five ways we help your team serve customers.",
 };
 
 const principles = [
   {
-    num: "01",
-    title: "Business First. Technology Second.",
-    desc: "Technology is a multiplier, not a savior. We never deploy AI or automation until the underlying business logic is sound. We engineer for business outcomes, not technical novelty.",
-    boundary: "We do not prioritize tools over outcomes."
+    "num": "01",
+    "title": "Pick one goal",
+    "desc": "We ask what you want to grow and choose a number to track.",
+    "boundary": "More people book a visit."
   },
   {
-    num: "02",
-    title: "Clarity Before Complexity.",
-    desc: "Complexity scales exponentially. Before we build a system, we reduce the process to its absolute minimum viable steps. Elegance is found in subtraction.",
-    boundary: "We do not optimize disconnected systems."
+    "num": "02",
+    "title": "Keep each step simple",
+    "desc": "A customer can see your work and ask for a quote on the same page.",
+    "boundary": "One tap opens a short form."
   },
   {
-    num: "03",
-    title: "Human Experience Above All.",
-    desc: "A system that frustrates its users is a failed system, regardless of its technical brilliance. We design interfaces that feel native, intuitive, and invisible.",
-    boundary: "We do not build systems that require manual maintenance."
+    "num": "03",
+    "title": "Give people a choice",
+    "desc": "Chat handles common questions. A person helps with special requests.",
+    "boundary": "Your team sees the whole chat."
   },
   {
-    num: "04",
-    title: "Long-Term Scalability.",
-    desc: "We do not build fragile duct-tape solutions. Every architecture we design must be capable of supporting your next phase of revenue growth without requiring a complete rewrite.",
-    boundary: "We do not patch symptoms; we redesign the core."
+    "num": "04",
+    "title": "Make room for growth",
+    "desc": "We set up your tools so you can add a location or grow your team.",
+    "boundary": "A new branch gets its own calls."
   },
   {
-    num: "05",
-    title: "Single Source of Truth.",
-    desc: "Data decay happens when systems are siloed. We enforce strict data architecture where every piece of information lives in one place and syncs universally.",
-    boundary: "We do not tolerate data duplication."
+    "num": "05",
+    "title": "Keep one customer record",
+    "desc": "Your team sees the same phone number, notes and booking details.",
+    "boundary": "Everyone knows who calls next."
   }
 ];
 
@@ -46,10 +46,10 @@ export default function PrinciplesPage() {
     <main className="studio-page">
       <StudioHero
         page="principles"
-        label="Core Philosophy"
-        title={<>The Laws of <span>System Design.</span></>}
+        label="Operating principles"
+        title={<>Systems your team <span>can rely on.</span></>}
       >
-        These are the non-negotiable standards that govern how we architect, engineer, and deploy modern business operating systems.
+        How we decide what to automate, where a person should stay involved and how to keep customer information consistent.
       </StudioHero>
 
       <section id="explore" className="section">
@@ -63,7 +63,7 @@ export default function PrinciplesPage() {
                   <h2 style={{ fontSize: "2rem", color: "var(--foreground)", marginBottom: "1.5rem" }}>{p.title}</h2>
                   <p style={{ fontSize: "1.25rem", color: "var(--muted-foreground)", marginBottom: "1.5rem" }}>{p.desc}</p>
                   <div style={{ display: "inline-block", padding: "0.5rem 1rem", borderLeft: "2px solid var(--border)", color: "var(--foreground)", fontSize: "0.9rem", letterSpacing: "0.02em" }}>
-                    <span style={{ color: "var(--muted-foreground)", marginRight: "0.5rem" }}>Boundary:</span>
+                    <span style={{ color: "var(--muted-foreground)", marginRight: "0.5rem" }}>Example</span>
                     {p.boundary}
                   </div>
                 </div>
@@ -73,11 +73,11 @@ export default function PrinciplesPage() {
 
           <div className="growrev-card" style={{ marginTop: "8rem", padding: "4rem 2rem", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center" }}>
             <SectionEyebrow label="Get Started" variant="teal" />
-            <h3 style={{ fontSize: "2rem", color: "#FFFFFF", margin: "1rem 0" }}>Ready to put these principles into action?</h3>
-            <p style={{ marginBottom: "2.5rem", maxWidth: "600px", color: "var(--growrev-text-muted)" }}>Discover how we apply these laws of system design to rebuild a company&apos;s Operational Core.</p>
+            <h3 style={{ fontSize: "2rem", color: "#FFFFFF", margin: "1rem 0" }}>Which goal matters most to you?</h3>
+            <p style={{ marginBottom: "2.5rem", maxWidth: "600px", color: "var(--growrev-text-muted)" }}>See how each service helps you reach that goal.</p>
             <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "center", gap: "1.25rem 2rem" }}>
-              <Link href="/solutions" className="btn-growrev-primary">View Solutions &amp; Architecture →</Link>
-              <Link href="/transformations" className="btn-growrev-secondary">Read Transformations</Link>
+              <Link href="/solutions" className="btn-growrev-primary">Choose a service →</Link>
+              <Link href="/transformations" className="btn-growrev-secondary">See our work</Link>
             </div>
           </div>
           

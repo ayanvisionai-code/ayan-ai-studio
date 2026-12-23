@@ -28,42 +28,11 @@ interface LabProject {
   imageHeight?: number;
 }
 
-const evolutionSteps = [
-  "Business Observation",
-  "Operational Analysis",
-  "Research",
-  "Architecture",
-  "Prototype",
-  "Internal Validation",
-  "Production",
-  "Business Transformation"
-];
-
+const evolutionSteps = ["Pick a task", "Try one change", "Measure the result"];
 const principles = [
-  {
-    title: "Understand operations before technology.",
-    desc: "Technology cannot fix broken processes. We always begin by mapping the physical flow of data and human decision-making before any code is written."
-  },
-  {
-    title: "Business architecture precedes implementation.",
-    desc: "The structural design of an organization must dictate its software. We define the operational architecture first, ensuring technology serves the business, not the other way around."
-  },
-  {
-    title: "Prototype before production.",
-    desc: "Assumptions are dangerous in complex environments. We isolate operational friction and test isolated architectural solutions before scaling them across a business."
-  },
-  {
-    title: "Validate ideas through practical use.",
-    desc: "Theories rarely survive operational reality. We build and deploy systems within our own closed environments to measure their actual impact before presenting them to clients."
-  },
-  {
-    title: "Technology should support organizational workflows.",
-    desc: "Humans should not have to adapt their workflows to match rigid software. We engineer flexible systems designed specifically to enhance existing organizational workflows."
-  },
-  {
-    title: "Build systems that continuously evolve.",
-    desc: "Static systems degrade as businesses grow. We engineer modular, decoupled architectures designed to adapt effortlessly as operational complexity increases."
-  }
+  { title: "Watch a real task", desc: "We follow one request from start to finish." },
+  { title: "Try it ourselves", desc: "Our team uses the tool and checks each step." },
+  { title: "Count what changes", desc: "We compare time, replies and bookings." },
 ];
 
 const labProjects: LabProject[] = [
@@ -76,11 +45,11 @@ const labProjects: LabProject[] = [
       { label: "Research Phase", value: "Continuous Expansion" },
       { label: "Current Focus", value: "Workflow Intelligence Layer" }
     ],
-    purpose: "Centralize all agency operations into a single connected platform.",
-    problem: "As digital agencies grow, operational complexity increases exponentially. Different departments begin relying on isolated tools for sales, project delivery, and client communication. This fragmentation forces highly paid specialists into manual data transfer, creating severe administrative bottlenecks and destroying leadership visibility.",
-    focus: "Rather than introducing yet another SaaS product to bridge the gaps, we architected a single, unified database and workflow layer. AgencyOS was built from the ground up to handle leads, clients, projects, and reporting natively without manual synchronization.",
-    progress: "AgencyOS is currently deployed as the primary operating system for our studio. It handles every aspect of our daily operations, proving that centralized architecture eliminates repetitive administration.",
-    evolution: "The system is continuously refined as our operations scale. The current research focuses on integrating an intelligence layer to passively predict project delays and automate client reporting before human intervention is required.",
+    purpose: "Keep daily work in one place.",
+    problem: "A team checks several tools for a project update.",
+    focus: "We bring tasks, clients and invoices together.",
+    progress: "Our studio uses it each day.",
+    evolution: "We look for more ways to save time on updates.",
     relatedTransformation: "Digital Agencies (AgencyOS)",
     liveLink: "https://agency-application-fckg.vercel.app",
     liveButtonLabel: "Explore AgencyOS",
@@ -92,67 +61,67 @@ const labProjects: LabProject[] = [
   },
   {
     category: "Internal Operating Systems",
-    name: "Autonomous Multi-Platform Publishing System",
+    name: "Social post planner",
     metadata: [
       { label: "Current Status", value: "Production" },
       { label: "Research Phase", value: "Optimization" },
       { label: "Current Focus", value: "Cross-Platform Analytics" }
     ],
-    purpose: "Automate content distribution without manual intervention.",
-    problem: "Content publishing traditionally creates highly repetitive administrative work. In a busy studio, managing different formats, scheduling interfaces, and platform requirements fragments workflows and consumes valuable operational hours that should be spent on deep analytical work.",
-    focus: "The system was designed to centralize scheduling, preparation, and distribution into one automated operational workflow. We built a robust orchestration pipeline that ingests raw markdown, validates formatting, and handles cross-platform APIs entirely behind the scenes.",
-    progress: "The pipeline is actively deployed in production, reliably processing and distributing 100% of the studio's outbound communication across LinkedIn, Instagram, and X without human supervision.",
-    evolution: "We are currently researching how to integrate predictive engagement analytics. The goal is to allow the system to dynamically optimize its own publishing schedules based on real-time audience telemetry.",
+    purpose: "Share one idea on several sites.",
+    problem: "Each site uses a different post size.",
+    focus: "We prepare each version from one draft.",
+    progress: "Our studio uses it for LinkedIn, Instagram and X.",
+    evolution: "We test ways to make reviews quicker.",
     image: "/lab_publishing_workflow_1784544869366.png",
     imageAlt: "Digital publishing workflow pipeline architecture"
   },
   {
     category: "Research Prototypes",
-    name: "Lead Intelligence Pipeline",
+    name: "Quick replies",
     metadata: [
       { label: "Current Status", value: "Internal Testing" },
       { label: "Research Phase", value: "Validation" },
       { label: "Current Focus", value: "Deterministic Parsing" }
     ],
-    purpose: "Asynchronously evaluate and score inbound inquiries based on deterministic business rules.",
-    problem: "In premium environments, high-value prospects are frequently delayed or lost entirely when human agents must manually sort through unqualified leads in a chronological inbox. Synchronous human evaluation is fundamentally incompatible with high-volume intake.",
-    focus: "We are exploring the deployment of deterministic parsing logic capable of instantly evaluating business parameters (budget, timeline, intent) the moment an inquiry arrives, effectively removing the human from the initial sorting phase.",
-    progress: "The prototype is deployed internally, silently analyzing inbound requests and routing only high-intent, qualified inquiries directly to senior architects while filtering noise.",
-    evolution: "Future iterations will expand parameter extraction capabilities to handle unstructured data formats, such as automated transcription parsing, before being adapted into commercial intake systems.",
+    purpose: "Help buyers reach the right person.",
+    problem: "The team reads each request to decide who can help.",
+    focus: "We match requests to a team member.",
+    progress: "Our team tests the match on incoming requests.",
+    evolution: "We check how quickly buyers get a reply.",
     relatedTransformation: "Intelligent Lead Routing Systems",
     image: "/lab_lead_pipeline_1784544885964.png",
     imageAlt: "Lead intelligence data pipeline routing network"
   },
   {
     category: "Research Prototypes",
-    name: "Autonomous Client Diagnostics (AI Reception)",
+    name: "Welcome chat",
     metadata: [
       { label: "Current Status", value: "Prototype" },
       { label: "Research Phase", value: "Experimentation" },
       { label: "Current Focus", value: "Conversational Fluidity" }
     ],
-    purpose: "Perform preliminary operational audits via conversational reasoning.",
-    problem: "Initial consulting discovery calls require highly expensive senior operational time simply to gather basic structural data about a client's business. This is an inefficient allocation of human analytical capital.",
-    focus: "We are training an LLM orchestration layer to act as an intelligent operational analyst. The research focuses on whether an AI can dynamically extract structural bottlenecks and business context during a natural, fluid conversation without a rigid questionnaire.",
-    progress: "The system is currently undergoing testing within closed environments. We are measuring its parameter extraction accuracy and conversational adaptability against recorded human consulting sessions.",
-    evolution: "Once validated, this reasoning layer will be integrated into our Customer Communication System architectures, serving as the frontline intake mechanism for complex service businesses.",
+    purpose: "Give people more time to talk about their goals.",
+    problem: "The first part of a call covers basic details.",
+    focus: "Chat asks a few short questions first.",
+    progress: "We compare answers with notes from past calls.",
+    evolution: "We test which questions help most.",
     relatedTransformation: "Intelligent Lead Routing Systems",
     image: "/lab_ai_reception_1784544895819.png",
     imageAlt: "AI interacting with human communication nodes"
   },
   {
     category: "Experimental AI Systems",
-    name: "Workflow Intelligence Engine",
+    name: "Task tracker",
     metadata: [
       { label: "Current Status", value: "Research" },
       { label: "Research Phase", value: "Data Aggregation" },
       { label: "Current Focus", value: "Predictive Modeling" }
     ],
-    purpose: "Predict and suggest workflow optimizations based on real-time operational metadata.",
-    problem: "Operational bottlenecks are often completely invisible until they cause severe process failures. Leadership is forced to manage reactively, diagnosing problems only after deadlines are missed or margins degrade.",
-    focus: "We are exploring whether machine learning models can be applied to the passive metadata generated by internal operating systems to autonomously identify friction points, latency anomalies, and resource misallocations.",
-    progress: "The initiative is in its earliest research stages. We are currently building pipelines to safely aggregate anonymized workflow data across internal systems to train the initial predictive model.",
-    evolution: "If successful, the engine will be deployed as a passive, invisible analytical layer inside future client transformations, continuously monitoring organizational health and suggesting structural improvements.",
+    purpose: "See which jobs need help today.",
+    problem: "A manager checks several lists to find the next job.",
+    focus: "We look for steps that take extra time.",
+    progress: "This idea is in early research.",
+    evolution: "We explore ways to flag work that needs a hand.",
     image: "/lab_workflow_engine_1784544909517.png",
     imageAlt: "Automated machine learning workflow system blueprint"
   }
@@ -166,10 +135,10 @@ export default function LabPage() {
       {/* Hero Section */}
       <StudioHero
         page="lab"
-        label="R&amp;D Division"
-        title={<>Research &amp; <span>Architecture Lab.</span></>}
+        label="Innovation lab"
+        title={<>See an idea <span>in action.</span></>}
       >
-        Dedicated to operational research, business architecture, and workflow experimentation. Every commercial transformation we deliver begins here through rigorous internal validation.
+        See how we test ways to give customers a quick reply and help teams save time.
       </StudioHero>
 
       <section id="explore" className="section">
@@ -178,9 +147,9 @@ export default function LabPage() {
           {/* Research Philosophy */}
           <div className="grid-2col lab-philosophy" style={{ alignItems: "center" }}>
             <div>
-              <h2 className="heading-lg" style={{ color: "var(--foreground)", marginBottom: "1.5rem" }}>The Lifecycle of Innovation</h2>
+              <h2 className="heading-lg" style={{ color: "var(--foreground)", marginBottom: "1.5rem" }}>How we test an idea</h2>
               <p style={{ fontSize: "1.15rem", color: "var(--muted-foreground)", lineHeight: 1.7 }}>
-                Every transformation begins with observation. We do not believe in random experimentation or building software in a vacuum. Our research division continuously conducts operational analysis, tests architectural hypotheses through rapid prototyping, validates systems internally, and refines them into production-grade infrastructure.
+                We time a task, try a change and time it again. A faster reply gives your customer a chance to book sooner.
               </p>
             </div>
 
@@ -280,17 +249,17 @@ export default function LabPage() {
                         </div>
                         
                         <div>
-                          <h5 style={{ fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--muted-foreground)", marginBottom: "1rem" }}>Business Problem</h5>
+                          <h5 style={{ fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--muted-foreground)", marginBottom: "1rem" }}>Today</h5>
                           <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.6 }}>{project.problem}</p>
                         </div>
                         
                         <div>
-                          <h5 style={{ fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--muted-foreground)", marginBottom: "1rem" }}>Research Focus & Strategy</h5>
+                          <h5 style={{ fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--muted-foreground)", marginBottom: "1rem" }}>What we try</h5>
                           <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.6 }}>{project.focus}</p>
                         </div>
                         
                         <div>
-                          <h5 style={{ fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--muted-foreground)", marginBottom: "1rem" }}>Current Validation</h5>
+                          <h5 style={{ fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--muted-foreground)", marginBottom: "1rem" }}>Where we use it</h5>
                           <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", lineHeight: 1.6 }}>{project.progress}</p>
                         </div>
                         
@@ -299,7 +268,7 @@ export default function LabPage() {
                       {/* Visual Architecture Section */}
                       {project.image && (
                         <div className="lab-project-visual">
-                          <h5 style={{ fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--muted-foreground)", marginBottom: "1.5rem" }}>System Architecture & Evidence</h5>
+                          <h5 style={{ fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--muted-foreground)", marginBottom: "1.5rem" }}>See it in action</h5>
 
                           {project.imageWidth ? (
                             // Real product screenshot (e.g. AgencyOS dashboard) — sized to its
@@ -332,7 +301,7 @@ export default function LabPage() {
                       {/* Footer Grid */}
                       <div className="panel-pad-md lab-project-footer" style={{ background: "rgba(255,255,255,0.01)", borderTop: "1px solid var(--border)", display: "flex", flexDirection: "column" }}>
                         <div>
-                          <h5 style={{ fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--foreground)", marginBottom: "0.5rem" }}>Expected Evolution</h5>
+                          <h5 style={{ fontSize: "0.85rem", textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--foreground)", marginBottom: "0.5rem" }}>Next step</h5>
                           <p style={{ fontSize: "1.1rem", color: "var(--foreground)", lineHeight: 1.6, margin: 0 }}>{project.evolution}</p>
                         </div>
                         
@@ -354,16 +323,16 @@ export default function LabPage() {
           {/* Closing Reflection */}
           <div className="panel-pad-callout lab-reflection" style={{ background: "rgba(255,255,255,0.02)", border: "1px solid var(--border)", borderRadius: "24px", textAlign: "center" }}>
             <span className="section-eyebrow">Why This Laboratory Exists</span>
-            <h2 className="heading-md" style={{ color: "var(--foreground)", margin: "2rem auto", maxWidth: "800px" }}>Every transformation begins as structured research.</h2>
+            <h2 className="heading-md" style={{ color: "var(--foreground)", margin: "2rem auto", maxWidth: "800px" }}>We start in our own studio.</h2>
             <p style={{ fontSize: "1.15rem", color: "var(--muted-foreground)", lineHeight: 1.7, maxWidth: "700px", margin: "0 auto 3rem" }}>
-              Our internal systems are continuously analyzed, challenged, and improved through practical daily use. The most successful architectural ideas mature into production operating systems, eventually forming the foundational methodology for our client transformations.
+              We share what works and help you test it with your team.
             </p>
           </div>
 
           {/* Global CTA */}
           <div className="lab-cta" style={{ textAlign: "center" }}>
-             <h3 className="lab-cta-title">Ready to redesign your business architecture?</h3>
-             <Link href="/start" className="btn-primary lab-cta-button">Schedule a Business Analysis →</Link>
+             <h3 className="lab-cta-title">What would you like to test in your business?</h3>
+             <Link href="/start" className="btn-primary lab-cta-button">Request a review by email →</Link>
           </div>
 
         </div>

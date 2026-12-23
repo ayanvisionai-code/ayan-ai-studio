@@ -3,12 +3,9 @@
 import React, { useState } from "react";
 import styles from "./DiagnosticContactForm.module.css";
 
-const SERVICE_OPTIONS = [
-  "A New Website",
-  "Automation & AI Agents",
-  "A Custom Application",
-  "An Integrated System",
-] as const;
+import { services } from "@/data/services";
+
+const SERVICE_OPTIONS = services.map(s => s.name);
 
 type ServiceType = (typeof SERVICE_OPTIONS)[number];
 
@@ -19,7 +16,7 @@ interface DiagnosticContactFormProps {
 }
 
 export default function DiagnosticContactForm({
-  defaultService = "An Integrated System",
+  defaultService = services[0].name,
   title = "Start a Business Conversation",
   subtitle = "A focused diagnostic conversation about what's slow, manual, or disconnected in your business.",
 }: DiagnosticContactFormProps) {

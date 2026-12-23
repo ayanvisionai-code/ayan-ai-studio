@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { services, serviceUrl } from "@/data/services";
 import Image from "next/image";
 import SectionEyebrow from "@/components/SectionEyebrow";
 import styles from "./ServiceNetworkSection.module.css";
@@ -18,33 +19,33 @@ interface ServiceItem {
 const servicesList: ServiceItem[] = [
   {
     id: "automation",
-    name: "AI AUTOMATION",
+    name: services[0].name.toUpperCase(),
     lines: ["AI AUTOMATION"],
-    href: "/solutions#automation",
+    href: serviceUrl(services[0]),
     accent: "#00F0C8",
     iconSrc: "/services/icon-ai-automation.png",
   },
   {
     id: "websites",
-    name: "HIGH-CONVERTING WEB DEVELOPMENT",
+    name: services[1].name.toUpperCase(),
     lines: ["HIGH-CONVERTING", "WEB DEVELOPMENT"],
-    href: "/solutions#websites",
+    href: serviceUrl(services[1]),
     accent: "#38BDF8",
     iconSrc: "/services/icon-web-dev.png",
   },
   {
     id: "localseo",
-    name: "LOCAL SEO",
+    name: services[2].name.toUpperCase(),
     lines: ["LOCAL SEO"],
-    href: "/solutions#applications",
+    href: serviceUrl(services[2]),
     accent: "#7DFF32",
     iconSrc: "/services/icon-local-seo.png",
   },
   {
     id: "assistants",
-    name: "AI CHAT ASSISTANTS",
+    name: services[3].name.toUpperCase(),
     lines: ["AI CHAT ASSISTANTS"],
-    href: "/solutions#integrated",
+    href: serviceUrl(services[3]),
     accent: "#FD6BC4",
     iconSrc: "/services/icon-ai-assistants.png",
   },
@@ -566,12 +567,11 @@ export default function ServiceNetworkSection() {
       <div className={styles.sectionHeader}>
         <SectionEyebrow label="Connected Systems" variant="teal" />
         <h2 className={styles.sectionTitle}>
-          Four Disciplines. <br />
-          <span className="title-gradient">One Connected Engine.</span>
+          Four ways to <br />
+          <span className="title-gradient">grow your business.</span>
         </h2>
         <p className={styles.sectionDescription}>
-          From autonomous workflow orchestration to high-conversion digital architecture,
-          we forge the interconnected intelligence systems powering high-growth modern enterprises.
+          Choose a service to see how it helps people find you, get a quick reply or book a visit.
         </p>
       </div>
 

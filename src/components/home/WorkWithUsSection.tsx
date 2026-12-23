@@ -4,14 +4,9 @@ import StudioRibbon from "../StudioRibbon";
 import React, { useState } from "react";
 import styles from "./WorkWithUsSection.module.css";
 
-const HELP_AREAS = [
-  "AI Automation & Autonomous Agents",
-  "High-Converting Web Development",
-  "Local SEO & Search Visibility",
-  "AI Chat Assistants",
-  "Full Operating System Architecture",
-  "General Consultation & Custom Request",
-];
+import { services } from "@/data/services";
+
+const HELP_AREAS = [...services.map(({ name }) => name), "General Consultation & Custom Request"];
 
 export default function WorkWithUsSection() {
   const [formData, setFormData] = useState({
@@ -142,11 +137,11 @@ export default function WorkWithUsSection() {
               </div>
 
               <h3 className={styles.infoHeadline}>
-                The last step to Grow Results of your Business
+                What do you want to grow?
               </h3>
 
               <p className={styles.infoParagraph}>
-                Unlock the final piece of the puzzle with our proven strategies and expert guidance, designed to accelerate growth and maximize the success of your business in a competitive landscape.
+                Tell us about your business. We suggest one change to try and show you how to track the result.
               </p>
             </div>
 
@@ -244,7 +239,7 @@ export default function WorkWithUsSection() {
                       name="message"
                       required
                       rows={3}
-                      placeholder="Tell us about your business goals and current bottlenecks..."
+                      placeholder="What do you want to make easier?"
                       value={formData.message}
                       onChange={handleChange}
                       className={styles.textarea}
@@ -255,7 +250,7 @@ export default function WorkWithUsSection() {
                   <label className={styles.checkboxLabel}>
                     <input type="checkbox" required defaultChecked className={styles.checkboxInput} />
                     <span>
-                      I agree to receive communications regarding our business systems and advisory consultation.
+                      I agree to receive messages about my request.
                     </span>
                   </label>
 

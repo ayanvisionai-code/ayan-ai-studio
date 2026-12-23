@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import { services, serviceUrl, type Service } from "@/data/services";
 import SplineSceneViewer from "./SplineSceneViewer";
 import {
   WebArchitectureVisual,
@@ -30,22 +31,21 @@ const showcaseServices: ServiceShowcaseItem[] = [
   {
     id: "ai-automation",
     eyebrow: "01 / CORE SERVICE",
-    headline: "AI Automation",
-    description:
-      "We connect your business tools, automate repetitive workflows, and build intelligent systems that turn manual operations into seamless, reliable processes.",
+    headline: services[0].name,
+    description: services[0].fix,
     accent: "#9333EA",
     blocks: [
       {
-        label: "HOW IT WORKS",
-        text: "We connect your existing apps, configure reliable triggers and workflows, and add AI where it genuinely improves decision-making or customer interactions.",
+        label: "WHAT CHANGES",
+        text: "A new request goes straight to the right person.",
       },
       {
-        label: "THE OUTCOME",
-        text: "Less manual work, fewer disconnected processes, and more time for your team to focus on growing the business.",
+        label: "YOUR RESULT",
+        text: "Your team has more time to talk to customers.",
       },
     ],
     ctaText: "Explore AI Automation →",
-    ctaHref: "/solutions#automation",
+    ctaHref: serviceUrl(services[0]),
     visualAlignment: "left",
     VisualComponent: () => (
       <SplineSceneViewer url="/scene.splinecode" />
@@ -54,78 +54,75 @@ const showcaseServices: ServiceShowcaseItem[] = [
   {
     id: "web-development",
     eyebrow: "02 / DIGITAL EXPERIENCE",
-    headline: "High-Converting Web Development",
-    description:
-      "We build fast, polished websites designed to communicate your value clearly, build trust, and turn relevant visitors into qualified enquiries.",
+    headline: services[1].name,
+    description: services[1].fix,
     accent: "#38BDF8",
     blocks: [
       {
-        label: "STRATEGIC STRUCTURE",
-        text: "Clear messaging, intuitive navigation, and carefully structured pages that help visitors understand your offer.",
+        label: "CLEAR OFFER",
+        text: "Show what you sell and who it helps.",
       },
       {
-        label: "PERFORMANCE FIRST",
-        text: "Responsive layouts, optimized assets, and accessible interactions designed for a smooth experience across devices.",
+        label: "QUICK PAGES",
+        text: "Customers can browse on a phone.",
       },
       {
-        label: "BUILT FOR ACTION",
-        text: "Purposeful calls to action and conversion-focused page structure that make the next step clear.",
+        label: "EASY CONTACT",
+        text: "One tap opens the quote form.",
       },
     ],
     ctaText: "Explore Web Development →",
-    ctaHref: "/solutions#websites",
+    ctaHref: serviceUrl(services[1]),
     visualAlignment: "right",
     VisualComponent: WebArchitectureVisual,
   },
   {
     id: "local-seo",
     eyebrow: "03 / LOCAL VISIBILITY",
-    headline: "Local SEO",
-    description:
-      "We help local businesses strengthen their visibility in relevant local searches and make it easier for nearby customers to discover and contact them.",
+    headline: services[2].name,
+    description: services[2].fix,
     accent: "#10B981",
     blocks: [
       {
-        label: "LOCAL PRESENCE",
-        text: "Improve the structure and consistency of your website and local business information.",
+        label: "YOUR LISTING",
+        text: "People see your hours and number.",
       },
       {
-        label: "SEARCH RELEVANCE",
-        text: "Build useful location-focused pages and improve the signals that help search engines understand your services and service areas.",
+        label: "YOUR AREA",
+        text: "Show customers where you work.",
       },
       {
-        label: "MEASURABLE PROGRESS",
-        text: "Monitor relevant search visibility, website enquiries, and other useful local performance indicators.",
+        label: "YOUR RESULTS",
+        text: "Count calls and bookings from each area.",
       },
     ],
     ctaText: "Explore Local SEO →",
-    ctaHref: "/solutions#applications",
+    ctaHref: serviceUrl(services[2]),
     visualAlignment: "left",
     VisualComponent: LocalSeoVisual,
   },
   {
     id: "chat-assistants",
     eyebrow: "04 / INTELLIGENT CONVERSATIONS",
-    headline: "AI Chat Assistants",
-    description:
-      "We create AI-powered assistants that answer common customer questions, qualify enquiries, recommend relevant next steps, and help businesses respond more efficiently.",
+    headline: services[3].name,
+    description: services[3].fix,
     accent: "#FD6BC4",
     blocks: [
       {
-        label: "CUSTOMER SUPPORT",
-        text: "Provide useful answers to common questions using approved business information.",
+        label: "QUICK ANSWERS",
+        text: "Share answers your team approves.",
       },
       {
-        label: "LEAD QUALIFICATION",
-        text: "Collect relevant enquiry details and guide potential customers through the next step.",
+        label: "USEFUL DETAILS",
+        text: "Ask what the customer needs and when.",
       },
       {
-        label: "CONNECTED WORKFLOWS",
-        text: "Connect conversations with suitable business tools and human handoff processes when needed.",
+        label: "PERSONAL HELP",
+        text: "The right person can pick up the chat.",
       },
     ],
     ctaText: "Explore AI Chat Assistants →",
-    ctaHref: "/solutions#integrated",
+    ctaHref: serviceUrl(services[3]),
     visualAlignment: "right",
     VisualComponent: () => (
       <SplineSceneViewer
@@ -139,6 +136,11 @@ const showcaseServices: ServiceShowcaseItem[] = [
     ),
   },
 ];
+
+export function ServiceVisual({ id }: { id: Service["id"] }) {
+  const Visual = showcaseServices.find(item => item.ctaHref === `/solutions#${id}`)?.VisualComponent;
+  return Visual ? <Visual /> : null;
+}
 
 export default function ServicesShowcaseSection() {
   return (

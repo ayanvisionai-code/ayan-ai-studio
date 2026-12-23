@@ -113,7 +113,20 @@
 }
 
 .heroDiagramPanel {
-  padding: 4rem;
+  padding: clamp(1.5rem, 3vw, 3rem);
+  margin-bottom: 5rem;
+  list-style: none;
+  display: grid;
+  gap: 2rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 208px), 1fr));
+}
+.heroDiagramPanel a { display: flex; flex-direction: column; height: 100%; gap: .85rem; }
+.heroDiagramPanel p { flex: 1; font-size: .98rem; color: var(--muted-foreground); }
+.heroDiagramPanel span { color: var(--growrev-cyan); font-size: .93rem; }
+.heroDiagramPanel a:hover span { text-decoration: underline; }
+@media (prefers-reduced-motion: no-preference) {
+  .heroDiagramPanel img { transition: transform .4s ease; }
+  .heroDiagramPanel a:hover img { transform: perspective(180px) rotateY(18deg) translateY(-5px); }
 }
 .diagnosticPanel {
   padding: 4rem;

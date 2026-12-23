@@ -1,3 +1,4 @@
+import RoutingDiagram from "./RoutingDiagram";
 import Image from "next/image";
 import Link from "next/link";
 import type { TransformationEntry, TransformationImage } from "@/data/transformationPortfolio";
@@ -98,6 +99,13 @@ export default function ProjectStory({ entry, index }: { entry: TransformationEn
         </p>
         <p style={{ fontSize: "1.1rem", color: "var(--muted-foreground)", maxWidth: "700px" }}>{entry.businessContext}</p>
       </header>
+
+      {entry.visitorSteps && (
+        <div className="glass-panel panel-pad-md" style={{ marginBottom: "2rem" }}>
+          <h3 className="section-eyebrow">What visitors can do</h3>
+          <RoutingDiagram nodes={entry.visitorSteps} />
+        </div>
+      )}
 
       {primary && (
         <div style={{ marginBottom: "4rem" }}>

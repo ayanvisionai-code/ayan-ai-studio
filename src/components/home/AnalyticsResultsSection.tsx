@@ -21,9 +21,9 @@ const analyticsData: AnalyticsCardData[] = [
     accent: "#FB9C55",
     accentRgba: "rgba(251, 156, 85, 0.22)",
     stat: "-70%",
-    title: "Client Onboarding Cycle",
+    title: "Time to welcome a client",
     description:
-      "Automated workflows eliminate 15+ weekly hours of manual contract chasing, intake typing, and proposal assembly.",
+      "Forms and reminders help the team spend less time copying details and chasing forms.",
     Icon: UserRoundCheck,
     waveSrc: "/analytics-wave-1.jpg",
     alt: "3D illuminated fluid neon fibers visualization",
@@ -32,9 +32,9 @@ const analyticsData: AnalyticsCardData[] = [
     accent: "#FD6BC4",
     accentRgba: "rgba(253, 107, 196, 0.22)",
     stat: "100%",
-    title: "Connected System Uptime",
+    title: "Time online",
     description:
-      "Single event-driven bus routing clean operational state across CRM, databases, and custom applications without brittle zaps.",
+      "Updates reach each tool as soon as the team saves a change.",
     Icon: Activity,
     waveSrc: "/analytics-wave-2.jpg",
     alt: "3D cyan emerald feathered fiber optics visualization",
@@ -43,9 +43,9 @@ const analyticsData: AnalyticsCardData[] = [
     accent: "#00F2FE",
     accentRgba: "rgba(0, 242, 254, 0.22)",
     stat: "3 mins",
-    title: "Autonomous Response Time",
+    title: "Reply time in our demo",
     description:
-      "Multi-stage AI agent pipeline parsing inquiry intent, enriching firmographics, and scheduling meetings instantly 24/7.",
+      "In our test, chat collects the details and sends them to the right person.",
     Icon: Timer,
     waveSrc: "/analytics-wave-3.jpg",
     alt: "3D illuminated glass prism columns visualization",
@@ -77,7 +77,7 @@ export default function AnalyticsResultsSection() {
           </h2>
 
           <p className={styles.description}>
-            See the impact of our work through case studies and client transformations, showcasing how our engineering architecture and dedication have driven remarkable growth for businesses across various industries.
+            See how fast teams welcome clients, keep tools running and reply to new requests.
           </p>
         </div>
 

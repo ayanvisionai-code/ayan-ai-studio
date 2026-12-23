@@ -18,19 +18,19 @@ export default function WebsitesTransformationPage() {
       <StudioHero
         page="website"
         label={<>{category.number} / {category.navLabel}</>}
-        title={<>A website should do <span>more than exist.</span></>}
+        title={<>Help visitors <span>choose you.</span></>}
       >
-        We design digital experiences around the way a business needs to be understood and experienced — not a template with the name swapped in.
+        See how people explore a shop, plan a flight, choose a meal or book a stay.
       </StudioHero>
 
       {/* The business problem, before any project is shown */}
       <section id="explore" className="section" style={{ paddingBottom: "2rem" }}>
         <div className="container" style={{ maxWidth: "900px" }}>
           <p style={{ fontSize: "1.2rem", lineHeight: 1.7, color: "var(--foreground)", marginBottom: "1.5rem" }}>
-            A business can have a genuinely good product or service and still struggle to communicate its value online. A weak website makes a business look less trustworthy, harder to understand, harder to find, and visually indistinguishable from competitors — and it usually leaves the business dependent on someone else for even small content changes.
+            What does a customer want to see first? A guest wants a look at the room. A shopper wants a close look at the product.
           </p>
           <p style={{ fontSize: "1.2rem", lineHeight: 1.7, color: "var(--muted-foreground)" }}>
-            The four projects below solve that problem differently, because the businesses behind them are different. What they share is the same approach: understand what the business needs to communicate, design the experience around that, and build something the business can actually use — not just look at.
+            Each site puts that first choice within easy reach.
           </p>
         </div>
       </section>
@@ -50,10 +50,10 @@ export default function WebsitesTransformationPage() {
       <footer className="section" style={{ backgroundColor: "#020202", borderTop: "1px solid var(--border)", textAlign: "center" }}>
         <div className="container" style={{ maxWidth: "700px" }}>
           <h2 style={{ fontSize: "clamp(1.8rem, 3vw, 2.4rem)", color: "var(--foreground)", fontWeight: 400, lineHeight: 1.3, marginBottom: "1.5rem" }}>
-            A stronger website is often the first system a business needs.
+            What do you want visitors to do first?
           </h2>
-          <Link href="/start" className="btn-primary" style={{ padding: "1.1rem 2.75rem", marginTop: "1rem", display: "inline-block" }}>
-            Discuss Your Website →
+          <Link href="/start?service=websites" className="btn-primary" style={{ padding: "1.1rem 2.75rem", marginTop: "1rem", display: "inline-block" }}>
+            Request a website review →
           </Link>
         </div>
       </footer>

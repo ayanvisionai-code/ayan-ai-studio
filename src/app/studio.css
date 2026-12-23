@@ -161,3 +161,26 @@
 @media (prefers-reduced-motion: reduce) {
   .studio-page .animate-fade-up { animation: none; opacity: 1; transform: none; }
 }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .studio-page :is(.glass-panel, .growrev-card, .grid-num-col, section > [data-flow]) {
+      animation: studioRise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
+}
+@keyframes studioRise {
+  from { opacity: .35; translate: 0 22px; }
+  to { opacity: 1; translate: 0; }
+}
+
+.story-steps { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); list-style: none; padding: 0; gap: 2rem; }
+.story-steps li { position: relative; display: flex; align-items: center; gap: .8rem; font-size: 1rem; line-height: 1.45; }
+.story-steps span { display: grid; place-items: center; border-radius: 50%; background: #133036; color: #70ece7; width: 36px; flex: none; aspect-ratio: 1; }
+.story-steps svg { position: absolute; right: -26px; color: #70ece7; }
+@media (max-width: 1100px) {
+  .story-steps { grid-template-columns: 1fr; }
+  .story-steps svg { left: 8px; bottom: -26px; rotate: 90deg; }
+}
