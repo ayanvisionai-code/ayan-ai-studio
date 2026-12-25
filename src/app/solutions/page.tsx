@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import StudioSchema from "@/components/StudioSchema";
+import { pageMetadata } from "@/lib/search";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -9,22 +10,24 @@ import { ServiceVisual } from "@/components/services/ServicesShowcaseSection";
 import { ImpactEstimate, RoutingExample } from "./ServiceTools";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "AI Automation, Web Development, Local SEO & AI Chat Assistants | Ayan AI Studio",
-  description: "Trace where time and enquiries slip away. Compare four ways to fix the problem and estimate the impact using your own numbers.",
-};
+export const metadata = pageMetadata(
+  "/solutions",
+  "Web Development, AI Chat Assistants & SEO | Ayan AI Studio",
+  "Compare AI automation, web development, AI chat assistants and local SEO. See how AEO and GEO help customers find clear answers about your business.",
+);
 
 import OutcomeStory from "@/components/OutcomeStory";
 
 export default function SolutionsPage() {
   return (
     <main className="studio-page">
+      <StudioSchema catalog />
       <StudioHero
         page="solutions"
         label="Services"
         title={<>More customers. <span>More time for them.</span></>}
       >
-        Choose what you want to grow. See how a small change can give you more time, calls or sales.
+        We build websites and AI chat assistants, automate follow-ups and help local customers find you in search.
       </StudioHero>
 
       <nav id="explore" aria-label="Find a service by problem" className={styles.choices}>

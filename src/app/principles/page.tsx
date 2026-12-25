@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/search";
 import Link from "next/link";
-import { Metadata } from "next";
 import StudioHero from "@/components/StudioHero";
 import SectionEyebrow from "@/components/SectionEyebrow";
 
-export const metadata: Metadata = {
-  title: "Operating Principles | Ayan AI Studio",
-  description: "Five ways we help your team serve customers.",
-};
+export const metadata = pageMetadata(
+  "/principles",
+  "How We Plan AI and Website Projects | Ayan AI Studio",
+  "Five ways we help your team serve customers.",
+);
 
 const principles = [
   {

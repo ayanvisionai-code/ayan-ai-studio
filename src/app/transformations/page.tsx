@@ -1,6 +1,6 @@
+import { pageMetadata } from "@/lib/search";
 import Link from "next/link";
 import Image from "next/image";
-import type { Metadata } from "next";
 import type { CSSProperties } from "react";
 import { ArrowDown, ArrowUpRight, ChevronDown, Globe, MessagesSquare, Workflow } from "lucide-react";
 import { getService } from "@/data/services";
@@ -11,10 +11,11 @@ import AutomationStories from "./AutomationStories";
 import FurnitureDemo from "./FurnitureDemo";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Transformations | Ayan AI Studio",
-  description: "Explore four website projects, a restaurant assistant, AI fashion videos, furniture shopping and local SEO.",
-};
+export const metadata = pageMetadata(
+  "/transformations",
+  "AI Chat Assistant & Automation Demos | Ayan AI Studio",
+  "See restaurant reservations, fashion videos and furniture shopping conversations alongside website projects and a local SEO example.",
+);
 
 const websites = getEntriesByCategory("websites");
 const web = getService("websites");

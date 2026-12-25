@@ -1,14 +1,15 @@
+import { pageMetadata } from "@/lib/search";
 import { services, serviceUrl } from "@/data/services";
 import Link from "next/link";
 import Image from "next/image";
-import { Metadata } from "next";
 import StudioHero from "@/components/StudioHero";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Perspective | Ayan AI Studio",
-  description: "How we analyze problems, make decisions, and view the future of business operations.",
-};
+export const metadata = pageMetadata(
+  "/perspective",
+  "Ayan Das | Founder of Ayan AI Studio",
+  "Meet Ayan Das and see how he approaches AI consulting, from understanding a customer enquiry to choosing which steps to automate.",
+);
 
 export default function PerspectivePage() {
   return (

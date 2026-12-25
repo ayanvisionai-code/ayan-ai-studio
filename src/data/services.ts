@@ -38,7 +38,7 @@ export const services = [
     problem: "Bring in more local calls",
     outcome: "Help nearby customers call you.",
     cause: "People check your hours on one page and look for your number on another.",
-    fix: "Your map listing shows what you do, where you work and when you open. One tap starts a call.",
+    fix: "We match your website to your map listing and answer questions about hours, services and locations. Clear answers support answer engine optimization (AEO). Consistent facts give generative search tools reliable details to cite (GEO).",
     checks: [
       "Search for your service from an area you serve. Check the profile shown on Maps.",
       "Compare your listing, website and directories for inconsistent hours or phone numbers.",

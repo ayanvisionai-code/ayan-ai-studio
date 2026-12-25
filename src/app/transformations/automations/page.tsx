@@ -1,7 +1,7 @@
+import { pageMetadata } from "@/lib/search";
 import AutomationStories from "../AutomationStories";
 import StudioHero from "@/components/StudioHero";
 import Link from "next/link";
-import { Metadata } from "next";
 import { getCategoryMeta, getEntriesByCategory } from "@/data/transformationPortfolio";
 import { StatusBadge } from "@/components/transformations/ProjectStory";
 import OutcomeStory from "@/components/OutcomeStory";
@@ -10,10 +10,11 @@ import { getService } from "@/data/services";
 const category = getCategoryMeta("automation");
 const leadRouting = getEntriesByCategory("automation")[0];
 
-export const metadata: Metadata = {
-  title: "Automations | Transformations | Ayan AI Studio",
-  description: "Explore restaurant bookings, product videos and sales follow-up with three automation demos.",
-};
+export const metadata = pageMetadata(
+  "/transformations/automations",
+  "AI Automation Demos for Businesses | Ayan AI Studio",
+  "Explore restaurant bookings, product videos and sales follow-up with three automation demos.",
+);
 
 export default function AutomationsPage() {
   return (

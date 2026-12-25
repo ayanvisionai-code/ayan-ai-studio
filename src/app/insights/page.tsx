@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/search";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import StudioHero from "@/components/StudioHero";
@@ -7,10 +7,11 @@ import { guides } from "@/data/guides";
 import Guide from "./Guide";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Insights | Ayan AI Studio",
-  description: "Check your website, local listing, sales replies and chat. Pick a problem, try a fix and see what to measure.",
-};
+export const metadata = pageMetadata(
+  "/insights",
+  "Local SEO, AI Chat & Automation Guides | Ayan AI Studio",
+  "Test your local search listing, website, chat assistant and sales follow-up with practical checks for business owners.",
+);
 
 export default function InsightsPage() {
   return (

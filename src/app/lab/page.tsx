@@ -1,12 +1,13 @@
+import { pageMetadata } from "@/lib/search";
 import Link from "next/link";
 import Image from "next/image";
-import { Metadata } from "next";
 import StudioHero from "@/components/StudioHero";
 
-export const metadata: Metadata = {
-  title: "Innovation Lab | Ayan AI Studio",
-  description: "Our internal research and development division. We continuously study, design, and validate intelligent business architectures.",
-};
+export const metadata = pageMetadata(
+  "/lab",
+  "AI Workflow Testing Lab | Ayan AI Studio",
+  "See how Ayan AI Studio tests workflows by observing real tasks, trying tools and measuring time, replies and bookings.",
+);
 
 interface LabProject {
   category: string;

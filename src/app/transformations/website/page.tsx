@@ -1,16 +1,17 @@
+import { pageMetadata } from "@/lib/search";
 import StudioHero from "@/components/StudioHero";
 import Link from "next/link";
-import { Metadata } from "next";
 import { getCategoryMeta, getEntriesByCategory } from "@/data/transformationPortfolio";
 import ProjectStory from "@/components/transformations/ProjectStory";
 
 const category = getCategoryMeta("websites");
 const entries = getEntriesByCategory("websites");
 
-export const metadata: Metadata = {
-  title: "Websites | Transformations | Ayan AI Studio",
-  description: "Digital experiences designed around how a business needs to present itself, attract customers and guide them toward action.",
-};
+export const metadata = pageMetadata(
+  "/transformations/website",
+  "Web Development Agency Portfolio | Ayan AI Studio",
+  "Explore website projects from Ayan AI Studio and see how visitors compare offers, explore the work and make an enquiry.",
+);
 
 export default function WebsitesTransformationPage() {
   return (

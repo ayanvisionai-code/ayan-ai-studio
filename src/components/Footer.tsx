@@ -33,7 +33,7 @@ export default function Footer() {
             <div className={styles.brandCol}>
               <BrandLockup variant="footer" />
               <p className={styles.brandDescription}>
-                We help businesses attract local customers, turn website visits into enquiries and follow up with AI automation and chat assistants.
+                Ayan AI Studio is an AI automation agency helping businesses in <Link href="/ai-automation-west-bengal" style={{ textDecoration: "underline" }}>West Bengal</Link> and beyond with websites, local SEO and AI chat assistants.
               </p>
             </div>
 

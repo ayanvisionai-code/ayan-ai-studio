@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import styles from "./page.module.css";
 
-const home = "https://ayan-ai-studio.vercel.app";
+import { origin as home } from "@/lib/search";
 const url = home + "/ai-automation-west-bengal";
 const portrait = "/1781421868452-q78na3.png";
 const title = "AI Automation Agency in West Bengal | Ayan AI Studio";

@@ -21,7 +21,7 @@ export const guides = {
   },
   "local-seo": {
     title: "Can nearby customers reach you?",
-    test: "Search for your service and town on a phone. Open your business listing, check today’s hours and try the call button.",
+    test: "Search for your service and town. Compare the hours on your website and listing with an AI answer and check its sources. Fix any outdated details you control. This is one practical test for generative engine optimization (GEO).",
     choices: [
       ["People have trouble finding us", "Check your business category, service area and map pin. Show the same locations on your website and listing."],
       ["People find us but call the wrong number", "Update the phone number across the listing and website. Call it from another phone and check who answers."],

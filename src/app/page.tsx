@@ -1,7 +1,8 @@
+import StudioSchema from "@/components/StudioSchema";
+import { pageMetadata } from "@/lib/search";
 import styles from "./page.module.css";
 import Link from "next/link";
 import Image from "next/image";
-import { Metadata } from "next";
 import HeroSection from "@/components/hero/HeroSection";
 import ServiceNetworkSection from "@/components/services/ServiceNetworkSection";
 import ServicesShowcaseSection from "@/components/services/ServicesShowcaseSection";
@@ -10,11 +11,11 @@ import CaseStudiesSection from "@/components/home/CaseStudiesSection";
 import ClosingTestimonialsSection from "@/components/home/ClosingTestimonialsSection";
 import WorkWithUsSection from "@/components/home/WorkWithUsSection";
 
-export const metadata: Metadata = {
-  title: "Ayan AI Studio | Business Systems Studio",
-  description:
-    "We build websites and AI tools that help local businesses win customers and save time.",
-};
+export const metadata = pageMetadata(
+  "/",
+  "AI Automation Agency & AI Consulting | Ayan AI Studio",
+  "Work with an AI consultant to automate follow-ups, build AI chat assistants and turn website visits into enquiries with web development and local SEO.",
+);
 
 const insights = [
   {
@@ -46,6 +47,7 @@ const insights = [
 export default function Home() {
   return (
     <main className={styles.main}>
+      <StudioSchema />
       {/* 01 — HERO SECTION (Interactive 3D Globe) */}
       <HeroSection />
 

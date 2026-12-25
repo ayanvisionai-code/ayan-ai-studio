@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/search";
 import Link from "next/link";
 import { paths } from "@/data/customerPaths";
 import { services } from "@/data/services";
@@ -6,17 +6,18 @@ import StudioHero from "@/components/StudioHero";
 import OutcomeStory from "@/components/OutcomeStory";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "How We Work | Ayan AI Studio",
-  description: "See how a faster reply, a clear website and a local listing help more people book.",
-};
+export const metadata = pageMetadata(
+  "/methodologies",
+  "How AI Consulting Works | Ayan AI Studio",
+  "See how a faster reply, a clear website and a local listing help more people book.",
+);
 
 export default function MethodologiesPage() {
   return (
     <main className="studio-page">
       <StudioHero page="methodologies" label="How we work"
         title={<>Make it easy to <span>become a customer.</span></>}>
-        We follow a real request from start to finish, check where it slows down and test a fix with your team. Then we compare replies, bookings and time spent.
+        An AI consultant follows one customer request, finds where it slows down and tests a fix with your team. Then we compare replies, bookings and time spent.
       </StudioHero>
       <div id="explore" className={styles.wrap}>
         <p>Pick a goal. Compare a common way of working with the new steps. Use these guides to measure the change in your own business.</p>

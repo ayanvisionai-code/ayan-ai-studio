@@ -1,7 +1,7 @@
+import { pageMetadata } from "@/lib/search";
 import StudioHero from "@/components/StudioHero";
 import Link from "next/link";
 import Image from "next/image";
-import { Metadata } from "next";
 import { getCategoryMeta } from "@/data/transformationPortfolio";
 import { transformations } from "@/data/transformations";
 import RoutingDiagram from "@/components/transformations/RoutingDiagram";
@@ -9,10 +9,11 @@ import RoutingDiagram from "@/components/transformations/RoutingDiagram";
 const category = getCategoryMeta("applications");
 const agencyos = transformations.find((t) => t.slug === "agencyos")!;
 
-export const metadata: Metadata = {
-  title: "AgencyOS | Transformations | Ayan AI Studio",
-  description: "A custom business operations platform for digital agencies — AgencyOS, in detail.",
-};
+export const metadata = pageMetadata(
+  "/transformations/custom-applications",
+  "AgencyOS | Transformations | Ayan AI Studio",
+  "A custom business operations platform for digital agencies — AgencyOS, in detail.",
+);
 
 interface Shot {
   src: string;

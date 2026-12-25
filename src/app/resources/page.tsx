@@ -1,13 +1,14 @@
+import { pageMetadata } from "@/lib/search";
 import { services } from "@/data/services";
 import Link from "next/link";
-import { Metadata } from "next";
 import { ClipboardCheck, Network } from "lucide-react";
 import StudioHero from "@/components/StudioHero";
 
-export const metadata: Metadata = {
-  title: "Resources | Ayan AI Studio",
-  description: "Estimate the impact of a service and preview upcoming tools.",
-};
+export const metadata = pageMetadata(
+  "/resources",
+  "Business Impact Calculator and Tools | Ayan AI Studio",
+  "Estimate the impact of a service and preview upcoming tools.",
+);
 
 export default function ResourcesPage() {
   return (
