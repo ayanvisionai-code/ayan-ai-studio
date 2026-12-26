@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 export const origin = "https://ayanaistudio.online";
 export const routes = [
   "/", "/solutions", "/ai-automation-west-bengal", "/insights", "/perspective",
-  "/methodologies", "/principles", "/resources", "/lab", "/start",
+  "/methodologies", "/principles", "/resources", "/lab", "/start", "/privacy",
   "/transformations", "/transformations/automations", "/transformations/website",
   "/transformations/custom-applications", "/transformations/website-plus-applications",
 ] as const;

@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import styles from "./DiagnosticContactForm.module.css";
 
 import { services } from "@/data/services";
+import { enquiryLink } from "@/lib/contact";
 
 const SERVICE_OPTIONS = services.map(s => s.name);
 
@@ -98,7 +99,7 @@ export default function DiagnosticContactForm({
 
         {errorMessage && (
           <div className={styles.error} role="alert">
-            {errorMessage}
+            {errorMessage} <a href={enquiryLink} style={{ textDecoration: "underline" }}>Email us directly</a>
           </div>
         )}
 

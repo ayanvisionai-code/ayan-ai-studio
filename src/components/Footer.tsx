@@ -1,5 +1,6 @@
 "use client";
 import StudioRibbon from "./StudioRibbon";
+import { enquiryEmail, enquiryLink } from "@/lib/contact";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import BrandLockup from "@/components/BrandLockup";
@@ -51,7 +52,7 @@ export default function Footer() {
               <Link href="/insights">Insights &amp; Research</Link>
               <Link href="/resources">Resources &amp; Toolkits</Link>
               <Link href="/lab">Innovation Lab</Link>
-              <Link href="/start">Email us</Link>
+              <a href={enquiryLink} style={{ overflowWrap: "anywhere" }}>{enquiryEmail}</a>
             </div>
 
             <div className={styles.col}>

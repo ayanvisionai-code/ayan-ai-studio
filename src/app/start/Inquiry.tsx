@@ -2,6 +2,7 @@
 import { ArrowRight } from "lucide-react";
 import { useEffect, useRef, useId, useState, KeyboardEvent } from "react";
 import StudioHero from "@/components/StudioHero";
+import { enquiryEmail, enquiryLink } from "@/lib/contact";
 import styles from "./page.module.css";
 
 import Image from "next/image";
@@ -25,7 +26,8 @@ export default function Inquiry({ serviceId }: { serviceId?: string }) {
         label="Project review"
         title={<>What would you <span>like to improve?</span></>}
       >
-        Tell us your goal. We send you one idea by email and show you how to check the result.
+        Tell us your goal below or email us at{" "}
+        <a href={enquiryLink} style={{ textDecoration: "underline", overflowWrap: "anywhere" }}>{enquiryEmail}</a>.
       </StudioHero>
       <InquiryForm serviceId={serviceId} />
     </main>
@@ -279,7 +281,11 @@ export function InquiryForm({ serviceId, scenario, context, onClose }: {
               </div>
 
               {fieldError && <p className={styles.fieldError} role="alert">{fieldError}</p>}
-              {submitError && <p className={styles.fieldError} role="alert">{submitError}</p>}
+              {submitError && (
+                <p className={styles.fieldError} role="alert">
+                  {submitError} <a href={enquiryLink} style={{ textDecoration: "underline" }}>Email us directly</a>
+                </p>
+              )}
 
               {scenario && (
                 <div className={styles.scenario}>

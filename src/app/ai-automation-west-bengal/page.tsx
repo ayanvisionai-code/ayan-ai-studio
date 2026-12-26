@@ -4,6 +4,7 @@ import Link from "next/link";
 import styles from "./page.module.css";
 
 import { origin as home } from "@/lib/search";
+import { enquiryEmail } from "@/lib/contact";
 const url = home + "/ai-automation-west-bengal";
 const portrait = "/1781421868452-q78na3.png";
 const title = "AI Automation Agency in West Bengal | Ayan AI Studio";
@@ -30,7 +31,7 @@ const schema = {
       { "@type": "ListItem", position: 1, name: "Home", item: home + "/" },
       { "@type": "ListItem", position: 2, name: "West Bengal", item: url },
     ] },
-    { "@type": "Organization", ...studio, name: "Ayan AI Studio", url: home + "/", founder, areaServed },
+    { "@type": "Organization", ...studio, name: "Ayan AI Studio", url: home + "/", founder, areaServed, email: enquiryEmail },
     { "@type": "Person", ...founder, name: "Ayan Das", jobTitle: "Founder and systems builder",
       worksFor: studio, url: home + "/perspective", image: home + portrait, sameAs: [linkedIn] },
     ...["AI automation", "Local SEO"].map(serviceType => ({

@@ -1,5 +1,6 @@
 import { services } from "@/data/services";
 import { origin } from "@/lib/search";
+import { enquiryEmail } from "@/lib/contact";
 
 const studio = { "@id": origin + "/#studio" };
 const founder = { "@id": origin + "/perspective#ayan-das" };
@@ -9,7 +10,7 @@ export default function StudioSchema({ catalog = false }: { catalog?: boolean })
   const graph = [
     {
       "@type": "Organization", ...studio, name: "Ayan AI Studio", url: origin + "/",
-      logo: origin + "/ayan-ai-studio-logo.png", founder,
+      logo: origin + "/ayan-ai-studio-logo.png", founder, email: enquiryEmail,
       sameAs: ["https://x.com/ayanaistudio", "https://www.instagram.com/ayanaistudio/"],
     },
     {

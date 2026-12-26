@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
+import { enquiryEmail } from "@/lib/contact";
 
 const EMAIL_RE = /^[^\s@<>\r\n]+@[^\s@<>\r\n]+\.[^\s@<>\r\n]+$/;
 
@@ -192,10 +193,9 @@ export async function POST(req: NextRequest) {
   }
 
   const apiKey = process.env.RESEND_API_KEY;
-  const toEmail = process.env.CONTACT_TO_EMAIL;
   const fromEmail = process.env.CONTACT_FROM_EMAIL;
 
-  if (!apiKey || !toEmail || !fromEmail) {
+  if (!apiKey || !fromEmail) {
     console.warn("Contact email configuration is incomplete.");
     return NextResponse.json({ error: "Email is temporarily unavailable. Please try again later." }, { status: 503 });
   }
@@ -204,7 +204,7 @@ export async function POST(req: NextRequest) {
     const resend = new Resend(apiKey);
     const result = await resend.emails.send({
       from: fromEmail,
-      to: toEmail,
+      to: enquiryEmail,
       replyTo: email,
       subject,
       text: textBody,

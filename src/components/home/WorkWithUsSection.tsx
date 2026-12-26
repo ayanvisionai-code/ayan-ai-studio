@@ -1,4 +1,5 @@
 "use client";
+import { enquiryLink } from "@/lib/contact";
 
 import StudioRibbon from "../StudioRibbon";
 import React, { useState } from "react";
@@ -143,6 +144,7 @@ export default function WorkWithUsSection() {
               <p className={styles.infoParagraph}>
                 Tell us about your business. We suggest one change to try and show you how to track the result.
               </p>
+                <a href={enquiryLink} style={{ alignSelf: "flex-start", marginTop: "1rem", color: "var(--growrev-cyan)", textDecoration: "underline", textUnderlineOffset: "4px" }}>Enquire by Email ↗</a>
             </div>
 
             {/* ─── Right Column: Interactive Form ─── */}
@@ -158,7 +160,11 @@ export default function WorkWithUsSection() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className={styles.formGrid}>
-                  {errorMsg && <div className={styles.errorBanner}>{errorMsg}</div>}
+                  {errorMsg && (
+                    <div className={styles.errorBanner} role="alert">
+                      {errorMsg} <a href={enquiryLink} style={{ textDecoration: "underline" }}>Email us directly</a>
+                    </div>
+                  )}
 
                   {/* Row 1: First Name & Last Name */}
                   <div className={styles.rowTwo}>
