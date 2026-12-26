@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 
-export const origin = "https://ayan-ai-studio.vercel.app";
+export const origin = "https://ayanaistudio.online";
 export const routes = [
   "/", "/solutions", "/ai-automation-west-bengal", "/insights", "/perspective",
   "/methodologies", "/principles", "/resources", "/lab", "/start",
