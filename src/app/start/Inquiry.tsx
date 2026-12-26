@@ -1,12 +1,42 @@
 "use client";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Workflow, PanelsTopLeft, MapPin, MessagesSquare, Mail } from "lucide-react";
 import { useEffect, useRef, useId, useState, KeyboardEvent } from "react";
-import StudioHero from "@/components/StudioHero";
 import { enquiryEmail, enquiryLink } from "@/lib/contact";
 import styles from "./page.module.css";
 
-import Image from "next/image";
+
 import { services } from "@/data/services";
+
+const options = {
+  automation: [Workflow, "AI automation", "Connect tools and automate repeat tasks"],
+  websites: [PanelsTopLeft, "Web development", "Build a new website or improve an existing one"],
+  "local-seo": [MapPin, "Local SEO", "Help nearby customers find your business"],
+  "chat-assistants": [MessagesSquare, "AI chat assistants", "Answer questions and capture enquiries"],
+} as const;
+
+function Envelope() {
+  const canvas = useRef<HTMLCanvasElement>(null);
+  const [active, setActive] = useState(false);
+  useEffect(() => {
+    if (!active) return;
+    let cancelled = false;
+    let dispose: (() => void) | undefined;
+    import("./envelope").then(({ mountEnvelope }) => {
+      if (!cancelled && canvas.current) dispose = mountEnvelope(canvas.current);
+    }).catch(() => { /* Keep the static render if WebGL or the chunk is unavailable. */ });
+    return () => { cancelled = true; dispose?.(); };
+  }, [active]);
+
+  return (
+    <div className={styles.stage} aria-hidden="true" onPointerEnter={() => {
+      const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+      if (!connection?.saveData && window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) setActive(true);
+    }}>
+      <div className={styles.orbit} />
+      <canvas ref={canvas} className={styles.model} width="800" height="800" />
+    </div>
+  );
+}
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -21,14 +51,13 @@ function BackLink({ onClick }: { onClick: () => void }) {
 export default function Inquiry({ serviceId }: { serviceId?: string }) {
   return (
     <main className={`studio-page ${styles.inquiry}`}>
-      <StudioHero
-        page="start"
-        label="Project review"
-        title={<>What would you <span>like to improve?</span></>}
-      >
-        Tell us your goal below or email us at{" "}
-        <a href={enquiryLink} style={{ textDecoration: "underline", overflowWrap: "anywhere" }}>{enquiryEmail}</a>.
-      </StudioHero>
+      <header className={styles.intro}>
+        <div className={styles.kicker}>Project enquiry</div>
+        <h1>Let&rsquo;s talk about <span>your project.</span></h1>
+        <p>Tell us what you want to improve. We&rsquo;ll email you a practical first step and a way to measure its impact.</p>
+        <a href={enquiryLink}><Mail size={17} aria-hidden="true" />{enquiryEmail}</a>
+        <Envelope />
+      </header>
       <InquiryForm serviceId={serviceId} />
     </main>
   );
@@ -65,6 +94,20 @@ export function InquiryForm({ serviceId, scenario, context, onClose }: {
   const [fieldError, setFieldError] = useState<string | null>(null);
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const previousStep = useRef(step);
+  useEffect(() => {
+    const form = formRef.current;
+    if (previousStep.current === step || !form || !form.closest("main." + styles.inquiry)) return;
+    previousStep.current = step;
+    const heading = form.querySelector("h2");
+    if (heading) {
+      heading.tabIndex = -1;
+      heading.focus({ preventScroll: true });
+    }
+    const rect = form.getBoundingClientRect();
+    if (rect.top < 90 || rect.bottom > window.innerHeight) form.scrollIntoView({ block: "start" });
+  }, [step]);
 
   const nextStep = () => {
     setFieldError(null);
@@ -135,20 +178,23 @@ export function InquiryForm({ serviceId, scenario, context, onClose }: {
           {step === 1 && (
             <div className={styles.stepInner} style={{ animation: "fadeUp 0.4s ease-out" }}>
               <div className={styles.stepHeading}>
-                <h2>What do you need?</h2>
+                <h2>How can we help?</h2>
               </div>
               <div className={styles.optionList}>
-                {services.map(({ name: opt, icon }) => (
+                {services.map(({ name: opt, id }) => {
+                const [Icon, title, detail] = options[id];
+                return (
                   <button
                     key={opt}
                     type="button"
-                    className={styles.optionButton}
+                    className={styles.optionButton} data-service={id}
                     onClick={() => { if (opt !== formData.service) setFormData({ ...formData, service: opt, currentOperation: "", desiredOutcome: "", additionalContext: "" }); nextStep(); }}
                   >
-                    <Image alt="" src={`/services/icon-${icon}.png`} width={46} height={46} />
-                    {opt} <ArrowRight size={18} aria-hidden="true" />
+                    <span className={styles.symbol}><Icon size={23} strokeWidth={1.75} aria-hidden /></span>
+                    <span className={styles.optionText}>{title}<small>{detail}</small></span> <ArrowRight size={18} aria-hidden="true" />
                   </button>
-                ))}
+                );
+              })}
               </div>
             </div>
           )}
