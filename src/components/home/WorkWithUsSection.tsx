@@ -174,7 +174,7 @@ export default function WorkWithUsSection() {
                         id="firstName"
                         name="firstName"
                         required
-                        placeholder="Your First Name"
+                        placeholder="Your First Name" aria-label="Your First Name"
                         value={formData.firstName}
                         onChange={handleChange}
                         className={styles.input}
@@ -186,7 +186,7 @@ export default function WorkWithUsSection() {
                         type="text"
                         id="lastName"
                         name="lastName"
-                        placeholder="Your Last Name"
+                        placeholder="Your Last Name" aria-label="Your Last Name"
                         value={formData.lastName}
                         onChange={handleChange}
                         className={styles.input}
@@ -200,7 +200,7 @@ export default function WorkWithUsSection() {
                       type="tel"
                       id="phone"
                       name="phone"
-                      placeholder="Your Phone Number"
+                      placeholder="Your Phone Number" aria-label="Your Phone Number"
                       value={formData.phone}
                       onChange={handleChange}
                       className={styles.input}
@@ -214,7 +214,7 @@ export default function WorkWithUsSection() {
                       id="email"
                       name="email"
                       required
-                      placeholder="Your Email Address"
+                      placeholder="Your Email Address" aria-label="Your Email Address"
                       value={formData.email}
                       onChange={handleChange}
                       className={styles.input}
@@ -225,6 +225,7 @@ export default function WorkWithUsSection() {
                   <div className={styles.fieldGroup}>
                     <select
                       id="areaOfHelp"
+                      aria-label="Service you need"
                       name="areaOfHelp"
                       value={formData.areaOfHelp}
                       onChange={handleChange}
@@ -245,7 +246,7 @@ export default function WorkWithUsSection() {
                       name="message"
                       required
                       rows={3}
-                      placeholder="What do you want to make easier?"
+                      placeholder="What do you want to make easier?" aria-label="What do you want to make easier?"
                       value={formData.message}
                       onChange={handleChange}
                       className={styles.textarea}

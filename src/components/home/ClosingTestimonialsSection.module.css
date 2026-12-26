@@ -260,3 +260,27 @@
     font-size: 0.95rem;
   }
 }
+
+
+/* Use a native scroll timeline. Other browsers show the complete section. */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .section { view-timeline-name: --testimonial; }
+    .halfWordLeft { animation: joinLeft linear both; }
+    .halfWordRight { animation: joinRight linear both; }
+    .centerAperture { animation: pulseCenter linear both; }
+    .testimonialContainer { animation: riseCard linear both; }
+    .halfWordLeft,.halfWordRight,.centerAperture,.testimonialContainer {
+      animation-timeline: --testimonial;
+      animation-range: cover 5% cover 50%;
+    }
+  }
+}
+@keyframes joinLeft { from { translate:-10vw 0; } to { translate:0; } }
+@keyframes joinRight { from { translate:10vw 0; } to { translate:0; } }
+@keyframes pulseCenter {
+  from { opacity:.1; scale:.6; }
+  70% { opacity:.8; scale:1.3; }
+  to { opacity:.25; scale:.8; }
+}
+@keyframes riseCard { from { translate:0 30px; } to { translate:0; } }

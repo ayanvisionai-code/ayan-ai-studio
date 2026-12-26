@@ -19,16 +19,13 @@ import styles from "./AbstractWaves.module.css";
 export default function AbstractWaves({ className }: { className?: string }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const frameRef = useRef<number>(0);
-  const reducedMotion = useRef(false);
   const startTimeRef = useRef(0);
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
-    reducedMotion.current = window.matchMedia(
-      "(prefers-reduced-motion: reduce)"
-    ).matches;
+    if (window.matchMedia("(max-width: 1080px), (prefers-reduced-motion: reduce)").matches) return;
 
     const ctx = canvas.getContext("2d", { alpha: true });
     if (!ctx) return;
@@ -82,9 +79,15 @@ export default function AbstractWaves({ className }: { className?: string }) {
       { color: "255, 200, 140", baseYRel: 0.59, amplitude: 19, frequency: 0.0072, speed: 0.07, phase: 1.85, lineWidth: 1.0, opacity: 0.75, blur: 1 },
     ];
 
+    let lastDraw = 0;
     const draw = (timestamp: number) => {
+      if (timestamp - lastDraw < 40) {
+        frameRef.current = requestAnimationFrame(draw);
+        return;
+      }
+      lastDraw = timestamp;
       if (!startTimeRef.current) startTimeRef.current = timestamp;
-      const elapsed = reducedMotion.current ? 0 : (timestamp - startTimeRef.current) / 1000;
+      const elapsed = (timestamp - startTimeRef.current) / 1000;
 
       ctx.clearRect(0, 0, width, height);
       ctx.globalCompositeOperation = "screen";
@@ -128,9 +131,14 @@ export default function AbstractWaves({ className }: { className?: string }) {
       frameRef.current = requestAnimationFrame(draw);
     };
 
-    frameRef.current = requestAnimationFrame(draw);
+    const observer = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(frameRef.current);
+      if (entry.isIntersecting) frameRef.current = requestAnimationFrame(draw);
+    });
+    observer.observe(canvas);
 
     return () => {
+      observer.disconnect();
       cancelAnimationFrame(frameRef.current);
       window.removeEventListener("resize", resize);
     };
@@ -147,7 +155,8 @@ export default function AbstractWaves({ className }: { className?: string }) {
           src="/hero-bg-growrev-clean.jpg"
           alt=""
           fill
-          priority
+          loading="eager"
+          fetchPriority="high"
           sizes="(max-width: 1024px) 100vw, 75vw"
           className={styles.ribbonImage}
         />

@@ -83,8 +83,13 @@
 
 /* Tablet & Mobile responsive adjustments */
 @media (max-width: 1080px) {
+  .ribbonImageWrapper {
+    animation: none;
+    will-change: auto;
+  }
   .ribbonImage {
     opacity: 0.48;
+    filter: none;
   }
   .specularCanvas {
     width: 85%;

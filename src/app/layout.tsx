@@ -9,6 +9,7 @@ import { SpeedInsights } from "@vercel/speed-insights/next";
 
 const inter = Inter({ subsets: ["latin"] });
 const anton = Anton({
+  preload: false,
   weight: "400",
   subsets: ["latin"],
   variable: "--font-anton",

@@ -1,14 +1,11 @@
 "use client";
 
 import { useRef } from "react";
-import dynamic from "next/dynamic";
+import AbstractWaves from "./AbstractWaves";
 import Link from "next/link";
 import HeroSplineEarth from "./HeroSplineEarth";
 import styles from "./HeroSection.module.css";
 
-const AbstractWaves = dynamic(() => import("./AbstractWaves"), {
-  ssr: false,
-});
 
 export default function HeroSection() {
   const sectionRef = useRef<HTMLElement>(null);
@@ -49,7 +46,7 @@ export default function HeroSection() {
               Start a Conversation
             </Link>
             <Link
-              href="#transformations"
+              href="#cases"
               className={styles.heroCtaSecondary}
             >
               Explore Our Work

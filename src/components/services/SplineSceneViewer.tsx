@@ -28,13 +28,14 @@ export default function SplineSceneViewer({
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const appRef = useRef<any>(null);
   const isInitializedRef = useRef(false);
-  const hasFallback = Boolean(fallback);
 
   useEffect(() => {
     const container = containerRef.current;
     if (!container) return;
 
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     let isCancelled = false;
+    let visible = false;
     const controller = new AbortController();
 
     const startLoading = async () => {
@@ -85,7 +86,8 @@ export default function SplineSceneViewer({
 
         if (!isCancelled) {
           try {
-            app.play();
+            if (visible) app.play();
+            else app.stop();
             if (disableZoom && app.controls?.orbitControls) {
               app.controls.orbitControls.enableZoom = false;
             }
@@ -109,7 +111,8 @@ export default function SplineSceneViewer({
     // and toggle play/stop to optimize background rendering
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
+        visible = entry.isIntersecting;
+        if (visible) {
           if (!isInitializedRef.current) {
             startLoading();
           } else if (appRef.current && typeof appRef.current.play === "function") {
@@ -130,22 +133,14 @@ export default function SplineSceneViewer({
           }
         }
       },
-      { rootMargin: compressedUrl ? "400px 0px 1400px" : "400px" }
+      { rootMargin: compressedUrl ? "300px" : "200px" }
     );
 
     observer.observe(container);
 
-    // 2. Safety fallback timer: guarantee load starts within 2.5s even if IntersectionObserver delays
-    const timer = !hasFallback ? setTimeout(() => {
-      if (!isInitializedRef.current && !isCancelled) {
-        startLoading();
-      }
-    }, 2500) : undefined;
-
     return () => {
       isCancelled = true;
       controller.abort();
-      clearTimeout(timer);
       observer.disconnect();
       if (appRef.current) {
         try {
@@ -157,7 +152,7 @@ export default function SplineSceneViewer({
       }
       isInitializedRef.current = false;
     };
-  }, [url, hasFallback, disableZoom, compressedUrl]);
+  }, [url, disableZoom, compressedUrl]);
 
   if (hasError && fallback) return <>{fallback}</>;
 
@@ -178,7 +173,7 @@ export default function SplineSceneViewer({
           alt="AI Automation 3D Visual"
           width={520}
           height={500}
-          priority
+          sizes="(max-width: 600px) 90vw, 520px"
           className={styles.fallbackImg}
         />
       </div>}

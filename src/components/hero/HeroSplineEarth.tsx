@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { preload } from "react-dom";
+import Image from "next/image";
 import type { Application } from "@splinetool/runtime";
 import styles from "./HeroSplineEarth.module.css";
 
@@ -9,13 +9,8 @@ const SPLINE_EARTH_SCENE_URL =
   process.env.NEXT_PUBLIC_SPLINE_EARTH_URL?.trim() ||
   "/hero-earth.spline";
 
-/**
- * Interactive Spline 3D Earth component for the homepage hero.
- * Reuses the exact same @splinetool/runtime `new Application(canvas)`
- * architecture as `SplineSceneViewer.tsx` (AI Automation section).
- */
 export default function HeroSplineEarth() {
-  preload(SPLINE_EARTH_SCENE_URL, { as: "fetch", crossOrigin: "anonymous" });
+  const [enabled, setEnabled] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const appRef = useRef<Application | null>(null);
@@ -25,7 +20,21 @@ export default function HeroSplineEarth() {
   useEffect(() => {
     const container = containerRef.current;
     const canvas = canvasRef.current;
-    if (!container || !canvas) return;
+    if (!enabled || !container || !canvas) return;
+
+    let visible = true;
+    let ready = false;
+    const sync = () => {
+      if (!ready) return;
+      if (visible && !document.hidden) appRef.current?.play();
+      else appRef.current?.stop();
+    };
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      sync();
+    });
+    observer.observe(container);
+    document.addEventListener("visibilitychange", sync);
 
     let isCancelled = false;
 
@@ -46,12 +55,8 @@ export default function HeroSplineEarth() {
           app.setSize(Math.round(rect.width), Math.round(rect.height));
         }
 
-        try {
-          app.play?.();
-        } catch {
-          // ignore if play() is not applicable
-        }
-
+        ready = true;
+        sync();
         setIsLoaded(true);
       } catch (err) {
         console.warn("Hero Spline Earth failed to initialize:", err);
@@ -76,6 +81,8 @@ export default function HeroSplineEarth() {
     return () => {
       isCancelled = true;
       ro.disconnect();
+      observer.disconnect();
+      document.removeEventListener("visibilitychange", sync);
       if (appRef.current) {
         try {
           appRef.current.dispose();
@@ -85,36 +92,34 @@ export default function HeroSplineEarth() {
         appRef.current = null;
       }
     };
-  }, []);
+  }, [enabled]);
 
   return (
     <div className={styles.earthStage}>
       {/* Subtle atmospheric illumination behind the transparent WebGL Earth */}
       <div className={styles.atmosphereHalo} aria-hidden="true" />
 
-      {hasError ? (
-        <div
-          className={styles.errorFallback}
-          role="img"
-          aria-label="Stylized dark navy Earth with cyan atmospheric rim lighting"
-        >
-          <div className={styles.fallbackPlanet}>
-            <div className={styles.fallbackTerminator} />
-            <div className={styles.fallbackAtmosphere} />
-          </div>
-        </div>
-      ) : (
-        <div ref={containerRef} className={styles.canvasFrame}>
-          <div aria-hidden="true" className={styles.preview} data-ready={isLoaded} />
-          <canvas
-            ref={canvasRef}
-            aria-label="Interactive 3D Earth — Ayan AI Studio global digital systems"
-            className={`${styles.splineCanvas} ${
-              isLoaded ? styles.splineCanvasVisible : ""
-            }`}
-          />
-        </div>
-      )}
+      <div ref={containerRef} className={styles.canvasFrame}
+        onPointerMove={event => {
+          if (enabled || event.pointerType !== "mouse") return;
+          const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+          if (!connection?.saveData && window.matchMedia(
+            "(min-width: 1081px) and (hover: hover) and (prefers-reduced-motion: no-preference)"
+          ).matches) setEnabled(true);
+        }}>
+        <Image src="/earth-preview.webp" alt="Earth at night" fill unoptimized
+          fetchPriority="high" loading="eager" className={styles.preview} data-ready={isLoaded} />
+        {enabled && !hasError && (
+          <canvas ref={canvasRef} aria-label="3D Earth"
+            className={`${styles.splineCanvas} ${isLoaded ? styles.splineCanvasVisible : ""}`} />
+        )}
+        {!isLoaded && (
+          <button type="button" className={styles.activate} disabled={enabled}
+            onClick={() => setEnabled(true)} aria-live="polite">
+            {hasError ? "3D unavailable" : enabled ? "Loading 3D…" : "View in 3D"}
+          </button>
+        )}
+      </div>
     </div>
   );
 }
